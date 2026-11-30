@@ -484,9 +484,8 @@ body.home .nav-links { gap: 1.35rem; }
 .h-panel--game { grid-area: game; }
 .h-activity > .h-panel:last-child { grid-area: write; }
 
-.h-game { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+.h-game { display: flex; flex-direction: column; gap: 0.9rem; align-items: stretch; }
 .h-now {
-  flex: 1 1 200px;
   display: flex;
   align-items: center;
   gap: 0.7rem;
@@ -502,8 +501,9 @@ body.home .nav-links { gap: 1.35rem; }
 .h-now.is-live .h-now-dot { background: var(--accent); box-shadow: 0 0 0 0 var(--accent-glow); animation: pulse 2s infinite; }
 .h-now-label { display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .h-now-val { display: block; font-size: 0.88rem; font-weight: 500; overflow-wrap: anywhere; }
-.h-exo { flex: 0 1 auto; display: block; line-height: 0; }
-.h-exo img { max-width: min(100%, 380px); max-height: 150px; width: auto; height: auto; border-radius: 6px; }
+.h-exo { display: block; line-height: 0; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); transition: border-color var(--transition), transform var(--transition); }
+.h-exo:hover { border-color: var(--accent); transform: translateY(-1px); }
+.h-exo img { display: block; width: 100%; height: auto; }
 .h-exo[hidden] { display: none; }
 
 @media (max-width: 960px) {
