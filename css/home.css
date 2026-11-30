@@ -453,3 +453,70 @@ body.home .nav-links { gap: 1.35rem; }
 }
 .h-feed li.h-dim { display: block; border-top: 0; padding: 0.25rem 0; }
 .h-heat[hidden] { display: none; }
+
+/* ---------- Featured project (image card, spans 2 columns) ---------- */
+.h-card--featured {
+  grid-column: span 2;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface);
+}
+.h-card-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-bottom: 1px solid var(--border);
+  background: #dcdfd9;
+}
+.h-card-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.15rem 1.1rem; flex: 1; }
+.h-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ---------- Live grid: GitHub left, THM + writing, gaming below ---------- */
+.h-activity {
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "gh thm  write"
+    "gh game game";
+}
+.h-panel--wide { grid-area: gh; }
+.h-activity > .h-panel:nth-child(2) { grid-area: thm; }
+.h-panel--game { grid-area: game; }
+.h-activity > .h-panel:last-child { grid-area: write; }
+
+.h-game { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; }
+.h-now {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--text);
+  min-width: 0;
+}
+.h-now:hover { border-color: var(--accent); color: var(--text); }
+.h-now-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.h-now.is-live .h-now-dot { background: var(--accent); box-shadow: 0 0 0 0 var(--accent-glow); animation: pulse 2s infinite; }
+.h-now-label { display: block; font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.h-now-val { display: block; font-size: 0.88rem; font-weight: 500; overflow-wrap: anywhere; }
+.h-exo { flex: 0 1 auto; display: block; line-height: 0; }
+.h-exo img { max-width: min(100%, 380px); max-height: 150px; width: auto; height: auto; border-radius: 6px; }
+.h-exo[hidden] { display: none; }
+
+@media (max-width: 960px) {
+  .h-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-activity {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "gh gh" "thm write" "game game";
+  }
+}
+@media (max-width: 768px) {
+  .h-activity { grid-template-columns: 1fr; grid-template-areas: "gh" "thm" "game" "write"; }
+}
+@media (max-width: 560px) {
+  .h-cards { grid-template-columns: 1fr; }
+  .h-card--featured { grid-column: auto; }
+}

@@ -195,7 +195,7 @@
       .then(function (repos) {
         latestRepo = repos.filter(function (r) { return !r.fork; })[0] || null;
         fillCommitFallback();
-        repos.filter(function (r) { return !r.fork && r.name !== 'xyz'; }).slice(0, 3).forEach(function (r) {
+        repos.filter(function (r) { return !r.fork && r.name !== 'xyz' && r.name !== 'fabrica-applehealthdashboard'; }).slice(0, 2).forEach(function (r) {
           var a = el('a', 'h-card');
           a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
           var top = el('div', 'h-card-top');
@@ -336,6 +336,77 @@
         fillCommitFallback();
       });
   }
+
+  /* ---------- Steam: now playing / recently played ----------
+     Steam's public profile XML has no CORS headers, so it goes through a
+     public CORS proxy (same approach as the TryHackMe stats). Needs the
+     Steam profile + game details set to Public. Fails quietly. */
+  (function () {
+    var PROFILE = 'https://steamcommunity.com/id/Pranayesse/';
+    var hero = $('live-game');
+    var strip = $('steam-now');
+    if (!hero && !strip) return;
+    var key = 'pm-steam';
+
+    function show(info) {
+      var label, val, live = false;
+      if (info && info.inGame) { label = 'Playing now on Steam'; val = info.inGame; live = true; }
+      else if (info && info.recent) { label = 'Recently played on Steam'; val = info.recent + (info.hours ? ' · ' + info.hours + 'h past 2 weeks' : ''); }
+      else return fallback();
+      if (strip) {
+        strip.classList.toggle('is-live', live);
+        strip.querySelector('.h-now-label').textContent = label;
+        strip.querySelector('.h-now-val').textContent = val;
+      }
+      if (hero) {
+        hero.textContent = '';
+        var a = el('a', null, info.inGame || info.recent);
+        a.href = PROFILE; a.target = '_blank'; a.rel = 'noopener';
+        hero.appendChild(a);
+        hero.appendChild(el('small', null, live ? 'in game right now' : (info.hours ? info.hours + 'h in the past 2 weeks' : 'recently on Steam')));
+      }
+    }
+    function fallback() {
+      if (hero) {
+        hero.textContent = '';
+        var a = el('a', null, 'steamcommunity/Pranayesse');
+        a.href = PROFILE; a.target = '_blank'; a.rel = 'noopener';
+        hero.appendChild(a);
+      }
+    }
+    function parse(xml) {
+      var doc = new DOMParser().parseFromString(xml, 'text/xml');
+      var q = function (sel) { var n = doc.querySelector(sel); return n ? n.textContent.trim() : ''; };
+      if (!doc.querySelector('profile')) return null;
+      return {
+        inGame: q('onlineState') === 'in-game' ? (q('inGameInfo > gameName') || 'a game') : '',
+        recent: q('mostPlayedGames > mostPlayedGame > gameName'),
+        hours: q('mostPlayedGames > mostPlayedGame > hoursPlayed')
+      };
+    }
+
+    try {
+      var c = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (c && Date.now() - c.t < 600000) { show(c.data); return; }
+    } catch (e) { /* ignore */ }
+
+    var target = PROFILE + '?xml=1';
+    var proxies = [
+      'https://api.allorigins.win/raw?url=' + encodeURIComponent(target),
+      'https://corsproxy.io/?url=' + encodeURIComponent(target)
+    ];
+    (function attempt(i) {
+      if (i >= proxies.length) return fallback();
+      fetch(proxies[i]).then(function (r) { return r.ok ? r.text() : Promise.reject(); })
+        .then(function (xml) {
+          var info = parse(xml);
+          if (!info) throw new Error('no profile');
+          try { sessionStorage.setItem(key, JSON.stringify({ t: Date.now(), data: info })); } catch (e) { /* quota */ }
+          show(info);
+        })
+        .catch(function () { attempt(i + 1); });
+    })(0);
+  })();
 
   /* ---------- Copy email ---------- */
   var copyBtn = $('copy-email');
