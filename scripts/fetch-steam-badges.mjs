@@ -107,6 +107,16 @@ async function main() {
     if (!res.ok) { log('HTTP', res.status, 'on', url); if (p === 1) return; break; }
     if (/profile is private|This profile is private/i.test(res.text)) { log('profile is private; leaving data unchanged'); return; }
     const page = parsePage(res.text);
+    if (p === 1) {
+      const count = (re) => (res.text.match(re) || []).length;
+      log('page 1: HTTP', res.status, 'bytes', res.text.length, 'title:', text(first(/<title>([\s\S]*?)<\/title>/i, res.text)).slice(0, 80));
+      log('markers: badge_row', count(/badge_row/g), 'badge_info_image', count(/badge_info_image/g),
+          'badge_info_title', count(/badge_info_title/g), 'badge_info_unlocked', count(/badge_info_unlocked/g),
+          'private', count(/profile_private_info|private_profile/g), 'parsed', page.badges.length);
+      const i = res.text.indexOf('badge_row');
+      if (i >= 0) log('snippet:', res.text.slice(Math.max(0, i - 40), i + 600).replace(/\s+/g, ' '));
+      else log('head snippet:', res.text.slice(0, 400).replace(/\s+/g, ' '));
+    }
     if (p === 1) { level = page.steamLevel; totalXp = page.totalXp; }
     const fresh = page.badges.filter((b) => { const k = b.name + '|' + (b.appid || '') + '|' + b.foil; if (seen.has(k)) return false; seen.add(k); return true; });
     if (!fresh.length) break;
