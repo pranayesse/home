@@ -346,9 +346,15 @@
     var hero = $('live-game');
     var strip = $('steam-now');
     if (!hero && !strip) return;
-    var key = 'pm-steam';
+    var key = 'pm-steam-v2';
+
+    function publish(info) {
+      window.PM_STEAM = info;
+      try { document.dispatchEvent(new CustomEvent('pm:steam', { detail: info })); } catch (e) { /* old browser */ }
+    }
 
     function show(info) {
+      publish(info);
       var label, val, live = false;
       if (info && info.inGame) { label = 'Playing now on Steam'; val = info.inGame; live = true; }
       else if (info && info.recent) { label = 'Recently played on Steam'; val = info.recent + (info.hours ? ' · ' + info.hours + 'h past 2 weeks' : ''); }
@@ -367,6 +373,7 @@
       }
     }
     function fallback() {
+      publish(null);
       if (hero) {
         hero.textContent = '';
         var a = el('a', null, 'steamcommunity/Pranayesse');
@@ -381,7 +388,13 @@
       return {
         inGame: q('onlineState') === 'in-game' ? (q('inGameInfo > gameName') || 'a game') : '',
         recent: q('mostPlayedGames > mostPlayedGame > gameName'),
-        hours: q('mostPlayedGames > mostPlayedGame > hoursPlayed')
+        hours: q('mostPlayedGames > mostPlayedGame > hoursPlayed'),
+        games: Array.prototype.map.call(doc.querySelectorAll('mostPlayedGames > mostPlayedGame'), function (g) {
+          var t = function (sel) { var n = g.querySelector(sel); return n ? n.textContent.trim() : ''; };
+          var link = t('gameLink');
+          var m = link.match(/\/app\/(\d+)/);
+          return { name: t('gameName'), link: link, appid: m ? m[1] : '', logo: t('gameLogo'), recent: t('hoursPlayed'), total: t('hoursOnRecord') };
+        })
       };
     }
 

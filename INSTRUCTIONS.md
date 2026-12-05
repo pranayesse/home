@@ -300,3 +300,35 @@ This tells every search engine crawler:
 **You do not need to change robots.txt.** The only maintenance needed is keeping `sitemap.xml` up to date when you add pages.
 
 To check how Google sees your site: [Google Search Console](https://search.google.com/search-console) → add `pranaymokida.xyz` as a property → submit the sitemap URL.
+
+---
+
+## 9. PM-OS (the interactive homepage)
+
+The homepage boots into **PM-OS**, a retro desktop on computers and a phone-style home screen on mobile. The normal scrolling page is still in `index.html`. PM-OS moves those sections into app windows when it starts, so search engines and no-JS visitors still see everything. Visitors can switch to **Classic view** from the start menu or Settings.
+
+| File | What it does |
+|---|---|
+| `js/os/core.js` | Boot screen, window manager, desktop/taskbar, phone lock screen, themes, sound, achievements, screensaver, BSOD, Konami code |
+| `js/os/terminal.js` | The terminal app (commands, virtual files, snake) |
+| `js/os/apps.js` | CTF, trophy cabinet, skill graph, achievements, settings, recycle bin |
+| `css/os.css` | All PM-OS styling, including the four themes |
+
+**Adding a section as an app:** add the section to `index.html`, then register it near the top of `core.js`:
+`PMOS.register('id', { title: 'file.txt', icon: '📄', label: 'Name', nodes: ['#section-id'], w: 700, h: 480 });`
+
+**The skill graph** builds itself from the Skills section and `blog-data.js`, so new posts and tools appear automatically.
+
+### Hidden CTF
+
+Five flags (format `PM{...}`) are hidden in: the page source (HTML comment in `index.html`), the browser console (ROT13), `robots.txt`, `/vault/` (base64) and the metadata of `assets/suspicious.png` (in the recycle bin). The site only stores their SHA-256 hashes in `js/os/apps.js`.
+
+**Hall of fame:** when someone finds all five, they can open a GitHub issue titled `Hall of fame: <name>` that includes a proof code. To add them, append to `hall-of-fame.json`:
+
+```json
+[
+  { "name": "their-handle", "date": "Dec 2026" }
+]
+```
+
+To change a flag, update it where it's hidden, then replace its hash in `apps.js` (`echo -n 'PM{new_flag}' | sha256sum`).
