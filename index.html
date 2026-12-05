@@ -5,23 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- SEO -->
-  <title>Pranay Mokida · Security & Automation</title>
-  <meta name="description" content="Pranay Mokida – 4+ years building security systems, automation tooling, and detection infrastructure across enterprise environments. Based in Hyderabad, India.">
-  <meta name="keywords" content="security analyst, automation, threat detection, incident response, Python, SIEM, CrowdStrike, Splunk, CyberArk, GRC, IAM">
+  <title>Pranay Mokida · Threat Hunting & Detection</title>
+  <meta name="description" content="Pranay Mokida – threat hunter and detection engineer. 4+ years investigating incidents, hunting threats across hybrid identity and cloud, and writing KQL detections and Python automation. Based in Hyderabad, India.">
+  <meta name="keywords" content="threat hunter, threat hunting, detection engineering, detection engineer, security automation, threat intelligence, incident investigation, MITRE ATT&CK, KQL, Microsoft Sentinel, Python, cloud security, Entra ID, Active Directory, Splunk, CrowdStrike, CyberArk">
   <meta name="author" content="Pranay Mokida">
   <link rel="canonical" href="https://pranaymokida.xyz/">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pranaymokida.xyz/">
-  <meta property="og:title" content="Pranay Mokida · Security & Automation">
-  <meta property="og:description" content="4+ years building detection systems, automation tooling, and security infrastructure at enterprise scale.">
+  <meta property="og:title" content="Pranay Mokida · Threat Hunting & Detection">
+  <meta property="og:description" content="Threat hunter and detection engineer: incident investigation, MITRE-mapped hunts, KQL detections and Python automation at enterprise scale.">
   <meta property="og:image" content="https://pranaymokida.xyz/og-image.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Pranay Mokida · Security & Automation">
-  <meta name="twitter:description" content="Security · Automation · Detection Engineering · 4+ years in enterprise environments">
+  <meta name="twitter:title" content="Pranay Mokida · Threat Hunting & Detection">
+  <meta name="twitter:description" content="Threat Hunting · Detection Engineering · Incident Investigation · 4+ years in enterprise environments">
   <meta name="twitter:image" content="https://pranaymokida.xyz/og-image.png">
 
   <!-- JSON-LD Structured Data -->
@@ -30,11 +30,11 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Pranay Mokida",
-    "jobTitle": "Security & Automation Engineer",
+    "jobTitle": "Threat Hunting & Detection Engineer",
     "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
     "email": "pranay.mokida@protonmail.com",
     "url": "https://pranaymokida.xyz",
-    "knowsAbout": ["Cybersecurity", "Threat Hunting", "Incident Response", "SIEM", "GRC", "CrowdStrike", "Splunk"]
+    "knowsAbout": ["Cybersecurity", "Security Incident Investigation", "Threat Hunting", "Threat Intelligence", "MITRE ATT&CK", "KQL", "Microsoft Sentinel", "Python", "Security Automation", "Cloud Security", "Identity Security", "Splunk", "CrowdStrike"]
   }
   </script>
 
@@ -85,8 +85,9 @@
         <span class="h-prompt">$</span> <span id="typewriter" class="typewriter accent"></span>
       </p>
       <p class="h-lede">
-        4+ years defending enterprise environments: detection engineering, IAM/PAM and GRC.
-        I write the scripts, tune the alerts and ship the tools. Now sharpening the offensive side through CTFs.
+        I hunt threats and build detections. 4+ years investigating security incidents across hybrid
+        Active Directory, Entra ID and cloud environments, writing KQL detections mapped to MITRE ATT&amp;CK and
+        the Python automation that turns findings into alerts. CTFs keep me thinking like the attacker.
       </p>
       <div class="h-cta">
         <a href="#projects" class="btn btn-primary">View work</a>
@@ -143,14 +144,15 @@
   <div class="container h-split">
     <div class="h-split-head">
       <p class="section-label">01 · About</p>
-      <h2 id="about-heading" class="section-title">Defender first.<br>Learning to attack next.</h2>
+      <h2 id="about-heading" class="section-title">Hunt first.<br>Then make it a detection.</h2>
       <img src="illustration.png" alt="Illustration of Pranay Mokida" width="140" height="140" class="h-avatar" loading="lazy">
     </div>
     <div class="h-split-body">
       <p>
-        I started on the defensive side: SOC triage, identity and privileged access, compliance programs.
-        That's four years of real alerts and real infrastructure at enterprise scale. Now I'm learning the other half, mapping
-        attacker techniques back to the controls I've been building.
+        My work starts with a hypothesis: what would an attacker do here, and what would it leave behind? I dig through
+        sign-in logs, endpoint telemetry and threat intel, map what I find to MITRE ATT&amp;CK, and turn every good hunt
+        into a detection so it never has to be found by hand again. Four years of real alerts at enterprise scale, with
+        CTFs on the side to keep the attacker's view sharp.
       </p>
       <p class="h-dim-p">
         I write everything down: tool teardowns, TILs and CTF walkthroughs. Click any area below to read related posts.
@@ -162,6 +164,7 @@
           <div class="h-chips">
             <a href="blog.html?domain=detection" class="h-chip">Detection Engineering</a>
             <a href="blog.html?domain=threat-hunting" class="h-chip">Threat Hunting</a>
+            <a href="blog.html?domain=threat-hunting" class="h-chip">Threat Intel &amp; MITRE</a>
             <a href="blog.html?domain=incident-response" class="h-chip">Incident Response</a>
             <a href="blog.html?domain=iam-pam" class="h-chip">IAM / PAM</a>
             <a href="blog.html?domain=malware-analysis" class="h-chip">Malware Analysis</a>
@@ -232,11 +235,12 @@
       <h2 id="skills-heading" class="section-title">Toolkit</h2>
     </div>
     <dl class="h-skills">
-      <div><dt>Detect &amp; respond</dt><dd>CrowdStrike Falcon · Splunk · Microsoft Sentinel · Threat Hunting · Malware &amp; IOC Analysis · CIRT</dd></div>
-      <div><dt>Identity &amp; access</dt><dd>CyberArk PAM · SailPoint IIQ · Active Directory · Azure AD · Intune · JumpCloud · OAuth / SAML</dd></div>
-      <div><dt>GRC</dt><dd>ISO 27001 / 27002 · ISMS · Risk Analysis · Audit Support · ServiceNow · Jira</dd></div>
-      <div><dt>Automation</dt><dd>Python · SQL · Bash · Power Automate · REST &amp; Gmail APIs · Git</dd></div>
-      <div><dt>Infrastructure</dt><dd>JAMF Pro · Kaspersky EDR · Azure · Office 365 · Firewall Analysis · Vuln Assessment</dd></div>
+      <div><dt>Threat hunting &amp; intel</dt><dd>Threat Hunting · MITRE ATT&amp;CK · Threat Intelligence · Hybrid Identity Threats · Malware &amp; IOC Analysis</dd></div>
+      <div><dt>Detect &amp; respond</dt><dd>Security Incident Investigation · Microsoft Sentinel (KQL) · Splunk (SPL) · Defender for Identity · CrowdStrike Falcon · Google SecOps · CIRT</dd></div>
+      <div><dt>Identity &amp; access</dt><dd>Active Directory · Entra ID · Conditional Access · PIM · CyberArk PAM · SailPoint · Okta · OAuth / SAML</dd></div>
+      <div><dt>Automation</dt><dd>Python · KQL · PowerShell · Microsoft Graph API · Tines · Logic Apps · LLM Agents · Git</dd></div>
+      <div><dt>Cloud &amp; infra</dt><dd>Azure · AWS · GCP · Intune · JAMF Pro · Firewalls · Vuln Assessment</dd></div>
+      <div><dt>GRC</dt><dd>ISO 27001 · SOC 2 · PCI DSS · Risk Analysis · Audit Support · ServiceNow · Jira</dd></div>
     </dl>
   </div>
 </section>

@@ -221,10 +221,10 @@
      Skill graph: force-directed, draggable, canvas
      ============================================================ */
   var DOMAIN_HUB = {
-    detection: 'Detect & respond', 'threat-hunting': 'Detect & respond', 'incident-response': 'Detect & respond',
-    forensics: 'Detect & respond', 'malware-analysis': 'Detect & respond', endpoint: 'Detect & respond',
+    detection: 'Detect & respond', 'incident-response': 'Detect & respond', forensics: 'Detect & respond', endpoint: 'Detect & respond',
+    'threat-hunting': 'Threat hunting & intel', 'malware-analysis': 'Threat hunting & intel',
     'iam-pam': 'Identity & access', grc: 'GRC', compliance: 'GRC', automation: 'Automation',
-    cloud: 'Infrastructure', network: 'Infrastructure', architecture: 'Infrastructure', vulnerability: 'Infrastructure',
+    cloud: 'Cloud & infra', network: 'Cloud & infra', architecture: 'Cloud & infra', vulnerability: 'Cloud & infra',
     'red-team': 'Offense', osint: 'Offense', ctf: 'Offense', 'web-security': 'Offense', privesc: 'Offense'
   };
 

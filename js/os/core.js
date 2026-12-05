@@ -273,15 +273,16 @@
      ============================================================ */
   var BOOT_LINES = [
     ['PM-BIOS v2.6.0  (c) 2026 Pranay Mokida Systems', 'h'],
-    ['CPU: Analyst Core i7 · 4+ yrs @ enterprise scale', ''],
+    ['CPU: Threat Hunter Core i7 · 4+ yrs @ enterprise scale', ''],
     ['Memory test: 4096 alerts triaged … OK', 'ok'],
     ['', ''],
     ['Detecting devices…', ''],
-    ['  CrowdStrike Falcon sensor ............ [ OK ]', 'ok'],
-    ['  Splunk / Sentinel SIEM ................ [ OK ]', 'ok'],
-    ['  CyberArk PAM vault .................... [ OK ]', 'ok'],
-    ['  SailPoint IIQ identity bus ............ [ OK ]', 'ok'],
-    ['  ISO 27001 controls module ............. [ OK ]', 'ok'],
+    ['  Sentinel KQL / Splunk SPL engine ...... [ OK ]', 'ok'],
+    ['  Threat hunting module (MITRE ATT&CK) .. [ OK ]', 'ok'],
+    ['  Threat intel feeds .................... [ OK ]', 'ok'],
+    ['  Incident investigation kit ............ [ OK ]', 'ok'],
+    ['  Hybrid identity: AD + Entra ID ........ [ OK ]', 'ok'],
+    ['  Cloud: Azure · AWS · GCP .............. [ OK ]', 'ok'],
     ['  Python automation coprocessor ......... [ OK ]', 'ok'],
     ['  Offensive toolkit (TryHackMe) ......... [LEARNING]', 'warn'],
     ['', ''],
@@ -580,7 +581,7 @@
     startMenu.setAttribute('role', 'menu');
     var sh = el('div', 'os-sm-head');
     sh.appendChild(el('strong', null, 'Pranay Mokida'));
-    sh.appendChild(el('span', null, 'Security & Automation'));
+    sh.appendChild(el('span', null, 'Threat Hunting & Detection'));
     startMenu.appendChild(sh);
     var list = el('div', 'os-sm-list');
     order.forEach(function (id) {

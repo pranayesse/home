@@ -98,10 +98,12 @@ window.addEventListener('DOMContentLoaded', () => {
   const el = document.getElementById('typewriter');
   if (el) {
     const texts = [
-      'Security Analyst',
       'Threat Hunter',
-      'Incident Responder',
-      'SOC Analyst',
+      'Detection Engineer · KQL',
+      'Incident Investigator',
+      'MITRE ATT&CK Mapper',
+      'Security Automation · Python',
+      'Cloud & Identity Security',
     ];
     let ti = 0, ci = 0, deleting = false;
 
