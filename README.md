@@ -18,11 +18,14 @@ detections mapped to MITRE ATT&CK, with the Python glue that ties it together.
 · `Security Automation (Python)` · `CyberArk / PAM` · `GRC`
 
 ### 📝 Writing
-- [Metadata as Identity: Supporting Social Engineering](https://pranaymokida.xyz/posts/metadata-as-identity-support-social-engineering.html)
-- [The Password Reset Identity Problem](https://pranaymokida.xyz/posts/password-reset-identity-problem.html)
-- [CrowdStrike Threat-Hunting Queries](https://pranaymokida.xyz/posts/crowdstrike-threat-hunting-queries.html)
-- [CyberArk PAM Security Monitoring](https://pranaymokida.xyz/posts/cyberark-pam-security-monitoring.html)
-- [Python SOC Automation](https://pranaymokida.xyz/posts/python-soc-automation.html)
+31 practical posts on identity security, threat hunting and detection. A few to start with:
+- [Hunting Suspicious Authentication in Microsoft Sentinel with KQL](https://pranaymokida.xyz/posts/sentinel-kql-suspicious-authentication-hunting.html)
+- [The Windows Event IDs Every Identity Threat Hunter Should Know](https://pranaymokida.xyz/posts/splunk-spl-windows-event-id-hunting.html)
+- [Containing an Identity Compromise: A Step-by-Step Playbook](https://pranaymokida.xyz/posts/identity-incident-response-containment.html)
+- [Building an LLM Triage Agent for Privileged Access Alerts (Safely)](https://pranaymokida.xyz/posts/llm-triage-agent-privileged-access-alerts.html)
+- [Your Internal CA Is Tier 0: ADCS Hygiene for Defenders](https://pranaymokida.xyz/posts/adcs-internal-pki-hygiene.html)
+
+All posts: [pranaymokida.xyz/blog.html](https://pranaymokida.xyz/blog.html)
 
 ### 🚩 Hands-on
 Active on [TryHackMe](https://tryhackme.com/p/pranayesse) — completed rooms

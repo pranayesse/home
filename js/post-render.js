@@ -48,7 +48,8 @@
       return r.text();
     })
     .then(function (md) {
-      bodyEl.innerHTML = marked.parse(md);
+      // the page header already shows the title, so drop the markdown's leading H1
+      bodyEl.innerHTML = marked.parse(md.replace(/^\s*# .*(\r?\n)+/, ''));
     })
     .catch(function () {
       bodyEl.innerHTML =
