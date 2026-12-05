@@ -421,6 +421,38 @@
     })(0);
   })();
 
+  /* ---------- Steam badges (steam-badges.json, refreshed daily by
+     .github/workflows/steam-badges-sync.yml) ---------- */
+  (function () {
+    var box = $('steam-badges'), row = $('steam-badges-row'), more = $('steam-badges-more');
+    fetch('steam-badges.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.badges || !data.badges.length) return;
+        window.PM_BADGES = data;
+        try { document.dispatchEvent(new CustomEvent('pm:badges', { detail: data })); } catch (e) { /* old browser */ }
+        if (!box || !row) return;
+        var SHOW = 8;
+        data.badges.slice(0, SHOW).forEach(function (b) {
+          var a = el('a', 'h-badge-ico');
+          a.href = b.link || data.badgesUrl; a.target = '_blank'; a.rel = 'noopener';
+          a.title = b.name + (b.game ? ' · ' + b.game : '') + (b.unlocked ? ' · ' + b.unlocked : '');
+          var img = el('img'); img.src = b.image; img.alt = b.name; img.loading = 'lazy'; img.width = 40; img.height = 40;
+          a.appendChild(img);
+          row.appendChild(a);
+        });
+        if (more) {
+          more.textContent = data.count + ' badges' + (data.steamLevel ? ' · lvl ' + data.steamLevel : '') + ' →';
+          more.href = data.badgesUrl;
+          if (window.PMOS && PMOS.apps && PMOS.apps.trophies) {
+            more.addEventListener('click', function (e) { if (document.body.classList.contains('os')) { e.preventDefault(); PMOS.open('trophies'); } });
+          }
+        }
+        box.hidden = false;
+      })
+      .catch(function () { /* keep hidden */ });
+  })();
+
   /* ---------- Copy email ---------- */
   var copyBtn = $('copy-email');
   if (copyBtn) {

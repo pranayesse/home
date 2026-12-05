@@ -332,3 +332,11 @@ Five flags (format `PM{...}`) are hidden in: the page source (HTML comment in `i
 ```
 
 To change a flag, update it where it's hidden, then replace its hash in `apps.js` (`echo -n 'PM{new_flag}' | sha256sum`).
+
+### Steam badges
+
+`steam-badges.json` is rewritten daily by `.github/workflows/steam-badges-sync.yml`, which runs `scripts/fetch-steam-badges.mjs` against the public Steam badges page. New badges show up in the Trophies app and the Gaming panel after the next run, with no API key needed. Keep the Steam profile and game details **public**.
+
+- Run it now: GitHub → Actions → *Sync Steam badges* → *Run workflow*.
+- Profile URL changed? Set a repo variable `STEAM_PROFILE`.
+- If Steam changes its page layout, the script logs "no badges parsed" and leaves the last good data untouched.

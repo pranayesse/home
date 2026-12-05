@@ -175,7 +175,43 @@
       exo.appendChild(ei);
       exo.appendChild(el('span', 'os-tro-glare'));
       tilt(exo);
-      b.appendChild(head); b.appendChild(now); b.appendChild(grid); b.appendChild(exo);
+      var badgeWrap = el('section', 'os-bdg');
+      b.appendChild(head); b.appendChild(now); b.appendChild(grid); b.appendChild(badgeWrap); b.appendChild(exo);
+
+      function renderBadges(data) {
+        badgeWrap.textContent = '';
+        if (!data || !data.badges || !data.badges.length) return;
+        var h = el('div', 'os-bdg-head');
+        h.appendChild(el('h4', null, 'Steam badges'));
+        var stats = [data.count + ' badges'];
+        if (data.steamLevel) stats.push('Steam level ' + data.steamLevel);
+        if (data.totalXp) stats.push(data.totalXp.toLocaleString() + ' XP');
+        h.appendChild(el('span', 'h-dim', stats.join(' · ')));
+        badgeWrap.appendChild(h);
+        var g = el('div', 'os-bdg-grid');
+        data.badges.forEach(function (bd, i) {
+          var a = el('a', 'os-bdg-item' + (bd.foil ? ' foil' : ''));
+          a.href = bd.link || data.badgesUrl; a.target = '_blank'; a.rel = 'noopener';
+          a.style.setProperty('--i', Math.min(i, 30));
+          var img = el('img'); img.src = bd.image; img.alt = ''; img.loading = 'lazy'; img.width = 64; img.height = 64;
+          a.appendChild(img);
+          var t = el('span', 'os-bdg-t');
+          t.appendChild(el('strong', null, bd.name));
+          var sub = [];
+          if (bd.game) sub.push(bd.game);
+          if (bd.level) sub.push('Lvl ' + bd.level);
+          if (bd.unlocked) sub.push(bd.unlocked);
+          t.appendChild(el('span', null, sub.join(' · ')));
+          a.appendChild(t);
+          if (bd.foil) a.appendChild(el('span', 'os-bdg-foil', 'FOIL'));
+          tilt(a);
+          g.appendChild(a);
+        });
+        badgeWrap.appendChild(g);
+        if (data.updated) badgeWrap.appendChild(el('p', 'h-dim os-bdg-upd', 'synced from Steam ' + data.updated.slice(0, 10) + ' · updates daily'));
+      }
+      renderBadges(window.PM_BADGES || null);
+      document.addEventListener('pm:badges', function (e) { renderBadges(e.detail); });
 
       function render(info) {
         grid.textContent = '';
