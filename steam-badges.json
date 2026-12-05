@@ -4,12 +4,12 @@
   "steamLevel": 36,
   "totalXp": 116,
   "count": 52,
-  "updated": "2026-12-05T17:36:06.829Z",
+  "updated": "2026-12-05T17:36:46.299Z",
   "badges": [
     {
       "name": "Power Player",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 329,
       "foil": false,
@@ -20,7 +20,7 @@
     {
       "name": "Steam Awards Nomination Committee 2026",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 75,
       "foil": false,
@@ -31,7 +31,7 @@
     {
       "name": "Steam Replay 2025",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 50,
       "foil": false,
@@ -42,7 +42,7 @@
     {
       "name": "Years of Service",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 400,
       "foil": false,
@@ -53,7 +53,7 @@
     {
       "name": "Steam Replay 2024",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 50,
       "foil": false,
@@ -64,7 +64,7 @@
     {
       "name": "Steam Replay 2023",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 50,
       "foil": false,
@@ -75,7 +75,7 @@
     {
       "name": "Steam Awards Nomination Committee 2023",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 100,
       "foil": false,
@@ -86,7 +86,7 @@
     {
       "name": "Steam Replay 2022",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 50,
       "foil": false,
@@ -97,7 +97,7 @@
     {
       "name": "Community Contributor - Legacy",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 10,
       "foil": false,
@@ -108,7 +108,7 @@
     {
       "name": "The Cappuccino Badge",
       "game": "Coffee Talk",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -119,7 +119,7 @@
     {
       "name": "My torch just ran out!",
       "game": "Don't Starve",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -130,7 +130,7 @@
     {
       "name": "MARS",
       "game": "DOOM",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -141,7 +141,7 @@
     {
       "name": "Wretch",
       "game": "Hades",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -152,7 +152,7 @@
     {
       "name": "Articulate",
       "game": "Influent",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -163,7 +163,7 @@
     {
       "name": "Spartan Logo",
       "game": "Metro Exodus",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -174,7 +174,7 @@
     {
       "name": "Time",
       "game": "Sid Meier's Civilization VI",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -185,7 +185,7 @@
     {
       "name": "Humble Pink Plort",
       "game": "Slime Rancher",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -196,7 +196,7 @@
     {
       "name": "Energy",
       "game": "SOMA",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -207,7 +207,7 @@
     {
       "name": "Unexpected",
       "game": "Superliminal",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -218,7 +218,7 @@
     {
       "name": "Winter 2021 - Badge Level 1",
       "game": "Winter Sale 2021",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -229,7 +229,7 @@
     {
       "name": "Steam Awards Nomination Committee 2021",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 50,
       "foil": false,
@@ -240,7 +240,7 @@
     {
       "name": "Steam Awards Nomination Committee 2021 Classic Edition",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": null,
       "foil": false,
@@ -251,7 +251,7 @@
     {
       "name": "Summer Collection - 2021 - Level 1",
       "game": "Summer Collection - 2021",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -262,7 +262,7 @@
     {
       "name": "Prisoner",
       "game": "BioShock 2 Remastered",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -273,7 +273,7 @@
     {
       "name": "Seaslug",
       "game": "BioShock Remastered",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -284,7 +284,7 @@
     {
       "name": "Visitor from the Future",
       "game": "Chronology",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 3,
       "xp": 300,
       "foil": false,
@@ -295,7 +295,7 @@
     {
       "name": "Gold",
       "game": "DUSK",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 4,
       "xp": 400,
       "foil": false,
@@ -306,7 +306,7 @@
     {
       "name": "Summer Sale 2021 - Lvl 1",
       "game": "Forge Your Fate",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -317,7 +317,7 @@
     {
       "name": "Guard",
       "game": "RUINER",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -328,7 +328,7 @@
     {
       "name": "Fresh off the mountain",
       "game": "Rise of the Tomb Raider",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -339,7 +339,7 @@
     {
       "name": "Hexahedron",
       "game": "The Talos Principle",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -350,7 +350,7 @@
     {
       "name": "Barely Surviving",
       "game": "Rust",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -361,7 +361,7 @@
     {
       "name": "Guardian Angel",
       "game": "Counter-Strike 2",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 4,
       "xp": 400,
       "foil": false,
@@ -372,7 +372,7 @@
     {
       "name": "Runaway",
       "game": "A Plague Tale: Innocence",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -383,7 +383,7 @@
     {
       "name": "Double",
       "game": "Duet",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -394,7 +394,7 @@
     {
       "name": "Apprentice",
       "game": "Life is Strange™",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -405,7 +405,7 @@
     {
       "name": "Silver Rank",
       "game": "Supraland",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -416,7 +416,7 @@
     {
       "name": "Muramasa",
       "game": "Terraria",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -427,7 +427,7 @@
     {
       "name": "Winter Collection - 2020 - Badge Level 2",
       "game": "Winter Collection - 2020",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -438,7 +438,7 @@
     {
       "name": "1",
       "game": "Human Fall Flat",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -449,7 +449,7 @@
     {
       "name": "EMT King",
       "game": "The Turing Test",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 3,
       "xp": 300,
       "foil": false,
@@ -460,7 +460,7 @@
     {
       "name": "Peasant",
       "game": "Trine",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -471,7 +471,7 @@
     {
       "name": "Steam Awards 2020 - 1",
       "game": "The Steam Awards - 2020",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 1,
       "xp": 100,
       "foil": false,
@@ -482,7 +482,7 @@
     {
       "name": "Lux the Cat",
       "game": "Lightmatter",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 4,
       "xp": 400,
       "foil": false,
@@ -493,7 +493,7 @@
     {
       "name": "Soul Orb",
       "game": "Munin",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 4,
       "xp": 400,
       "foil": false,
@@ -504,7 +504,7 @@
     {
       "name": "SPAAACE!",
       "game": "Portal 2",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 5,
       "xp": 500,
       "foil": false,
@@ -515,7 +515,7 @@
     {
       "name": "Tuesday",
       "game": "POSTAL 2",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 2,
       "xp": 200,
       "foil": false,
@@ -526,7 +526,7 @@
     {
       "name": "Steam Awards Nomination Committee 2020",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 100,
       "foil": false,
@@ -537,7 +537,7 @@
     {
       "name": "Debut Badge Level 3",
       "game": "The Debut Collection",
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": 3,
       "xp": 300,
       "foil": false,
@@ -548,7 +548,7 @@
     {
       "name": "Community Patron - Legacy",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 20,
       "foil": false,
@@ -559,7 +559,7 @@
     {
       "name": "Gem Maker",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 100,
       "foil": false,
@@ -570,7 +570,7 @@
     {
       "name": "Community Leader",
       "game": null,
-      "image": "https://community.akamai.steamstatic.com/public/shared/images/trans.gif",
+      "image": "https://community.fastly.steamstatic.com/public/shared/images/trans.gif",
       "level": null,
       "xp": 500,
       "foil": false,
