@@ -58,7 +58,8 @@ export function parseUnlocked(s, now = new Date()) {
 
 /** Parse one badges page. Exported for the self-test. */
 export function parsePage(html) {
-  const rows = html.split(/<div class="badge_row\b/).slice(1);
+  // Steam puts other attributes (data-panel, role…) before class, so split on the class itself.
+  const rows = html.split(/class="badge_row(?:\s[^"]*)?"/).slice(1);
   const badges = rows.map((row) => {
     const link = first(/class="badge_row_overlay"\s+href="([^"]+)"/, row) || first(/href="([^"]+\/(?:gamecards|badges)\/[^"]*)"/, row);
     const img = first(/class="badge_info_image"[\s\S]*?<img[^>]+src="([^"]+)"/, row);
