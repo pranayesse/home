@@ -31,12 +31,12 @@
 
   var FS = {
     'about.txt': [
-      ['Pranay Mokida · Security & Automation', 'acc'],
+      ['Pranay Mokida · Threat Hunting & Detection', 'acc'],
       ['Hyderabad, India · 4+ years in enterprise security'],
       [''],
-      ['Started on the defensive side: SOC triage, identity and privileged'],
-      ['access, compliance programs. Now learning the other half, mapping'],
-      ['attacker techniques back to the controls I build.'],
+      ['Hunt first, then make it a detection. I investigate incidents,'],
+      ['hunt across hybrid identity and cloud, map findings to MITRE ATT&CK'],
+      ['and ship KQL detections plus Python automation.'],
       [''],
       ['Run `open about` for the full window.', 'mut']
     ],
@@ -202,7 +202,7 @@
           ['There may be a few commands not on this list.', 'mut']
         ]);
       };
-      C.whoami = function () { print('pranay — security & automation engineer, part-time CTF player, full-time tinkerer.'); };
+      C.whoami = function () { print('pranay — threat hunter & detection engineer, part-time CTF player, full-time tinkerer.'); };
       C.pwd = function () { print(cwd); };
       C.ls = function (args) {
         var all = args.indexOf('-a') !== -1 || args.indexOf('-la') !== -1 || args.indexOf('-al') !== -1;

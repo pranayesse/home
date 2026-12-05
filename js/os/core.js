@@ -273,7 +273,7 @@
      ============================================================ */
   var BOOT_LINES = [
     ['PM-BIOS v2.6.0  (c) 2026 Pranay Mokida Systems', 'h'],
-    ['CPU: Analyst Core i7 · 4+ yrs @ enterprise scale', ''],
+    ['CPU: Threat Hunter Core i7 · 4+ yrs @ enterprise scale', ''],
     ['Memory test: 4096 alerts triaged … OK', 'ok'],
     ['', ''],
     ['Detecting devices…', ''],
@@ -581,7 +581,7 @@
     startMenu.setAttribute('role', 'menu');
     var sh = el('div', 'os-sm-head');
     sh.appendChild(el('strong', null, 'Pranay Mokida'));
-    sh.appendChild(el('span', null, 'Security & Automation'));
+    sh.appendChild(el('span', null, 'Threat Hunting & Detection'));
     startMenu.appendChild(sh);
     var list = el('div', 'os-sm-list');
     order.forEach(function (id) {

@@ -1,10 +1,10 @@
 # Pranay Mokida
 
-**Security & Automation** · Hyderabad, India
+**Threat Hunting & Detection** · Hyderabad, India
 
-4+ years building detection systems, automation tooling, and security
-infrastructure across enterprise environments — threat detection, incident
-response, and the Python glue that ties it together.
+4+ years investigating security incidents and hunting threats across hybrid
+identity and cloud environments, then turning what I find into KQL
+detections mapped to MITRE ATT&CK, with the Python glue that ties it together.
 
 🌐 **Website:** [pranaymokida.xyz](https://pranaymokida.xyz)
 ✍️ **Blog:** [pranaymokida.xyz/blog.html](https://pranaymokida.xyz/blog.html)
