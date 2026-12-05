@@ -4,9 +4,4 @@ Allow: /
 # Unpublished post scaffold — full of [EDIT: ...] placeholders, not real content
 Disallow: /posts/_template.html
 
-# Nothing to see here. Definitely not a vault.
-Disallow: /vault/
-
-# PM{r0b075_c4n7_k33p_53cr375}
-
 Sitemap: https://pranaymokida.xyz/sitemap.xml

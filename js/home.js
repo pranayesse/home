@@ -346,15 +346,9 @@
     var hero = $('live-game');
     var strip = $('steam-now');
     if (!hero && !strip) return;
-    var key = 'pm-steam-v2';
-
-    function publish(info) {
-      window.PM_STEAM = info;
-      try { document.dispatchEvent(new CustomEvent('pm:steam', { detail: info })); } catch (e) { /* old browser */ }
-    }
+    var key = 'pm-steam';
 
     function show(info) {
-      publish(info);
       var label, val, live = false;
       if (info && info.inGame) { label = 'Playing now on Steam'; val = info.inGame; live = true; }
       else if (info && info.recent) { label = 'Recently played on Steam'; val = info.recent + (info.hours ? ' · ' + info.hours + 'h past 2 weeks' : ''); }
@@ -373,7 +367,6 @@
       }
     }
     function fallback() {
-      publish(null);
       if (hero) {
         hero.textContent = '';
         var a = el('a', null, 'steamcommunity/Pranayesse');
@@ -388,13 +381,7 @@
       return {
         inGame: q('onlineState') === 'in-game' ? (q('inGameInfo > gameName') || 'a game') : '',
         recent: q('mostPlayedGames > mostPlayedGame > gameName'),
-        hours: q('mostPlayedGames > mostPlayedGame > hoursPlayed'),
-        games: Array.prototype.map.call(doc.querySelectorAll('mostPlayedGames > mostPlayedGame'), function (g) {
-          var t = function (sel) { var n = g.querySelector(sel); return n ? n.textContent.trim() : ''; };
-          var link = t('gameLink');
-          var m = link.match(/\/app\/(\d+)/);
-          return { name: t('gameName'), link: link, appid: m ? m[1] : '', logo: t('gameLogo'), recent: t('hoursPlayed'), total: t('hoursOnRecord') };
-        })
+        hours: q('mostPlayedGames > mostPlayedGame > hoursPlayed')
       };
     }
 
@@ -419,38 +406,6 @@
         })
         .catch(function () { attempt(i + 1); });
     })(0);
-  })();
-
-  /* ---------- Steam badges (steam-badges.json, refreshed daily by
-     .github/workflows/steam-badges-sync.yml) ---------- */
-  (function () {
-    var box = $('steam-badges'), row = $('steam-badges-row'), more = $('steam-badges-more');
-    fetch('steam-badges.json', { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (data) {
-        if (!data || !data.badges || !data.badges.length) return;
-        window.PM_BADGES = data;
-        try { document.dispatchEvent(new CustomEvent('pm:badges', { detail: data })); } catch (e) { /* old browser */ }
-        if (!box || !row) return;
-        var SHOW = 8;
-        data.badges.slice(0, SHOW).forEach(function (b) {
-          var a = el('a', 'h-badge-ico');
-          a.href = b.link || data.badgesUrl; a.target = '_blank'; a.rel = 'noopener';
-          a.title = b.name + (b.game ? ' · ' + b.game : '') + (b.unlocked ? ' · ' + b.unlocked : '');
-          var img = el('img'); img.src = b.image; img.alt = b.name; img.loading = 'lazy'; img.width = 40; img.height = 40;
-          a.appendChild(img);
-          row.appendChild(a);
-        });
-        if (more) {
-          more.textContent = data.count + ' badges' + (data.steamLevel ? ' · lvl ' + data.steamLevel : '') + ' →';
-          more.href = data.badgesUrl;
-          if (window.PMOS && PMOS.apps && PMOS.apps.trophies) {
-            more.addEventListener('click', function (e) { if (document.body.classList.contains('os')) { e.preventDefault(); PMOS.open('trophies'); } });
-          }
-        }
-        box.hidden = false;
-      })
-      .catch(function () { /* keep hidden */ });
   })();
 
   /* ---------- Copy email ---------- */
