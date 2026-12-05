@@ -13,8 +13,9 @@ response, and the Python glue that ties it together.
 ---
 
 ### 🛠️ Focus areas
-`Threat Detection` · `Incident Response` · `SIEM` · `CrowdStrike` · `Splunk`
-· `CyberArk / PAM` · `IAM` · `GRC` · `Python Automation`
+`Security Incident Investigation` · `Threat Hunting` · `Threat Intelligence` · `MITRE ATT&CK`
+· `KQL / Sentinel` · `Splunk` · `Hybrid Identity (AD + Entra ID)` · `Cloud (Azure · AWS · GCP)`
+· `Security Automation (Python)` · `CyberArk / PAM` · `GRC`
 
 ### 📝 Writing
 - [Metadata as Identity: Supporting Social Engineering](https://pranaymokida.xyz/posts/metadata-as-identity-support-social-engineering.html)

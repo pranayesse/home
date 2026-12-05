@@ -48,10 +48,12 @@
       ['2018–2022  NIIT University     B.Tech CS · Cyber Security', 'mut']
     ],
     'skills.md': [
-      ['## Detect & respond', 'acc'], ['CrowdStrike Falcon, Splunk, Sentinel, threat hunting, IOC analysis'],
-      ['## Identity & access', 'acc'], ['CyberArk PAM, SailPoint IIQ, AD / Azure AD, Intune, OAuth / SAML'],
-      ['## GRC', 'acc'], ['ISO 27001/27002, ISMS, risk analysis, audit support'],
-      ['## Automation', 'acc'], ['Python, SQL, Bash, Power Automate, REST APIs, Git'],
+      ['## Detect & respond', 'acc'], ['Security incident investigation, Sentinel (KQL), Splunk (SPL), Defender for Identity, CrowdStrike'],
+      ['## Threat hunting & intel', 'acc'], ['Hypothesis-driven hunts, MITRE ATT&CK mapping, threat intelligence, hybrid identity threats'],
+      ['## Identity & access', 'acc'], ['Active Directory, Entra ID, Conditional Access, PIM, CyberArk PAM, SailPoint, Okta'],
+      ['## Automation', 'acc'], ['Python, KQL, PowerShell, Microsoft Graph, Tines, Logic Apps, LLM agents'],
+      ['## Cloud', 'acc'], ['Azure, AWS (IAM, CloudTrail), GCP IAM, Intune'],
+      ['## GRC', 'acc'], ['ISO 27001, SOC 2, PCI DSS, risk analysis, audit support'],
       ['Try `nmap pranay` for a fancier view.', 'mut']
     ],
     'contact.txt': function () {
@@ -302,10 +304,12 @@
       C.nmap = function (args) {
         var target = args.filter(function (a) { return a.charAt(0) !== '-'; })[0] || 'pranay';
         var rows = [
-          ['443/tcp', 'open', 'detection-engineering', 'CrowdStrike, Splunk, Sentinel'],
-          ['636/tcp', 'open', 'identity-access', 'CyberArk PAM, SailPoint, AD'],
-          ['2700/tcp', 'open', 'grc-iso27001', 'ISO 27001/27002, ISMS, audits'],
-          ['8080/tcp', 'open', 'python-automation', 'Python, SQL, Power Automate'],
+          ['443/tcp', 'open', 'incident-investigation', 'Sentinel KQL, Splunk SPL, CIRT'],
+          ['4444/tcp', 'open', 'threat-hunting', 'MITRE ATT&CK, threat intel'],
+          ['636/tcp', 'open', 'hybrid-identity', 'AD + Entra ID, CyberArk, SailPoint'],
+          ['8080/tcp', 'open', 'security-automation', 'Python, KQL, PowerShell, Tines'],
+          ['9443/tcp', 'open', 'cloud-security', 'Azure, AWS, GCP'],
+          ['2700/tcp', 'open', 'grc-iso27001', 'ISO 27001, SOC 2, PCI DSS'],
           ['1337/tcp', 'open', 'ctf-offense', 'TryHackMe (learning)'],
           ['3074/tcp', 'open', 'gaming', 'Steam · after hours'],
           ['23/tcp', 'filtered', 'telnet', 'it\'s 2026']
