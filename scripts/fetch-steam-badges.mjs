@@ -114,6 +114,12 @@ async function main() {
       log('markers: badge_row', count(/badge_row/g), 'badge_info_image', count(/badge_info_image/g),
           'badge_info_title', count(/badge_info_title/g), 'badge_info_unlocked', count(/badge_info_unlocked/g),
           'private', count(/profile_private_info|private_profile/g), 'parsed', page.badges.length);
+      const d = res.text.indexOf('badge_info_description');
+      if (d >= 0) log('desc snippet:', res.text.slice(d - 20, d + 500).replace(/\s+/g, ' '));
+      const t = res.text.indexOf('class="badge_title"');
+      if (t >= 0) log('title snippet:', res.text.slice(t, t + 300).replace(/\s+/g, ' '));
+      const x = res.text.search(/profile_xp_block|badges_sheet_xp|XP<\/span>/);
+      if (x >= 0) log('xp snippet:', res.text.slice(x - 100, x + 500).replace(/\s+/g, ' '));
       const i = res.text.indexOf('badge_row');
       if (i >= 0) log('snippet:', res.text.slice(Math.max(0, i - 40), i + 600).replace(/\s+/g, ' '));
       else log('head snippet:', res.text.slice(0, 400).replace(/\s+/g, ' '));
