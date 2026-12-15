@@ -21,11 +21,20 @@ recorded to a private Google Sheet owned by the site author:
   - Approximate device memory, CPU core count, touch support
   - Network connection type and downlink speed
   - Cookie-enabled flag and Do-Not-Track setting
-  - The referring URL, and the page/title you landed on
+  - Referring origin, homepage path and title
   - A timestamp
 
-This data is collected to understand who visits the site. It is not sold or
-shared. One entry is recorded per browser session.
+The homepage attempts one technical record per tab session. To measure
+portfolio interest, it also sends a record per homepage load with the
+traffic source category, device category, UTC day and hour, and an estimate
+of possible automation. When you switch tabs or leave, it sends counts of
+portfolio sections seen and contact, GitHub, LinkedIn and résumé link
+clicks, plus estimated active time (up to 30 seconds after an interaction
+or return). These extra records include timestamps but no IP field or
+visitor ID. We do not sell this data.
+
+Global Privacy Control or Do Not Track (1) disables these Google Sheet
+writes. The homepage still requests approximate location for the widget.
 
 Third party
 -----------
@@ -37,4 +46,4 @@ Contact / requests
 To ask what is stored about you, or to have it removed:
   pranay.mokida@protonmail.com
 
-Last updated: 2026-06-09
+Last updated: 2026-12-15

@@ -622,8 +622,97 @@ window.addEventListener('DOMContentLoaded', () => {
        footer (privacy.txt) accurate if you enable this. */
     const RECON_LOG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxmb7_JlIxvw-FDDItAr9qobGNaxbKuseIxYVG4CG_Huz4ag_9rVRQ33U1e0488EBld5g/exec';
 
+    // Keep engagement totals separate from the existing per-session IP row.
+    function sendMetrics(fields) {
+      fetch(RECON_LOG_ENDPOINT, {
+        method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ ts: new Date().toISOString(), ...fields })
+      }).catch(() => {});
+    }
+
+    function trackPortfolio() {
+      const host = document.referrer ? new URL(document.referrer).hostname : '';
+      const source = !host ? 'direct_or_unknown' :
+        host === location.hostname ? 'internal' :
+        /(^|\.)(linkedin\.com|lnkd\.in)$/.test(host) ? 'linkedin' :
+        /(^|\.)github\.com$/.test(host) ? 'github' :
+        /(^|\.)google\.[a-z]{2,3}(\.[a-z]{2})?$/.test(host) ? 'google' : 'other';
+      const device = /iPad|Tablet|Android(?!.*Mobile)/i.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+        ? 'tablet' : /Mobile|iPhone|iPod/i.test(ua) ? 'mobile' : 'desktop';
+      const now = new Date();
+      sendMetrics({
+        event: 'portfolio_view', source, device,
+        weekday_utc: now.getUTCDay(), hour_utc: now.getUTCHours(),
+        traffic_hint: /bot\b|crawler|spider|headless/i.test(ua) || navigator.webdriver
+          ? 'possible_automation' : 'unclassified'
+      });
+
+      const sections = ['about', 'experience', 'skills', 'certifications', 'projects', 'contact']
+        .map(id => document.getElementById(id)).filter(Boolean);
+      const seen = new Set();
+      let totals = {};
+      function count(key) { totals[key] = (totals[key] || 0) + 1; }
+      function checkSections() {
+        if (document.hidden) return;
+        for (const section of sections) {
+          if (seen.has(section.id)) continue;
+          const rect = section.getBoundingClientRect();
+          const visible = Math.min(rect.bottom, innerHeight) - Math.max(rect.top, 0);
+          if (rect.height && visible >= Math.min(rect.height, innerHeight) / 2) {
+            seen.add(section.id);
+            count('view_' + section.id);
+          }
+        }
+      }
+      checkSections();
+      window.addEventListener('resize', checkSections);
+      window.addEventListener('scroll', checkSections, { passive: true });
+      document.addEventListener('click', e => {
+        if (e.target.closest('#copy-email')) return count('click_copy_email');
+        const link = e.target.closest('a[href]');
+        if (!link) return;
+        if (link.hasAttribute('data-resume') || /\b(resume|cv)\.pdf$/i.test(link.pathname))
+          count('click_resume');
+        else if (link.protocol === 'mailto:') count('click_email');
+        else if (/(^|\.)linkedin\.com$/.test(link.hostname)) count('click_linkedin');
+        else if (/(^|\.)github\.com$/.test(link.hostname)) count('click_github');
+      }, true);
+
+      // Credit at most 30 seconds after each interaction, only while visible.
+      let start = document.hidden ? null : performance.now();
+      let active = 0;
+      function updateTime() {
+        const end = performance.now();
+        if (start !== null) active += Math.min(30000, end - start);
+        start = document.hidden ? null : end;
+      }
+      for (const type of ['pointerdown', 'keydown', 'scroll', 'click']) {
+        document.addEventListener(type, updateTime, { passive: true });
+      }
+      function flush() {
+        updateTime();
+        start = null;
+        if (active >= 1) totals.active_ms = Math.round(active);
+        if (Object.keys(totals).length) sendMetrics({ event: 'portfolio_engagement', ...totals });
+        totals = {};
+        active = 0;
+      }
+      function resume() {
+        updateTime();
+        checkSections();
+      }
+      document.addEventListener('visibilitychange', () => document.hidden ? flush() : resume());
+      window.addEventListener('pagehide', flush);
+      window.addEventListener('pageshow', resume);
+    }
+
+    const loggingEnabled = RECON_LOG_ENDPOINT && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
+    if (loggingEnabled) trackPortfolio();
+
     function logRecon(geo) {
-      if (!RECON_LOG_ENDPOINT) return;
+      if (!loggingEnabled) return;
       if (sessionStorage.getItem('pm-recon-logged')) return; // once per session
       try {
         const g = geo || {};
@@ -671,18 +760,13 @@ window.addEventListener('DOMContentLoaded', () => {
           cookies_enabled: nav.cookieEnabled,
           dnt: nav.doNotTrack || null,
           // --- visit ---
-          referrer: document.referrer || null,
+          event: 'recon',
+          referrer: document.referrer ? new URL(document.referrer).origin : null,
           page: location.pathname,
-          page_url: location.href,
+          page_url: location.origin + location.pathname,
           title: document.title
         };
-        fetch(RECON_LOG_ENDPOINT, {
-          method: 'POST',
-          mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload),
-          keepalive: true
-        }).catch(() => {});
+        sendMetrics(payload);
         sessionStorage.setItem('pm-recon-logged', '1');
       } catch (_) { /* never let logging break the page */ }
     }
