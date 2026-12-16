@@ -472,6 +472,13 @@ body.home .nav-links { gap: 1.35rem; }
 .h-card-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.15rem 1.1rem; flex: 1; }
 .h-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
+@media (min-width: 961px) {
+  .h-cards > .h-card--featured { grid-row: span 2; }
+}
+@media (min-width: 561px) {
+  .h-cards > .h-card--interactive { grid-column: span 2; }
+}
+
 /* ---------- Live grid: GitHub left, THM + writing, gaming below ---------- */
 .h-activity {
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
