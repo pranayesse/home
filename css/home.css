@@ -454,9 +454,8 @@ body.home .nav-links { gap: 1.35rem; }
 .h-feed li.h-dim { display: block; border-top: 0; padding: 0.25rem 0; }
 .h-heat[hidden] { display: none; }
 
-/* ---------- Featured project (image card, spans 2 columns) ---------- */
+/* ---------- Projects with previews ---------- */
 .h-card--featured {
-  grid-column: span 2;
   padding: 0;
   overflow: hidden;
   background: var(--surface);
@@ -470,14 +469,8 @@ body.home .nav-links { gap: 1.35rem; }
   background: #dcdfd9;
 }
 .h-card-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.15rem 1.1rem; flex: 1; }
-.h-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-
-@media (min-width: 961px) {
-  .h-cards > .h-card--featured { grid-row: span 2; }
-}
-@media (min-width: 561px) {
-  .h-cards > .h-card--interactive { grid-column: span 2; }
-}
+.h-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#eye-preview { background: var(--bg); }
 
 /* ---------- Live grid: GitHub left, THM + writing, gaming below ---------- */
 .h-activity {
@@ -514,7 +507,7 @@ body.home .nav-links { gap: 1.35rem; }
 .h-exo[hidden] { display: none; }
 
 @media (max-width: 960px) {
-  .h-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .h-card--featured { grid-column: span 2; }
   .h-activity {
     grid-template-columns: 1fr 1fr;
     grid-template-areas: "gh gh" "thm write" "game game";
