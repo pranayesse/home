@@ -33,7 +33,7 @@ body:has(#dock[hidden]) #cue{bottom:7%} #actions{display:flex;justify-content:ce
 @media(max-height:560px){#cue{bottom:55px}#actions button{padding:4px 9px;font-size:11px}#actions{margin-top:4px}#meaning{font-size:12px;max-width:96%}#meter{display:none}#brand{font-size:0}#compare{top:14%}}
 </style><main>
 <canvas id="field" tabindex="0" aria-label="Interactive graphics. Use your pointer or the arrow keys and Space. Escape returns home."></canvas>
-<button id=enter onclick="selectMode(0)">Enter</button>
+<button id=enter aria-label="Enter guided journey" onclick="journey()">Enter</button>
 <div id=cue aria-live=polite><div id=title></div><div id=meaning></div><div id=desc></div><div id=progress hidden><i></i></div><div id=actions></div></div>
 <div id=meter></div>
 <div id=dock><button aria-label="Previous perspective" onclick="go(-1)">‹</button><nav aria-label="Choose a perspective"></nav><button aria-label="Next perspective" onclick="go(1)">›</button></div>
@@ -297,7 +297,7 @@ $('progress').firstChild.style.width='0%'
 $('range').value=100
 buttons()}
 function buttons(){
-if(mode<0){action.innerHTML=opt('Free exploration','selectMode(0)')+opt('Blind mode','mystery()')+opt('Guided journey','journey()');return}
+if(mode<0){action.innerHTML=opt('Guided journey','journey()')+opt('Blind mode','mystery()')+opt('Free exploration','selectMode(0)');return}
 if(relief){action.innerHTML=opt('Home','selectMode(-1)')+opt('Replay','selectMode(mode)');return}
 action.innerHTML=(shown?opt('Reflect','reflect()')+opt('Share','sharing()'):opt('Reveal','uncover()'))+opt('Find calm','peace()')+opt(guided?idx===route.length-1?'Finish →':'Next →':blind?'Another →':'Next →','advance()')}
 function mystery(){guided=false;blind=true;selectMode((Math.max(0,mode)+1+Math.floor(Math.random()*29))%30)}
@@ -426,7 +426,7 @@ document.addEventListener("pointerdown",e=>{if(mode>=0&&!ac&&!quiet&&e.target!==
 field.onpointermove=e=>{if(!paused)point(e)}
 field.onpointerup=field.onpointercancel=()=>{lastDown=false;if(mode>=18&&!rest&&hold&&!relief){energy++;trail.push([px,py,t]);trail=trail.slice(-20);ping(320,px,.09,.6)}if(mode===11&&hold&&!rest){trail.push([px,py,t]);ping(294,px,.12,2.7)}hold=false}
 window.onblur=()=>{hold=false;keys.clear()}
-window.onkeydown=e=>{if(panel.open||info.open||e.repeat||e.target.type==="range")return;let k=e.key;if(k==='Escape'){selectMode(-1);return}if(k.toLowerCase()==='e'&&hiddenWork){refuel();return}if(k==='p'&&mode>=0){freeze(!paused);return}if(paused)return;if((guided||blind)&&/^[1-9\[\]]$/.test(k))return;if(k==='['||k===']'){go(k==='['?-1:1);return}if(/^[1-9]$/.test(k)){selectMode(+k-1);return}
+window.onkeydown=e=>{if(panel.open||info.open||e.repeat||e.target.type==="range")return;let k=e.key;if(k==='Enter'&&mode<0&&(e.target===document.body||e.target===field)){e.preventDefault();journey();return}if(k==='Escape'){selectMode(-1);return}if(k.toLowerCase()==='e'&&hiddenWork){refuel();return}if(k==='p'&&mode>=0){freeze(!paused);return}if(paused)return;if((guided||blind)&&/^[1-9\[\]]$/.test(k))return;if(k==='['||k===']'){go(k==='['?-1:1);return}if(/^[1-9]$/.test(k)){selectMode(+k-1);return}
 if(k.startsWith('Arrow')||k===' '&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();audio();keys.add(k);active=true;if(k===' '){register();hold=true;if(mode===5)rest=true}}}
 window.onkeyup=e=>{keys.delete(e.key);if(e.key===' '){hold=false;lastDown=false}}
 
