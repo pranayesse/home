@@ -318,6 +318,22 @@
     .icon-movies   { background: rgba(239,68,68,0.12); }
     .icon-privacy  { background: rgba(16,185,129,0.12); }
     .icon-reddit   { background: rgba(255,69,0,0.12); }
+
+    .personal-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      margin-bottom: 2.5rem;
+      color: var(--text);
+    }
+    .personal-feature canvas { display: block; width: 100%; min-width: 0; background: var(--bg); }
+    .personal-feature .feature-copy { padding: 1.5rem 2rem; }
+    .personal-feature h2 { color: var(--text); font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .personal-feature .feature-link { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+    @media (max-width: 800px) {
+      .personal-feature { grid-template-columns: minmax(0, 1fr); }
+      .personal-feature .feature-copy { padding: 1.25rem; }
+    }
   </style>
 </head>
 <body>
@@ -379,6 +395,16 @@
 <!-- ========== MAIN CONTENT ========== -->
 <div class="links-body">
   <div class="container">
+
+    <a id="behind-my-eyes" class="link-section personal-feature" href="behind-my-eyes/" target="_blank" rel="noopener">
+      <canvas id="eye-preview" width="1200" height="600" aria-hidden="true"></canvas>
+      <div class="feature-copy">
+        <p class="section-label">Featured · Interactive art</p>
+        <h2>Behind My Eyes</h2>
+        <p class="ls-desc">What does it feel like to focus on one thing when everything else wants your attention? I built 30 interactive studies of perception. Move, hold or drag to shape the light and sound.</p>
+        <span class="feature-link">Explore Behind My Eyes ↗</span>
+      </div>
+    </a>
 
     <div class="links-columns">
 
@@ -628,5 +654,6 @@
 </div>
 
 <script src="js/main.js"></script>
+<script src="js/eye-preview.js"></script>
 </body>
 </html>
