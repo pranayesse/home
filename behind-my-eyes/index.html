@@ -394,16 +394,27 @@ document.querySelector('nav').innerHTML=modes.map(([a,b,d,col,icon],i)=>'<button
 let W,H,X,Y,R,D,mode=-1,t=0,prev=0,px=0,py=0,x=0,y=0,active=false,hold=false,paused=false,quiet=false,keys=new Set(),stress=0,energy=0,vel=0,angle=0,base=0,dragStart=0,focus=0,trail=[],next=0,tone=0,ac,master,voices=[],sfx,beat=0,seq=0,oldPhase=0,rest=false
 function resize(){W=innerWidth;H=innerHeight;D=min(devicePixelRatio||1,2,1900/W);if(field.width!==Math.floor(W*D)||field.height!==Math.floor(H*D)){field.width=W*D;field.height=H*D;}c.setTransform(D,0,0,D,0,0);X=W/2;Y=H*.39;R=min(W*.405,H*.248);if(W<=600){Y=H*.385;R=min(W*.44,H*.223,max(65,H*.6-203))}if(H<=550){Y=H*.36;R=min(W*.3,H*.19)}}
 onresize=resize;resize()
-function audio(){if(quiet||paused||info.open)return
-if(!ac){ac=new AudioContext();master=ac.createGain();let comp=ac.createDynamicsCompressor();master.gain.value=0;master.connect(comp);comp.connect(ac.destination)
+const AudioEngine=window.AudioContext||window.webkitAudioContext
+function audio(){if(!AudioEngine||quiet||paused||info.open)return
+// Request media playback during a gesture on Safari. Other browsers may lack AudioSession.
+if(!ac||ac.state!=='running'){
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+}
+if(!ac){ac=new AudioEngine();
+ac.addEventListener('statechange',soundUI);master=ac.createGain();let comp=ac.createDynamicsCompressor();master.gain.value=0;master.connect(comp);comp.connect(ac.destination)
 for(let i=0;i<6;i++){let o=ac.createOscillator(),g=ac.createGain(),pan=ac.createStereoPanner();o.type=i===4?'triangle':'sine';g.gain.value=0;o.connect(g);g.connect(pan);pan.connect(master);o.start();voices.push([o,g,pan])}
 let buf=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),a=buf.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1
 let src=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();src.buffer=buf;src.loop=true;filter.type='lowpass';filter.frequency.value=300;g.gain.value=0;src.connect(filter);filter.connect(g);g.connect(master);src.start();sfx=[filter,g]}
-ac.resume();level()}
+if(ac.state!=='running')ac.resume().then(soundUI,soundUI)
+soundUI();level()}
 function level(){if(ac)master.gain.setTargetAtTime(quiet||paused||info.open||panel.open||document.hidden?0:+$('volume').value*.007*(.18+.82*intensity)*(calm.checked?.55:1),ac.currentTime,.05)}
 $('volume').oninput=calm.onchange=level
-function soundUI(){$('sound').innerHTML='<svg width="19" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="'+(quiet?'M3 3L17 17M3 11V9M8 16V11M13 4V9M18 9V11':'M2 8V12M6 4V16M10 1V19M14 5V15M18 8V12')+'"/></svg><span>Sound '+(quiet?'off':'on')+'</span>';$('sound').setAttribute('aria-label',quiet?'Unmute':'Mute')}
-function mute(){quiet=!quiet;soundUI();if(!quiet)audio();level()}soundUI()
+function needsTap(){return !quiet&&((ac&&ac.state!=='running')||(!ac&&mode>=0))}
+function soundUI(){
+if(!AudioEngine){$("sound").hidden=true;return}
+const retry=needsTap()
+$('sound').innerHTML='<svg width="19" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" fill="none"><path d="'+(quiet?'M3 3L17 17M3 11V9M8 16V11M13 4V9M18 9V11':'M2 8V12M6 4V16M10 1V19M14 5V15M18 8V12')+'"/></svg><span>'+(retry?'Start sound':quiet?'Sound off':'Sound on')+'</span>';$('sound').setAttribute('aria-label',quiet?'Unmute':retry?'Start sound':'Mute')}
+function mute(){if(needsTap()){audio();return}quiet=!quiet;soundUI();if(!quiet)audio();level()}soundUI()
 function ping(f,p=0,g=.12,d=.9,fall=1){if(!ac||quiet||paused)return
 let o=ac.createOscillator(),v=ac.createGain(),pan=ac.createStereoPanner(),a=ac.currentTime;o.frequency.setValueAtTime(f,a);o.frequency.exponentialRampToValueAtTime(f*fall,a+d);pan.pan.value=clamp(p,-1,1);v.gain.setValueAtTime(0,a);v.gain.linearRampToValueAtTime(g,a+.017);v.gain.exponentialRampToValueAtTime(.0001,a+d);o.connect(v);v.connect(pan);pan.connect(master);o.start();o.stop(a+d)}
 function score(){
@@ -439,12 +450,14 @@ if(mode===5){ping(j%2?89:105,0,j%2?.1:.15,.28,.53);beat=t+(j%2?.88-s*.43:.21)}}
 function selectMode(i,first=false,dir=0){
 lastMode=mode;if(i<0){blind=false;guided=false}elapsed=2;if(!first&&!calm.checked&&mode!==i){ghost.width=field.width;ghost.height=field.height;gc.drawImage(field,0,0);elapsed=0;direction=dir||Math.sign(i-mode);oldColour=mode<0?'#8deaff':modes[mode][3]}next=0;mode=i;paused=false;$('veil').hidden=true;keys.clear();hold=active=false;t=beat=seq=focus=stress=energy=vel=px=py=x=y=oldPhase=0;if(i===8)energy=1;angle=1.85;trail=[];rest=false
 if(!first){audio();ping(i<0?220:[440,329,146,392,523,196,494,554,220,392,660,294,370,392,494,330,587,440][i%18],0,.14,1.4)}
-$('exit').hidden=$('pause').hidden=i<0;$('enter').hidden=i>=0;$('title').innerText=i<0?'What does it feel like?':modes[i][1];$('desc').innerText=i<0?'Choose a perspective. Move, hold or drag.':modes[i][2];$('meter').innerText=i<0?'18 sensory studies':String(i+1).padStart(2,'0')+'   /   '+modes[i][0];document.body.style.setProperty('--accent',i<0?'#9eecff':modes[i][3]);document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));resetExperience(i);reveal(i,first);if(!first)field.focus({preventScroll:true})}
+$('exit').hidden=$('pause').hidden=i<0;$('enter').hidden=i>=0;$('title').innerText=i<0?'What does it feel like?':modes[i][1];$('desc').innerText=i<0?'Choose a perspective. Move, hold or drag.':modes[i][2];$('meter').innerText=i<0?'18 sensory studies':String(i+1).padStart(2,'0')+'   /   '+modes[i][0];document.body.style.setProperty('--accent',i<0?'#9eecff':modes[i][3]);document.querySelectorAll('nav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));resetExperience(i);soundUI();reveal(i,first);if(!first)field.focus({preventScroll:true})}
 function freeze(v){paused=v;$('veil').hidden=!v;hold=false;keys.clear();if(!v)audio();level();(v?$('resume'):field).focus({preventScroll:true})}
 function settings(){info.showModal();hold=false;keys.clear();level()}info.onclose=level
 async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('full').hidden=true}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode>=0)freeze(true);level()})
 function point(e){active=true;px=clamp((e.clientX-X)/R,-1.65,1.65);py=clamp((e.clientY-Y)/R,-1.2,1.15);if(hold&&mode===4)angle=base+(px-dragStart)*3.6}
+// Touch activation can arrive after pointerdown, especially on a shared #view link.
+field.addEventListener('touchend',()=>{if(!quiet&&!paused&&(!ac||ac.state!=='running'))audio()},{passive:true})
 document.addEventListener("pointerdown",e=>{if(mode>=0&&!ac&&!quiet&&e.target!==$("sound")&&!e.target.closest("#sound"))audio()},{capture:true});field.onpointerdown=e=>{if(paused)return;audio();if(relief)return;field.setPointerCapture(e.pointerId);point(e);if(hiddenWork&&hypot(px-.85,py+.78)*R<32){refuel();return}register();hold=true;dragStart=px;base=angle;ping(mode===2?164:330,px,.084,.63);if(mode===5)rest=true}
 field.onpointermove=e=>{if(!paused)point(e)}
 field.onpointerup=field.onpointercancel=()=>{lastDown=false;if(mode>=18&&!rest&&hold&&!relief){energy++;trail.push([px,py,t]);trail=trail.slice(-20);ping(320,px,.09,.6)}if(mode===11&&hold&&!rest){trail.push([px,py,t]);ping(294,px,.12,2.7)}hold=false}
