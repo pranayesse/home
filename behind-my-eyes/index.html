@@ -54,6 +54,9 @@ body:has(#dock[hidden]) #cue{bottom:7%} #actions{display:flex;justify-content:ce
 @media(max-width:980px){#meter{top:11%;max-width:92%}#compare{top:16%}#brand{font-size:18px}}
 @media(max-width:650px){#actions{gap:4px;margin-top:8px}#actions button{padding:8px 9px;font-size:12px}#cue{bottom:calc(86px + env(safe-area-inset-bottom))}#title{font-size:21px}#meaning{font-size:13px;line-height:1.28}#desc{font-size:12px}#brand{font-size:0;gap:0}header{padding:12px 4vw}#meter{top:9%;font-size:9px}#compare{top:13%}#tools button{padding:0 8px}#progress{margin-top:8px}#content select{max-width:95%}}
 @media(max-height:560px){#cue{bottom:55px}#actions button{padding:4px 9px;font-size:11px}#actions{margin-top:4px}#meaning{font-size:12px;max-width:96%}#meter{display:none}#brand{font-size:0}#compare{top:14%}}
+/* Long presses control the scene. Keep dialog text and sharing editable. */
+main,main :not(dialog,dialog *){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+dialog,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 </style><main>
 <canvas id="field" tabindex="0" aria-label="Interactive graphics. Use your pointer or the arrow keys and Space. Escape returns home."></canvas>
 <button id=enter aria-label="Enter guided journey" onclick="journey()">Enter</button>
@@ -458,7 +461,14 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode>=0)fr
 function point(e){active=true;px=clamp((e.clientX-X)/R,-1.65,1.65);py=clamp((e.clientY-Y)/R,-1.2,1.15);if(hold&&mode===4)angle=base+(px-dragStart)*3.6}
 // Touch activation can arrive after pointerdown, especially on a shared #view link.
 field.addEventListener('touchend',()=>{if(!quiet&&!paused&&(!ac||ac.state!=='running'))audio()},{passive:true})
-document.addEventListener("pointerdown",e=>{if(mode>=0&&!ac&&!quiet&&e.target!==$("sound")&&!e.target.closest("#sound"))audio()},{capture:true});field.onpointerdown=e=>{if(paused)return;audio();if(relief)return;field.setPointerCapture(e.pointerId);point(e);if(hiddenWork&&hypot(px-.85,py+.78)*R<32){refuel();return}register();hold=true;dragStart=px;base=angle;ping(mode===2?164:330,px,.084,.63);if(mode===5)rest=true}
+document.addEventListener("pointerdown",e=>{if(mode>=0&&!ac&&!quiet&&e.target!==$("sound")&&!e.target.closest("#sound"))audio()},{capture:true});
+function protectHold(event){
+  if(!event.target.closest('dialog,input,textarea,select,[contenteditable]'))event.preventDefault()
+}
+for(const type of ['contextmenu','selectstart','dragstart']){
+  field.closest('main').addEventListener(type,protectHold)
+}
+field.onpointerdown=e=>{if(paused)return;audio();if(relief)return;field.setPointerCapture(e.pointerId);point(e);if(hiddenWork&&hypot(px-.85,py+.78)*R<32){refuel();return}register();hold=true;dragStart=px;base=angle;ping(mode===2?164:330,px,.084,.63);if(mode===5)rest=true}
 field.onpointermove=e=>{if(!paused)point(e)}
 field.onpointerup=field.onpointercancel=()=>{lastDown=false;if(mode>=18&&!rest&&hold&&!relief){energy++;trail.push([px,py,t]);trail=trail.slice(-20);ping(320,px,.09,.6)}if(mode===11&&hold&&!rest){trail.push([px,py,t]);ping(294,px,.12,2.7)}hold=false}
 window.onblur=()=>{hold=false;keys.clear()}
