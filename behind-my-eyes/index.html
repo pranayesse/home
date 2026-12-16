@@ -301,7 +301,7 @@ if(j===10){if(focus>.9)energy=0;let k=2**min(7,1+energy);stress=k/128;for(let i=
 if(j===11){stress=clamp(stress*exp(-dt*.95)+speed*.57+dt*focus);for(let i=1;i<=9+stress*35;i++)wave('hsl('+((i*8+t*24)%360)+' 85% 65%)',1,.5,164,u=>{let q=u*T,r=R*(.29+i*.009+.18*cos(6*q+t+i*.14));return [r*cos(q)+a*.23,r*sin(q)+b*.23]})}
 }
 
-let age=0,shown=false,blind=false,guided=false,idx=0,route=[1,7,6,2,11],second=-1,memory=null,held=0,presses=0,lastDown=false,moving=0,turns=0,lastSign=0,still=0,relief=false,intensity=1,intro=0,flow=0,lastMode=-1,hiddenWork=false,work=1,mixBeat=0,sourceMode=0
+let age=0,shown=false,blind=false,guided=false,idx=0,route=[],second=-1,memory=null,held=0,presses=0,lastDown=false,moving=0,turns=0,lastSign=0,still=0,relief=false,intensity=1,intro=0,flow=0,lastMode=-1,hiddenWork=false,work=1,mixBeat=0,sourceMode=0
 const panel=$('panel'),content=$('content'),action=$('actions')
 function closePanel(){panel.close()}
 panel.onclose=()=>{prev=performance.now();level()}
@@ -327,7 +327,15 @@ if(mode<0){action.innerHTML=opt('Guided journey','journey()')+opt('Blind mode','
 if(relief){action.innerHTML=opt('Home','selectMode(-1)')+opt('Replay','selectMode(mode)');return}
 action.innerHTML=(shown?opt('Reflect','reflect()')+opt('Share','sharing()'):opt('Reveal','uncover()'))+opt('Find calm','peace()')+opt(guided?idx===route.length-1?'Finish →':'Next →':blind?'Another →':'Next →','advance()')}
 function mystery(){guided=false;blind=true;selectMode((Math.max(0,mode)+1+Math.floor(Math.random()*29))%30)}
-function journey(){guided=blind=true;idx=0;selectMode(route[0])}
+function journey(){
+  const pool=modes.map((_,i)=>i)
+  // Keep the last opener eligible for later stops, but avoid starting with it twice.
+  if(route.length)pool.push(pool.splice(route[0],1)[0])
+  const first=Math.floor(Math.random()*(pool.length-(route.length?1:0)))
+  route=pool.splice(first,1)
+  while(route.length<5)route.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+  guided=blind=true;idx=0;selectMode(route[0])
+}
 function advance(){if(guided){if(idx===route.length-1){peace();return}selectMode(route[++idx])}else if(blind)mystery();else go(1)}
 function uncover(){
 if(shown||mode<0||relief)return
