@@ -388,9 +388,9 @@ $('progress').hidden=i<0
 $('progress').firstChild.style.width='0%'
 $('range').value=100
 buttons()}
-function buttons(){
+function buttons(completed=false){
 if(mode<0){action.innerHTML=opt('Guided journey','journey()')+opt('Blind mode','mystery()')+opt('Free exploration','selectMode(0)');return}
-if(relief){action.innerHTML=opt('Home','selectMode(-1)')+opt('Replay','selectMode(mode)');return}
+if(relief){action.innerHTML=opt('Home','selectMode(-1)')+opt('Replay',completed?'journey()':'selectMode(mode)');return}
 action.innerHTML=(shown?opt('Reflect','reflect()')+opt('Share','sharing()'):opt('Reveal','uncover()'))+opt('Find calm','peace()')+opt(guided?idx===route.length-1?'Finish →':'Next →':blind?'Another →':'Next →','advance()')}
 function mystery(){guided=false;blind=true;selectMode((Math.max(0,mode)+1+Math.floor(Math.random()*29))%30)}
 function journey(){
@@ -399,10 +399,10 @@ function journey(){
   if(route.length)pool.push(pool.splice(route[0],1)[0])
   const first=Math.floor(Math.random()*(pool.length-(route.length?1:0)))
   route=pool.splice(first,1)
-  while(route.length<5)route.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+  while(pool.length)route.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
   guided=blind=true;idx=0;selectMode(route[0])
 }
-function advance(){if(guided){if(idx===route.length-1){peace();return}selectMode(route[++idx])}else if(blind)mystery();else go(1)}
+function advance(){if(guided){if(idx===route.length-1){peace(true);return}selectMode(route[++idx])}else if(blind)mystery();else go(1)}
 function uncover(){
 if(shown||mode<0||relief)return
 shown=true;$('title').textContent=modes[mode][0]+(second>=0?' + '+modes[second][0]:'')
@@ -410,9 +410,9 @@ $('meaning').textContent=meaning[mode]
 $('meter').textContent=guided?'Journey '+(idx+1)+' / '+route.length:'Perspective '+(mode+1)+' / 30'
 $('desc').textContent=second>=0?'Open Reflect to explore both layers.':modes[mode][2]
 $('progress').hidden=true;buttons();if(!calm.checked)$('cue').animate([{opacity:.25},{opacity:1}],{duration:850})}
-function peace(){level();
+function peace(completed=false){level();
 relief=true;guided=blind=false;hiddenWork=false;second=-1;elapsed=0;direction=1;oldColour=modes[mode][3];ghost.width=field.width;ghost.height=field.height;gc.drawImage(field,0,0);beat=t;stress=0;focus=0;intensity=1;level()
-$('feature').hidden=$('progress').hidden=$('compare').hidden=$('dock').hidden=true;$('title').textContent='A moment of quiet';$('desc').textContent='Stay as long as you like.';$('meaning').textContent='';$('meter').textContent='';buttons()}
+$('feature').hidden=$('progress').hidden=$('compare').hidden=$('dock').hidden=true;$('title').textContent='A moment of quiet';$('desc').textContent='Stay as long as you like.';$('meaning').textContent='';$('meter').textContent='';buttons(completed)}
 function reflect(){
 let a=care[mode],obs=presses?'You pressed '+presses+(presses===1?' time':' times')+' and held for '+held.toFixed(1)+' seconds.':moving>.1?'You moved for about '+moving.toFixed(1)+' seconds.':'You watched the pattern unfold for '+Math.floor(age)+' seconds.'
 if(mode===13&&turns)obs='You changed horizontal direction '+turns+(turns===1?' time.':' times.')+' When did the shape feel finished?'
