@@ -9,6 +9,12 @@
     <priority>1.0</priority>
   </url>
 
+  <!-- Behind My Eyes -->
+  <url>
+    <loc>https://pranaymokida.xyz/behind-my-eyes/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+
   <!-- Blog listing -->
   <url>
     <loc>https://pranaymokida.xyz/blog.html</loc>
