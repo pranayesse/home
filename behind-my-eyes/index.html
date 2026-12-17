@@ -1,9 +1,9 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-<title>Behind My Eyes | Interactive Mental Health Experiences</title>
-<meta name="description" content="What can anxiety, ADHD or depression feel like? Explore 30 interactive mental health experiences through sound, movement and light in Behind My Eyes.">
+<title>Perception Lab | Interactive Mental Health Experiences</title>
+<meta name="description" content="What can anxiety, ADHD or depression feel like? Explore 30 interactive mental health experiences through sound, movement and light in Perception Lab.">
 <link rel="canonical" href="https://pranaymokida.xyz/behind-my-eyes/">
-<meta property="og:title" content="Behind My Eyes | Interactive Mental Health Experiences">
-<meta property="og:description" content="What can anxiety, ADHD or depression feel like? Explore 30 interactive mental health experiences through sound, movement and light in Behind My Eyes.">
+<meta property="og:title" content="Perception Lab | Interactive Mental Health Experiences">
+<meta property="og:description" content="What can anxiety, ADHD or depression feel like? Explore 30 interactive mental health experiences through sound, movement and light in Perception Lab.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pranaymokida.xyz/behind-my-eyes/">
 <meta property="og:site_name" content="Pranay Mokida">
@@ -11,24 +11,24 @@
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A glowing green and cyan eye formed by waves of light above the title Behind My Eyes.">
+<meta property="og:image:alt" content="A glowing green and cyan eye formed by waves of light above the title Perception Lab.">
 <meta property="og:image" content="https://pranaymokida.xyz/behind-my-eyes/preview-square.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
-<meta property="og:image:alt" content="A glowing green and cyan eye formed by waves of light above the title Behind My Eyes.">
+<meta property="og:image:alt" content="A glowing green and cyan eye formed by waves of light above the title Perception Lab.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Behind My Eyes | Interactive Mental Health Experiences">
-<meta name="twitter:description" content="What can anxiety, ADHD or depression feel like? Explore 30 interactive mental health experiences through sound, movement and light in Behind My Eyes.">
+<meta name="twitter:title" content="Perception Lab | Interactive Mental Health Experiences">
+<meta name="twitter:description" content="What can anxiety, ADHD or depression feel like? Explore 30 interactive mental health experiences through sound, movement and light in Perception Lab.">
 <meta name="twitter:image" content="https://pranaymokida.xyz/behind-my-eyes/preview.jpg">
-<meta name="twitter:image:alt" content="A glowing green and cyan eye formed by waves of light above the title Behind My Eyes.">
+<meta name="twitter:image:alt" content="A glowing green and cyan eye formed by waves of light above the title Perception Lab.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  "name": "Behind My Eyes",
+  "name": "Perception Lab",
   "url": "https://pranaymokida.xyz/behind-my-eyes/",
-  "description": "What can anxiety, ADHD or depression feel like? Explore 30 interactive mental health experiences through sound, movement and light in Behind My Eyes.",
+  "description": "What can anxiety, ADHD or depression feel like? Explore 30 interactive mental health experiences through sound, movement and light in Perception Lab.",
   "inLanguage": "en",
   "isAccessibleForFree": true,
   "author": {
@@ -72,6 +72,22 @@
   ]
 }
 </script>
+<script>
+// Keep old shares playable while DNS and HTTPS roll out. Never interrupt a study.
+if(location.hostname==='pranaymokida.xyz'){
+  const destination='https://perceptionlab.pranaymokida.xyz/';
+  const probe=new AbortController();
+  const stop=()=>probe.abort();
+  for(const type of ['pointerdown','keydown','touchstart'])addEventListener(type,stop,{once:true,capture:true});
+  setTimeout(stop,3000);
+  fetch(destination,{signal:probe.signal,credentials:'omit',redirect:'error'})
+    .then(response=>response.ok?response.text():'')
+    .then(html=>{
+      if(!probe.signal.aborted && html.includes('<title>Perception Lab') && html.includes('<canvas id="field"'))
+        location.replace(destination+location.search+location.hash);
+    }).catch(()=>{ /* Keep this local copy available. */ });
+}
+</script>
 <style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#06070e;color:#f7f6ff;font:15px/1.4 'Segoe UI',sans-serif;--accent:#99eefc}button{cursor:pointer;color:inherit;font:inherit;background:none;border:0;padding:0;transition:background .25s,color .25s}button:hover{color:var(--accent)}button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}canvas{width:100%;height:100%;position:absolute;inset:0;display:block;touch-action:none}main{position:fixed;inset:0;isolation:isolate;overflow:hidden}header,nav,#cue,#meter,#enter{position:absolute}header{top:0;left:0;width:100%;padding:clamp(18px,3vw,46px) 4vw;display:flex;align-items:center;justify-content:space-between;pointer-events:none}header button,header div{pointer-events:auto}#brand{font:normal 25px Georgia;letter-spacing:-1.2px;display:flex;align-items:center;gap:12px}svg{vertical-align:middle}#tools{display:flex;gap:9px}#tools button,dialog button{border:1px solid #ffffff33;border-radius:30px;background:#0d101acc;height:40px;min-width:40px;padding:0 12px;font-size:13px}#tools button:hover,dialog button:hover{background:#222537}#tools button[hidden]{display:none}#sound svg{margin-right:6px}
 #enter{left:50%;top:44%;transform:translate(-50%,-50%);border-radius:50%;width:clamp(90px,12vw,170px);aspect-ratio:1;font-size:13px;letter-spacing:.22em;text-transform:uppercase;text-shadow:0 2px 8px black}#enter:hover{background:radial-gradient(#83d4ff24,transparent 70%)}#cue{bottom:calc(14% + 32px);left:50%;width:96%;transform:translateX(-50%);text-align:center;pointer-events:none;text-shadow:0 1px 8px #04050b}#title{font:normal clamp(26px,2.45vw,42px) Georgia;letter-spacing:-.03em}#desc{font-size:14px;color:#c4c6d6;margin-top:7px}#meter{top:6%;left:50%;transform:translateX(-50%);letter-spacing:.24em;color:#bcbccd;font-size:10px;text-transform:uppercase;pointer-events:none}
@@ -113,10 +129,10 @@ dialog,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:
 <div id=cue aria-live=polite><div id=title></div><div id=meaning></div><div id=desc></div><div id=progress hidden><i></i></div><div id=actions></div></div>
 <div id=meter></div>
 <div id=dock><button aria-label="Previous perspective" onclick="go(-1)">‹</button><nav aria-label="Choose a perspective"></nav><button aria-label="Next perspective" onclick="go(1)">›</button></div>
-<header><button id=brand onclick="selectMode(-1)" aria-label="Behind My Eyes home"><svg width="42" height="32" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16Q24 -10 46 16Q24 42 2 16Z"/><circle cx="24" cy="16" r="10"/><circle cx="24" cy="16" r="4" fill="currentColor"/></svg>Behind My Eyes</button>
+<header><button id=brand onclick="selectMode(-1)" aria-label="Perception Lab home"><svg width="42" height="32" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 16Q24 -10 46 16Q24 42 2 16Z"/><circle cx="24" cy="16" r="10"/><circle cx="24" cy="16" r="4" fill="currentColor"/></svg>Perception Lab</button>
 <div id=tools><button hidden id=feature onclick="feature()" aria-label="Mix, compare and invisible effort">Mix +</button><button id=sound onclick="mute()" aria-label="Sound"></button><button id=pause hidden aria-label="Pause" onclick="freeze(true)">Ⅱ</button><button id=full aria-label="Toggle fullscreen" onclick="fullscreen()">⛶</button><button id=about aria-label="Settings and information" onclick="settings()">?</button><button id=exit hidden aria-label="Exit to home" onclick="selectMode(-1)">×</button></div></header>
 <div id=veil hidden><button id=resume onclick="freeze(false)">▶ &nbsp; Resume</button></div>
-<dialog id=info><h2>Behind My Eyes</h2><p>Thirty abstract interpretations of experiences people sometimes describe. Each uses a different relationship between your movements, light and sound. Everyone’s experience varies.</p><p>Some patterns close in or follow you. Pause at any time, or press Escape to return home. Sound starts on interaction.</p><label><input id=calm type=checkbox> Reduce motion and intensity</label><label>Volume &nbsp; <input type=range id=volume min=0 max=100 value=35></label><p>Use a finger, mouse, or arrow keys. Space holds or releases. Use [ and ] to change perspectives. Scroll the bottom row to see all 30.</p><button onclick="info.close()">Close</button></dialog>
+<dialog id=info><h2>Perception Lab</h2><p>Thirty abstract interpretations of experiences people sometimes describe. Each uses a different relationship between your movements, light and sound. Everyone’s experience varies.</p><p>Some patterns close in or follow you. Pause at any time, or press Escape to return home. Sound starts on interaction.</p><label><input id=calm type=checkbox> Reduce motion and intensity</label><label>Volume &nbsp; <input type=range id=volume min=0 max=100 value=35></label><p>Use a finger, mouse, or arrow keys. Space holds or releases. Use [ and ] to change perspectives. Scroll the bottom row to see all 30.</p><button onclick="info.close()">Close</button></dialog>
 <div id=compare hidden><span>Quiet</span><input id=range aria-label="Effect intensity" type=range min=0 max=100 value=100 oninput="intensity=this.value/100;level()"><span>Full</span><button aria-label="Close slider" onclick="this.parentElement.hidden=true">×</button></div>
 <dialog id=panel><button id=closePanel aria-label="Close" onclick="closePanel()">×</button><div id=content></div></dialog></main>
 <script>
@@ -129,7 +145,7 @@ return '<!doctype html>'+doc.documentElement.outerHTML
 }
 function portable(){
 let url=URL.createObjectURL(new Blob([portableHTML()],{type:'text/html;charset=utf-8'})),link=document.createElement('a')
-link.href=url;link.download='BehindMyEyes-'+(mode+1)+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
+link.href=url;link.download='PerceptionLab-'+(mode+1)+'.html';link.click();setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
 const $=x=>document.getElementById(x),field=$('field'),c=field.getContext('2d'),pi=Math.PI,T=pi*2,{sin,cos,abs,sqrt,min,max,hypot,exp,atan2}=Math,clamp=(a,l=0,h=1)=>max(l,min(a,h)),calm=$('calm'),info=$('info')
 calm.checked=matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -445,9 +461,9 @@ async function copyIt(){let a=$('message');try{await navigator.clipboard.writeTe
 function sendWA(){window.open('https://wa.me/?text='+encodeURIComponent($('message').value),'_blank','noopener,noreferrer')}
 function card(){
 let image=document.createElement('canvas');image.width=1080;image.height=1350;let g=image.getContext('2d');g.fillStyle='#06070e';g.fillRect(0,0,1080,1350)
-let k=min(field.width,field.height)*.74;g.drawImage(field,X*D-k/2,Y*D-.41*k,k,k*.82,0,70,1080,886);g.fillStyle=modes[mode][3];g.font='32px Georgia';g.fillText('Behind My Eyes',70,76);g.font='56px Georgia';g.fillText(modes[mode][0]+(second>=0?' + '+modes[second][0]:''),70,995,940);g.fillStyle='#fff';g.font='38px Segoe UI';let l='',v=1070;for(let w of meaning[mode].split(' ')){if(g.measureText(l+w).width>940){g.fillText(l,70,v);v+=54;l=''}l+=w+' '}g.fillText(l,70,v);return image}
-function saveCard(){let a=document.createElement('a');a.download='BehindMyEyes-'+(mode+1)+'.png';a.href=card().toDataURL();a.click()}
-async function nativeShare(){try{let data={text:$('message').value};let blob=await new Promise(resolve=>card().toBlob(resolve));let files=[new File([blob],'BehindMyEyes.png',{type:'image/png'})];if(navigator.canShare?.({files}))data.files=files;await navigator.share(data)}catch(e){if(e.name!=='AbortError')$('notice').textContent='Use Copy text or Save image instead.'}}
+let k=min(field.width,field.height)*.74;g.drawImage(field,X*D-k/2,Y*D-.41*k,k,k*.82,0,70,1080,886);g.fillStyle=modes[mode][3];g.font='32px Georgia';g.fillText('Perception Lab',70,76);g.font='56px Georgia';g.fillText(modes[mode][0]+(second>=0?' + '+modes[second][0]:''),70,995,940);g.fillStyle='#fff';g.font='38px Segoe UI';let l='',v=1070;for(let w of meaning[mode].split(' ')){if(g.measureText(l+w).width>940){g.fillText(l,70,v);v+=54;l=''}l+=w+' '}g.fillText(l,70,v);return image}
+function saveCard(){let a=document.createElement('a');a.download='PerceptionLab-'+(mode+1)+'.png';a.href=card().toDataURL();a.click()}
+async function nativeShare(){try{let data={text:$('message').value};let blob=await new Promise(resolve=>card().toBlob(resolve));let files=[new File([blob],'PerceptionLab.png',{type:'image/png'})];if(navigator.canShare?.({files}))data.files=files;await navigator.share(data)}catch(e){if(e.name!=='AbortError')$('notice').textContent='Use Copy text or Save image instead.'}}
 
 
 const effects=[iris,follow,worryField,weight,gaze,rings,tunnel,lunar,loopStudy,burn,offsetField,signals,tide,isolation,exact,fork,muted,mask,zoomIn].concat(Array(12).fill(extra))

@@ -195,7 +195,7 @@
       .then(function (repos) {
         latestRepo = repos.filter(function (r) { return !r.fork; })[0] || null;
         fillCommitFallback();
-        repos.filter(function (r) { return !r.fork && r.name !== 'xyz' && r.name !== 'fabrica-applehealthdashboard'; }).slice(0, 2).forEach(function (r) {
+        repos.filter(function (r) { return !r.fork && r.name !== 'xyz' && r.name !== 'perception-lab' && r.name !== 'behind-my-eyes' && r.name !== 'fabrica-applehealthdashboard'; }).slice(0, 2).forEach(function (r) {
           var a = el('a', 'h-card');
           a.href = r.html_url; a.target = '_blank'; a.rel = 'noopener';
           var top = el('div', 'h-card-top');
