@@ -374,8 +374,8 @@ $('range').value=100
 buttons()}
 function buttons(){
 if(mode<0){action.innerHTML=opt('Guided journey','journey()')+opt('Blind mode','mystery()')+opt('Free exploration','selectMode(0)');return}
-if(relief){action.innerHTML=opt('Home','selectMode(-1)')+opt('Replay','selectMode(mode)');return}
-action.innerHTML=(shown?opt('Reflect','reflect()')+opt('Share','sharing()'):opt('Reveal','uncover()'))+opt('Find calm','peace()')+opt(guided?idx===route.length-1?'Finish →':'Next →':blind?'Another →':'Next →','advance()')}
+if(relief){action.innerHTML=opt('Home','selectMode(-1)')+opt('Replay',completed?'journey()':'selectMode(mode)');return}
+action.innerHTML=(shown?opt('Reflect','reflect()')+opt('Share','sharing()'):opt('Reveal','uncover()'))+(guided?'':opt('Find calm','peace()'))+opt(guided?idx===route.length-1?'Finish →':'Next →':blind?'Another →':'Next →','advance()')}
 function mystery(){guided=false;blind=true;selectMode((Math.max(0,mode)+1+Math.floor(Math.random()*29))%30)}
 function journey(){
   const pool=modes.map((_,i)=>i)
@@ -383,7 +383,7 @@ function journey(){
   if(route.length)pool.push(pool.splice(route[0],1)[0])
   const first=Math.floor(Math.random()*(pool.length-(route.length?1:0)))
   route=pool.splice(first,1)
-  while(route.length<5)route.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
+  while(pool.length)route.push(pool.splice(Math.floor(Math.random()*pool.length),1)[0])
   guided=blind=true;idx=0;selectMode(route[0])
 }
 function advance(){if(guided){if(idx===route.length-1){peace();return}selectMode(route[++idx])}else if(blind)mystery();else go(1)}
@@ -394,15 +394,16 @@ $('meaning').textContent=meaning[mode]
 $('meter').textContent=guided?'Journey '+(idx+1)+' / '+route.length:'Perspective '+(mode+1)+' / 30'
 $('desc').textContent=second>=0?'Open Reflect to explore both layers.':modes[mode][2]
 $('progress').hidden=true;buttons();if(!calm.checked)$('cue').animate([{opacity:.25},{opacity:1}],{duration:850})}
-function peace(){level();
+let completed=false
+function peace(){completed=guided;level();
 relief=true;guided=blind=false;hiddenWork=false;second=-1;elapsed=0;direction=1;oldColour=modes[mode][3];ghost.width=field.width;ghost.height=field.height;gc.drawImage(field,0,0);beat=t;stress=0;focus=0;intensity=1;level()
-$('feature').hidden=$('progress').hidden=$('compare').hidden=$('dock').hidden=true;$('title').textContent='A moment of quiet';$('desc').textContent='Stay as long as you like.';$('meaning').textContent='';$('meter').textContent='';buttons()}
+$('feature').hidden=$('progress').hidden=$('compare').hidden=$('dock').hidden=true;$('title').textContent=completed?'Journey complete':'A moment of quiet';$('desc').textContent=completed?'You explored all '+route.length+' perspectives.':'Stay as long as you like.';$('meaning').textContent='';$('meter').textContent='';buttons()}
 function reflect(){
 let a=care[mode],obs=presses?'You pressed '+presses+(presses===1?' time':' times')+' and held for '+held.toFixed(1)+' seconds.':moving>.1?'You moved for about '+moving.toFixed(1)+' seconds.':'You watched the pattern unfold for '+Math.floor(age)+' seconds.'
 if(mode===13&&turns)obs='You changed horizontal direction '+turns+(turns===1?' time.':' times.')+' When did the shape feel finished?'
 if(hiddenWork)obs+=' Keeping the amber orb lit was a second task. How much attention did it take?'
 if(mode===7&&still>.7&&moving>.2)obs='Your last movement ended '+still.toFixed(1)+' seconds ago. How long did its echo last?'
-pop('<h2>'+modes[mode][0]+'</h2><p>'+meaning[mode]+'</p>'+(second<0?'':'<h3>'+modes[second][0]+'</h3><p>'+meaning[second]+'</p>')+'<p class=note>'+obs+' What did you notice?</p><small>What people might say</small><p>“'+a[0]+'”</p><small>What might help</small><p>“'+a[1]+'”</p>'+opt('Share','sharing()')+opt('Find calm','closePanel();peace()'))}
+pop('<h2>'+modes[mode][0]+'</h2><p>'+meaning[mode]+'</p>'+(second<0?'':'<h3>'+modes[second][0]+'</h3><p>'+meaning[second]+'</p>')+'<p class=note>'+obs+' What did you notice?</p><small>What people might say</small><p>“'+a[0]+'”</p><small>What might help</small><p>“'+a[1]+'”</p>'+opt('Share','sharing()')+(guided?'':opt('Find calm','closePanel();peace()')))}
 function feature(){
 pop('<h2>Explore the feeling</h2><p>Compare the full effect with a quieter field, or add a second task.</p>'+opt('Compare intensity','closePanel();showRange()')+opt(hiddenWork?'Remove extra task':'Invisible effort','toggleWork()')+(!blind||shown?'<h3>Layer another perspective</h3><select id=other>'+modes.map((m,i)=>i===mode?'':'<option value="'+i+'" '+(second===i?'selected':'')+'>'+m[0]+'</option>').join('')+'</select>'+opt('Mix','mix(Number(document.getElementById(&quot;other&quot;).value))')+(second>=0?opt('Remove layer','mix(-1)'):''):'<p>Mixing becomes available after the reveal.</p>')+'<p>Try ADHD with anxiety, or insomnia with rumination. Each combination is an artistic interpretation.</p>'+opt('Blind mode','closePanel();mystery()')+opt('Guided journey','closePanel();journey()'))}
 function toggleWork(){hiddenWork=!hiddenWork;work=1;closePanel();instructions()}
