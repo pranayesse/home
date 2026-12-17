@@ -1,0 +1,64 @@
+// Credentials and complete provider responses never enter the Pages artifact.
+import {writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+
+const day = d => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(d);
+const title = s => typeof s === 'string' && s.trim() ? s.trim().slice(0,160) : null;
+
+export async function snapshot(env, request = fetch, now = new Date()) {
+  const data = {checked:now.toISOString()};
+  async function read(url, options = {}) {
+    const res = await request(url, {...options, redirect:'error', signal:AbortSignal.timeout(12000)});
+    if (!res.ok) throw Error('Unavailable');
+    return res;
+  }
+  const sources = {
+    github: async () => {
+      const html = await (await read('https://github.com/users/pranayesse/contributions')).text();
+      const hit = html.match(/([\d,]+)\s+contributions?\s+in the last year/i);
+      return hit ? Number(hit[1].replaceAll(',','')) : null;
+    },
+    steam: async () => {
+      const xml = await (await read('https://steamcommunity.com/id/Pranayesse/?xml=1')).text();
+      if (!/<onlineState>\s*(?:<!\[CDATA\[)?in-game\b/i.test(xml)) return;
+      const name = xml.match(/<gameName>(?:<!\[CDATA\[)?([^<]+?)(?:\]\]>)?<\/gameName>/i)?.[1];
+      return title(name?.replaceAll('&amp;', '&'));
+    },
+    book: async () => {
+      if (!env.HARDCOVER_TOKEN) return;
+      const res = await read('https://api.hardcover.app/v1/graphql', {
+        method:'POST',
+        headers:{'Content-Type':'application/json',authorization:'Bearer '+env.HARDCOVER_TOKEN.replace(/^Bearer\s+/i,'')},
+        body:JSON.stringify({query:'{ me { user_books(where: {status_id: {_eq: 2}, privacy_setting_id: {_eq: 1}}, order_by: {updated_at: desc}, limit: 1) { book { title } } } }'})
+      });
+      return title((await res.json()).data?.me?.[0]?.user_books?.[0]?.book?.title);
+    },
+    movie: async () => {
+      if (!env.TRAKT_CLIENT_ID || !env.TRAKT_USER) return;
+      const res = await read('https://api.trakt.tv/users/'+encodeURIComponent(env.TRAKT_USER)+'/watching', {
+        headers:{'trakt-api-version':'2','trakt-api-key':env.TRAKT_CLIENT_ID,'Content-Type':'application/json'}
+      });
+      if (res.status !== 204) return title((await res.json()).movie?.title);
+    },
+    walk: async () => {
+      if (!env.WALK_GOAL_URL || new URL(env.WALK_GOAL_URL).protocol !== 'https:') return;
+      const res = await read(env.WALK_GOAL_URL, {
+        headers:env.WALK_GOAL_TOKEN ? {Authorization:'Bearer '+env.WALK_GOAL_TOKEN} : {}
+      });
+      const {date, reached} = await res.json();
+      if (date === day(now) && typeof reached === 'boolean') return reached;
+    }
+  };
+  await Promise.all(Object.entries(sources).map(async ([key, get]) => {
+    try {
+      const value = await get();
+      if (value != null) data[key] = value;
+    } catch {
+      console.warn(key + ' unavailable. Omitting from this snapshot.');
+    }
+  }));
+  return data;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  await writeFile('current.json', JSON.stringify(await snapshot(process.env)));
+}

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 320">
+ <defs>
+  <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ee8e51"/><stop offset="1" stop-color="#f9dba5"/></linearGradient>
+  <pattern id="windows" width="9" height="11" patternUnits="userSpaceOnUse"><path d="M2 8V4a2 2 0 014 0v4" fill="#e7d9af"/></pattern>
+  <g id="spire" fill="#205448">
+   <path d="M-11 0L-7-117H7L11 0M-10-118v-6h20v6M-10-124Q-15-134 0-146Q15-134 10-124M-1-144v-12h2v12"/>
+   <path d="M-11-90h22M-10-109h20M-12-51h24M-12-39h24" stroke="#205448" stroke-width="5"/>
+   <path d="M-10-118h20M-7-111h14M-8-88h16M-10-54h20M-10-42h20M-5-100v-6M0-100v-6M5-100v-6" stroke="#eccf97" stroke-width="2"/>
+   <path d="M2-2v-32M3-58v-26" stroke="#60907a" stroke-width="4"/>
+  </g>
+  <g id="dome" fill="#699282"><path d="M-34 0v-24q-4-16 34-34q38 18 34 34V0M-1-55v-12h2v12"/><path d="M-36-23h72" stroke="#f9e6bf" stroke-width="2"/></g>
+  <g id="bird"><path d="M0 0q7-2 11 6 1-8 12-10" stroke="#244b42" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+ </defs>
+ <circle cx="294" cy="155" r="126" fill="url(#sun)"/>
+ <path fill="#fff4d8" opacity=".74" d="M74 120h186l-55-6q-16-24-48-7-29-10-48 9zm242-34h170l-49-7q-9-11-24-8-30-26-57 8z"/>
+ <use href="#bird" x="106" y="71"/><use href="#bird" x="145" y="50"/><use href="#bird" x="154" y="87"/>
+ <path fill="#d9ba89" d="M20 231l78-38 42 6 50-37 50 9 34-6 27 12 71-42 70 52 60 44"/>
+ <path fill="#9aa88b" d="M9 235l34-32h21v-13h17v-17h24v31h14v-46h22v34h23v-10h44v24h152v-35h22v-9h18v27h22v-30h15v47h45l25 29"/>
+ <use href="#dome" x="138" y="218"/><use href="#dome" x="393" y="214"/>
+ <path fill="#699282" d="M62 242v-26h125v26m160 0v-28h108v28"/>
+ <path fill="url(#windows)" d="M97 218h76v11H97zm280-2h45v11h-45z"/>
+ <g transform="translate(272 239)">
+  <path fill="#316958" fill-rule="evenodd" d="M-66 0v-82H66V0H32q4-41-32-57Q-36-41-32 0z"/>
+  <path fill="url(#windows)" d="M-57-81H57v18H-57z"/>
+  <path d="M-35 0q-4-43 35-60Q39-43 35 0M-59-62H59" fill="none" stroke="#edce96" stroke-width="2"/>
+  <use href="#spire" x="-48" y="-16"/><use href="#spire" x="48" y="-16"/>
+  <use href="#spire" x="-68"/><use href="#spire" x="68"/>
+ </g>
+ <path fill="#204e42" d="M7 244q13-19 38-14-4-28 27-23 14 0 17 17 23-3 27 9 26-14 49 2h192q11-33 41-9 10-15 33-11 9-30 42-6 12 9 11 21 18-2 30 14z"/>
+ <path fill="none" stroke="#719a8a" stroke-width="3" stroke-linecap="round" d="M45 251h408M76 260h85m15 0h124m21 0h84m-290 9h124m57 0h65m-165 10h85m-17 12h60"/>
+ <path stroke="#ec9258" stroke-width="4" stroke-linecap="round" d="M225 253h118m-95 9h80m-92 8h54m3 9h29m-102 9h25"/>
+</svg>

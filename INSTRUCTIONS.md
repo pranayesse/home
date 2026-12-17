@@ -7,7 +7,7 @@ A plain-English guide to maintaining pranaymokida.xyz — adding posts, logging 
 ## Table of Contents
 
 1. [Writing a blog post](#1-writing-a-blog-post)
-2. [Logging a CTF completion](#2-logging-a-ctf-completion)
+2. [Refreshing current data](#2-refreshing-current-data)
 3. [Adding a project](#3-adding-a-project)
 4. [Updating the sitemap](#4-updating-the-sitemap)
 5. [File map](#5-file-map)
@@ -106,32 +106,9 @@ GitHub Pages deploys automatically — the post is live in about 60 seconds.
 
 ---
 
-## 2. Logging a CTF completion
+## 2. Refreshing current data
 
-Open `ctf-data.js` and add an entry to the `completions` array. Put the most recent completion first.
-
-```js
-{
-  platform:    'TryHackMe',                          // TryHackMe | HackTheBox | PicoCTF | etc.
-  name:        'Linux Privilege Escalation',
-  category:    'Privilege Escalation',               // room category or your own label
-  difficulty:  'medium',                             // easy | medium | hard
-  date:        'Jun 2026',
-  url:         'https://tryhackme.com/room/linprivesc',
-  writeupSlug: 'thm-linux-privesc'                   // optional — only if you wrote a post
-}
-```
-
-The homepage CTF section shows the 5 most recent entries automatically. If you include a `writeupSlug`, add the matching post to `blog-data.js` and `posts/` too.
-
-**Commit:**
-```bash
-git add ctf-data.js
-git commit -m "ctf: Linux Privilege Escalation (THM)"
-git push
-```
-
----
+See [the feed setup guide](FEEDS.md). No visitor history or credentials belong in the site files.
 
 ## 3. Adding a project
 
@@ -201,7 +178,7 @@ After updating the sitemap, also update the `<lastmod>` for the homepage and blo
 ├── links.html          Personal links / "about me" page
 │
 ├── blog-data.js        Post metadata — add entries here to publish posts
-├── ctf-data.js         CTF completion log — add entries here after finishing rooms
+├── scripts/current.mjs  Build a current snapshot for Pages
 │
 ├── posts/              Markdown files — one per blog post, named <slug>.md
 │

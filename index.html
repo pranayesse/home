@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,13 +15,13 @@
   <meta property="og:url" content="https://pranaymokida.xyz/">
   <meta property="og:title" content="Pranay Mokida · Personal portfolio">
   <meta property="og:description" content="Pranay Mokida’s projects, interests and writing on cybersecurity, interactive art and technology.">
-  <meta property="og:image" content="https://pranaymokida.xyz/assets/room.png">
+  <meta property="og:image" content="https://pranaymokida.xyz/assets/hyderabad.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pranay Mokida · Personal portfolio">
   <meta name="twitter:description" content="Pranay Mokida’s projects, interests and writing on cybersecurity, interactive art and technology.">
-  <meta name="twitter:image" content="https://pranaymokida.xyz/assets/room.png">
+  <meta name="twitter:image" content="https://pranaymokida.xyz/assets/hyderabad.png">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -50,10 +50,11 @@
     <ul class="nav-links" id="nav-links" role="list">
       <li><a href="#now">Now</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="links.html">My room</a></li>
-      <li><a href="#contact" class="contact-link">Contact →</a></li>
+      <li><a href="#experience">Work</a></li>
+      <li><a href="blog.html">Writing</a></li>
+      <li><a href="links.html">Interests</a></li>
+      <li><a href="recon.html">Recon</a></li>
+      <li><a href="#contact" class="contact-link">Contact</a></li>
     </ul>
     <div class="nav-actions">
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">⬤ Dark</button>
@@ -64,49 +65,33 @@
   </div>
 </nav>
 
-<!-- ========== HERO ========== -->
-<section id="home" aria-label="Introduction">
-  <div class="container stage">
-    <div class="identity">
-      <div class="location"><i></i> Hyderabad, India <span id="live-clock"></span> IST</div>
-      <h1>Pranay <br><span>Mokida</span></h1>
+<main>
+<section id="home">
+  <div class="container intro">
+    <div>
+      <div class="place"><span class="sun"></span> Hyderabad, India · <time id="clock"></time> IST</div>
+      <h1>Pranay Mokida</h1>
       <p>Cybersecurity Analyst</p>
-      <div class="actions"><a href="links.html">Explore my room →</a><button id="play">Play game</button></div>
-      <p id="game-note" aria-live="polite">Pick a star to explore an interest.</p>
+      <a class="mail" href="mailto:pranay.mokida@protonmail.com">Email me →</a>
     </div>
-    <div class="sky" aria-label="Explore my interests">
-      <img src="assets/room.png" alt="A desk, books and film posters overlooking Hyderabad at night">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <polyline points="13,32 36,15 60,25 85,18 77,57 60,74 36,57 15,75 49,41 36,15 36,57 13,32 15,75 36,57 49,41 60,25 77,57 49,41 60,74"/>
-      </svg>
-      <div class="stars">
-        <a href="links.html#reading" style="left:13%;top:32%"><span>Books</span></a>
-        <a href="links.html#mind" style="left:36%;top:15%"><span>Mind</span></a>
-        <a href="links.html#walking" style="left:60%;top:25%"><span>Walking</span></a>
-        <a href="links.html#films" style="left:85%;top:18%"><span>Films</span></a>
-        <a href="blog.html" style="left:77%;top:57%"><span>Writing</span></a>
-        <a href="links.html#privacy" style="left:60%;top:74%"><span>Privacy</span></a>
-        <a href="links.html#gaming" style="left:36%;top:57%"><span>Games</span></a>
-        <a href="links.html#biology" style="left:15%;top:75%"><span>Biology</span></a>
-        <a href="#projects" style="left:49%;top:41%"><span>Code</span></a>
-      </div>
-    </div>
+    <img class="city" src="assets/hyderabad.svg" width="520" height="320" alt="Charminar and the Hyderabad skyline at sunset">
   </div>
 </section>
-
-<section id="now" class="container" aria-labelledby="current">
-  <div class="h-row-head">
-    <h2 id="current" class="section-title">Right now</h2>
-    <a href="#activity">All activity ↓</a>
+<section id="now" class="container">
+  <div class="now-head">
+    <h2>Right now</h2>
+    <button id="refresh" title="Check for updates"><span aria-hidden="true">↻</span> <span id="fresh">Refresh</span></button>
   </div>
-  <div class="moments">
-    <a href="behind-my-eyes/"><small>Building</small>Perception Lab</a>
-    <a href="links.html#reading"><small>Reading about</small>Consciousness</a>
-    <a href="https://steamcommunity.com/id/Pranayesse/" id="steam-now" target="_blank" rel="noopener"><small class="h-now-label">Playing</small><span class="h-now-val">My Steam library</span></a>
+  <div class="feed">
+    <a href="links.html#learning"><span>Learning</span><b>Electronics and AI</b></a>
+    <a href="links.html#mind"><span>Exploring</span><b>Consciousness</b></a>
+    <a href="links.html#reading"><span>Reading</span><b data-current="book" data-default="Science and nonfiction">Science and nonfiction</b></a>
+    <a href="https://github.com/pranayesse"><span>GitHub</span><b data-current="github" data-default="View profile">View profile</b></a>
+    <a href="https://steamcommunity.com/id/Pranayesse/"><span>Gaming</span><b data-current="steam" data-default="Steam profile">Steam profile</b></a>
+    <div hidden><span>Watching</span><b data-current="movie"></b></div>
+    <div hidden><span>Walking</span><b data-current="walk"></b></div>
   </div>
 </section>
-
-<!-- ========== PROJECTS ========== -->
 <section id="projects" aria-labelledby="projects-heading" class="h-section">
   <div class="container">
     <div class="h-row-head">
@@ -135,78 +120,15 @@
           <div class="h-card-meta"><span>Node 22</span><span>SQLite</span><span>Apple Health</span><span>Zero dependencies</span><span>Local-only</span></div>
         </div>
       </a>
-      <!-- live GitHub repos are appended here by js/home.js -->
+
     </div>
   </div>
 </section>
 
-<!-- ========== LIVE ACTIVITY ========== -->
-<section id="activity" aria-labelledby="activity-heading" class="h-section">
-  <span id="ctf" class="h-anchor" aria-hidden="true"></span>
-  <div class="container">
-    <div class="h-row-head">
-      <div>
-        <p class="section-label"><span class="h-pulse h-pulse--inline" aria-hidden="true"></span> 02 · Live</p>
-        <h2 id="activity-heading" class="section-title">What I'm up to</h2>
-      </div>
-      <span class="h-dim h-mono-sm" id="activity-updated"></span>
-    </div>
-
-    <div class="h-activity">
-      <!-- GitHub heatmap + feed -->
-      <div class="h-panel h-panel--wide">
-        <div class="h-panel-head">
-          <span>GitHub · last 12 weeks</span>
-          <span class="h-dim" id="gh-total"></span>
-        </div>
-        <div class="h-heat" id="gh-heat" aria-label="GitHub activity heatmap"></div>
-        <ul class="h-feed" id="gh-feed">
-          <li class="h-dim">Loading activity…</li>
-        </ul>
-      </div>
-
-      <!-- TryHackMe -->
-      <div class="h-panel">
-        <div class="h-panel-head">
-          <span>TryHackMe</span>
-          <a href="https://tryhackme.com/p/pranayesse" target="_blank" rel="noopener">@pranayesse →</a>
-        </div>
-        <img src="https://tryhackme-badges.s3.amazonaws.com/pranayesse.png" alt="TryHackMe rank badge for pranayesse"
-             class="h-thm-badge" loading="lazy" onerror="this.style.display='none'">
-        <div class="thm-stats" id="thm-stats" hidden></div>
-        <ul class="h-list" id="ctf-completions-list"></ul>
-      </div>
-
-      <!-- Gaming -->
-      <div class="h-panel h-panel--game">
-        <div class="h-panel-head">
-          <span>🎮 Gaming</span>
-          <span><a href="https://steamcommunity.com/id/Pranayesse/" target="_blank" rel="noopener">steam</a> · <a href="https://www.exophase.com/user/pranaymokida/" target="_blank" rel="noopener">exophase →</a></span>
-        </div>
-        <div class="h-game">
-          <a href="https://www.exophase.com/user/pranaymokida/" target="_blank" rel="noopener" class="h-exo">
-            <img src="https://card.exophase.com/2/0/91913.png?1796042075" alt="Exophase gamer card for pranaymokida" loading="lazy" onerror="this.closest('.h-exo').hidden=true">
-          </a>
-        </div>
-      </div>
-
-      <!-- Writing -->
-      <div class="h-panel">
-        <div class="h-panel-head">
-          <span>✍ Latest writing</span>
-          <a href="blog.html">all posts →</a>
-        </div>
-        <ul class="h-list" id="latest-posts"></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== EXPERIENCE ========== -->
 <section id="experience" aria-labelledby="exp-heading" class="h-section">
   <div class="container h-split">
     <div class="h-split-head">
-      <p class="section-label">03 · Experience</p>
+      <p class="section-label">02 · Experience</p>
       <h2 id="exp-heading" class="section-title">Work history</h2>
     </div>
     <details class="history"><summary>Roles &amp; education</summary>
@@ -240,7 +162,7 @@
   <div class="container">
     <div class="h-contact">
       <div>
-        <p class="section-label">04 · Contact</p>
+        <p class="section-label">03 · Contact</p>
         <h2 id="contact-heading" class="section-title">Get in touch</h2>
         <p class="h-dim-p">Have a project in mind or a question about my work?</p>
       </div>
@@ -252,9 +174,6 @@
         <div class="h-socials">
           <a href="https://www.linkedin.com/in/pranayesse" target="_blank" rel="noopener" class="social-btn">LinkedIn</a>
           <a href="https://github.com/pranayesse" target="_blank" rel="noopener" class="social-btn">GitHub</a>
-          <a href="https://tryhackme.com/p/pranayesse" target="_blank" rel="noopener" class="social-btn">TryHackMe</a>
-          <a href="blog.html" class="social-btn">✍ Blog</a>
-          <a href="links.html" class="social-btn">☕ Personal</a>
         </div>
       </div>
     </div>
@@ -262,29 +181,27 @@
 </section>
 
 <!-- ========== FOOTER ========== -->
-<div class="recon-line" id="recon-line" hidden aria-hidden="true"></div>
+</main>
+<div class="container device-line"><a href="recon.html">Recon →</a> <span id="recon-line"></span> · <a href="privacy.txt">IP logging and privacy</a></div>
 <footer>
   <div class="container footer-inner">
     <div class="footer-copy">
       © 2026 Pranay Mokida · <span class="mono" style="color:var(--accent);">pranaymokida.xyz</span>
-      <span class="last-updated" id="last-updated" hidden></span>
     </div>
     <nav class="footer-links" aria-label="Footer navigation">
       <a href="#home">Home</a>
       <a href="https://perceptionlab.pranaymokida.xyz/">Perception Lab</a>
-      <a href="blog.html">Blog</a>
-      <a href="links.html">My room</a>
+      <a href="blog.html">Writing</a>
+      <a href="links.html">Interests</a>
       <a href="privacy.txt">Privacy</a>
       <a href=".well-known/security.txt">security.txt</a>
     </nav>
   </div>
 </footer>
 
-<script src="ctf-data.js"></script>
-<script src="blog-data.js"></script>
 <script src="js/main.js"></script>
-<script src="js/constellation.js"></script>
-<script src="js/home.js?v=lab"></script>
+<script src="js/recon.js"></script>
+<script src="js/home.js"></script>
 <script src="js/eye-preview.js"></script>
 </body>
 </html>

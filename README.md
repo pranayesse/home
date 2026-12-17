@@ -27,10 +27,4 @@ detections mapped to MITRE ATT&CK, with the Python glue that ties it together.
 
 All posts: [pranaymokida.xyz/blog.html](https://pranaymokida.xyz/blog.html)
 
-### 🚩 Hands-on
-Active on [TryHackMe](https://tryhackme.com/p/pranayesse) — completed rooms
-auto-sync into the [CTF section](https://pranaymokida.xyz/#ctf) of my site.
-
----
-
-_Find more at **[pranaymokida.xyz](https://pranaymokida.xyz)**._
+[Current feed setup](FEEDS.md)

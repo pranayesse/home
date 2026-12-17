@@ -1,70 +1,65 @@
-import { test } from 'node:test';
+import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+import {snapshot} from '../scripts/current.mjs';
 
-const main = readFileSync(new URL('../js/main.js', import.meta.url), 'utf8');
-const widget = main.slice(main.indexOf('const ua = navigator.userAgent;', main.indexOf('Recon Visitor Widget')),
-  main.lastIndexOf('const ctrl = new AbortController()'));
-
-function visit(preferences = {}) {
-  const rows = [], listeners = {}, storage = new Map();
-  let time = 0;
-  const document = {
-    referrer: 'https://www.linkedin.com/in/example?secret',
-    hidden: false,
-    getElementById: id => id === 'activity' && {
-      id, getBoundingClientRect: () => ({ top: 0, bottom: 400, height: 400 })
-    },
-    addEventListener(type, fn) { (listeners[type] ??= []).push(fn); }
-  };
-  runInNewContext(widget + '\nlogRecon({city:"Test"}); logRecon({});', {
-    document, window: document, innerHeight: 800, URL,
-    location: new URL('https://example.org/?secret#fragment'),
-    navigator: { userAgent: 'Android Mobile', ...preferences },
-    performance: { now: () => time },
-    sessionStorage: { getItem: k => storage.get(k), setItem: (k,v) => storage.set(k,v) },
-    fetch: async (_, opts) => rows.push(JSON.parse(opts.body))
+const recon = readFileSync(new URL('../js/recon.js',import.meta.url),'utf8');
+async function visit(prefs = {}, home = true) {
+  const calls = [];
+  const document = {getElementById:id => id === 'recon-line' && !home ? null : {}};
+  runInNewContext(recon, {
+    document, navigator:{userAgent:'Android Mobile Chrome/140',...prefs}, AbortSignal,
+    fetch:async (url,opts) => {
+      calls.push({url,opts});
+      return Response.json({ip:'192.0.2.2',city:'Private'});
+    }
   });
-  return { rows, document, fire(type, ms, event) {
-    time = ms;
-    for (const fn of listeners[type] || []) fn(event);
-  }};
+  await new Promise(resolve=>setImmediate(resolve));
+  return calls;
 }
-
-test('one session row and a separate coarse page view', () => {
-  const { rows } = visit({ webdriver: true });
-  assert.deepEqual(rows.map(r => r.event), ['portfolio_view', 'recon']);
-  assert.equal(rows[0].traffic_hint, 'possible_automation');
-  assert.equal(rows[0].device, 'mobile');
-  assert.equal(rows[0].source, 'linkedin');
-  assert.equal(rows[1].city, 'Test');
-  assert.equal(rows[1].referrer, 'https://www.linkedin.com');
-  assert.ok(!JSON.stringify(rows).includes('secret'));
-});
-
-test('exclude idle and hidden time and flush each count once', () => {
-  const { rows, document, fire } = visit();
-  fire('scroll', 40000);
-  for (const href of ['https://github.com/', 'https://example.org/blog.html', 'https://example.org/cv.pdf']) {
-    const link = Object.assign(new URL(href), { hasAttribute: () => false });
-    fire('click', 41000, { target: { closest: s => s === 'a[href]' && link } });
+test('only one minimal homepage POST, with no storage, identifiers or referrer',async()=>{
+  const calls = await visit();
+  assert.equal(calls.length,2);
+  assert.deepEqual(JSON.parse(calls[1].opts.body),{browser:'Chrome',os:'Android',device:'Phone',ip:'192.0.2.2'});
+  for (const {opts} of calls) {
+    assert.equal(opts.referrerPolicy,'no-referrer');
+    assert.equal(opts.credentials,'omit');
   }
-  document.hidden = true;
-  fire('visibilitychange', 42000);
-  fire('pagehide', 42000);
-  document.hidden = false;
-  fire('visibilitychange', 90000);
-  fire('pagehide', 91000);
-  assert.equal(rows.length, 4);
-  const { ts, ...first } = rows[2];
-  assert.deepEqual(first, { event: 'portfolio_engagement', active_ms: 32000,
-    view_activity: 1, click_github: 1, click_resume: 1 });
-  assert.equal(rows[3].active_ms, 1000);
-  assert.equal(rows[3].view_activity, undefined);
+});
+test('no network requests for local recon, GPC or Do Not Track',async()=>{
+  assert.deepEqual(await visit({},false),[]);
+  assert.deepEqual(await visit({globalPrivacyControl:true}),[]);
+  assert.deepEqual(await visit({doNotTrack:'1'}),[]);
 });
 
-test('privacy signals suppress all Sheet writes', () => {
-  assert.deepEqual(visit({ globalPrivacyControl: true }).rows, []);
-  assert.deepEqual(visit({ doNotTrack: '1' }).rows, []);
+const date = new Date('2026-12-05T19:00:00Z');
+const env = {WALK_GOAL_URL:'https://example.org/walk',WALK_GOAL_TOKEN:'private',
+  HARDCOVER_TOKEN:'private',TRAKT_CLIENT_ID:'private',TRAKT_USER:'reader'};
+test('publishes only current titles, rolling total and boolean, with Hyderabad date',async()=>{
+  const results = await snapshot(env, async url=>{
+    switch(new URL(url).hostname){
+      case 'github.com':return new Response('1,250\n contributions in the last year');
+      case 'steamcommunity.com':return new Response('<onlineState>in-game</onlineState><gameName><![CDATA[Now]]></gameName>');
+      case 'api.trakt.tv':return Response.json({movie:{title:'Current movie'},history:['secret']});
+      case 'api.hardcover.app':return Response.json({data:{me:[{user_books:[{book:{title:'Current book'}}]}]}});
+      case 'example.org':return Response.json({date:'2026-12-06',reached:false,steps:4000,route:'secret'});
+    }
+  },date);
+  assert.deepEqual(results,{checked:date.toISOString(),github:1250,steam:'Now',movie:'Current movie',book:'Current book',walk:false});
+});
+test('old goals, previous games, idle players and unavailable services are omitted',async()=>{
+  const results = await snapshot(env,async url=>{
+    if(url.includes('example.org')) return Response.json({date:'2026-12-05',reached:true});
+    if(url.includes('steamcommunity')) return new Response('<onlineState>offline</onlineState><gameName>Old</gameName>');
+    if(url.includes('trakt')) return new Response(null,{status:204});
+    if(url.includes('hardcover')) return Response.json({errors:[{}]});
+    return new Response(null,{status:503});
+  },date);
+  assert.deepEqual(results,{checked:date.toISOString()});
+});
+test('no configured accounts means only public sources queried',async()=>{
+  const calls=[];
+  await snapshot({},async url=>{calls.push(new URL(url).hostname);return new Response('');});
+  assert.deepEqual(calls,['github.com','steamcommunity.com']);
 });

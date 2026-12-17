@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Recon · Pranay Mokida</title>
+  <link rel="canonical" href="https://pranaymokida.xyz/recon.html">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="icon" href="assets/mark.svg">
+</head>
+<body>
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html#home" aria-label="Pranay Mokida home"><img src="assets/mark.svg" width="34" height="34" alt="">PM</a>
+    <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="index.html#now">Now</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#experience">Work</a></li>
+      <li><a href="blog.html">Writing</a></li>
+      <li><a href="links.html">Interests</a></li>
+      <li><a class="active" href="recon.html">Recon</a></li>
+      <li><a href="index.html#contact" class="contact-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">⬤ Dark</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<main class="container notebook">
+  <a href="index.html">← Pranay Mokida</a>
+  <h1>Device recon</h1>
+  <p class="lead">What your browser tells this page. These are estimates, calculated on your device.</p>
+  <div class="feed">
+    <div><span>Browser</span><b id="browser"></b></div>
+    <div><span>OS</span><b id="os"></b></div>
+    <div><span>Device</span><b id="device"></b></div>
+  </div>
+  <p id="logging"></p>
+  <p>The homepage sends your public IP and these three categories to my private Google Sheet. It records the time of the request. It collects no clicks, time spent, session identifiers or browsing history.</p>
+  <a href="privacy.txt">Read the privacy notice →</a>
+</main>
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-copy">
+      © 2026 Pranay Mokida · <span class="mono" style="color:var(--accent);">pranaymokida.xyz</span>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html#home">Home</a>
+      <a href="https://perceptionlab.pranaymokida.xyz/">Perception Lab</a>
+      <a href="blog.html">Writing</a>
+      <a href="links.html">Interests</a>
+      <a href="privacy.txt">Privacy</a>
+      <a href=".well-known/security.txt">security.txt</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/recon.js"></script>
+</body>
+</html>

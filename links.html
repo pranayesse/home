@@ -1,626 +1,67 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Room · Pranay Mokida</title>
-  <meta name="description" content="Pranay Mokida's personal corner — books, games, films, privacy tools, and things that make up who I am beyond the SOC.">
-  <meta name="author" content="Pranay Mokida">
+
+  <title>Interests · Pranay Mokida</title>
   <link rel="canonical" href="https://pranaymokida.xyz/links.html">
-  <meta property="og:title" content="My Room · Pranay Mokida">
-  <meta property="og:description" content="Books I've read, games I've played, films I've logged, and the tools I trust.">
-  <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="assets/mark.svg">
-  <style>
-    /* ── Page-specific styles ── */
-    .links-hero {
-      padding: 8rem 0 3.5rem;
-      background: var(--surface2);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .links-hero-inner {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-    }
-
-    .avatar-wrap {
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .avatar-img {
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid var(--accent);
-      display: block;
-    }
-
-    .avatar-status {
-      position: absolute;
-      bottom: 4px; right: 4px;
-      width: 18px; height: 18px;
-      background: var(--bg);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.65rem;
-    }
-
-    .hero-handle {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 0.3rem;
-    }
-
-    .hero-name { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 0.5rem; }
-
-    .hero-bio {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 560px;
-      line-height: 1.7;
-    }
-
-    .interests-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      margin-top: 1rem;
-    }
-
-    .interest-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 0.3rem 0.75rem;
-      font-size: 0.78rem;
-      color: var(--text);
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .interest-chip:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* ── Main grid ── */
-    .links-body { padding: 4rem 0 5rem; }
-
-    .links-columns {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-    }
-
-    @media (max-width: 700px) {
-      .links-columns { grid-template-columns: 1fr; }
-    }
-
-    /* ── Section card ── */
-    .link-section {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: border-color 0.25s, box-shadow 0.25s;
-    }
-
-    .link-section:hover {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .ls-header {
-      display: flex;
-      align-items: center;
-      gap: 0.85rem;
-      padding: 1.25rem 1.5rem 1rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .ls-icon {
-      width: 40px; height: 40px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .ls-title-wrap {}
-    .ls-title {
-      font-weight: 700;
-      font-size: 0.95rem;
-      color: var(--text);
-      display: block;
-    }
-
-    .ls-subtitle {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--muted);
-      margin-top: 0.1rem;
-    }
-
-    .ls-body { padding: 1.25rem 1.5rem; }
-
-    .ls-desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 1.1rem;
-    }
-
-    .ls-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.55rem 1rem;
-      font-family: var(--mono);
-      font-size: 0.77rem;
-      color: var(--text);
-      text-decoration: none;
-      transition: all 0.2s;
-      width: 100%;
-      justify-content: space-between;
-    }
-
-    .ls-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-      background: var(--accent-glow);
-      transform: translateX(3px);
-    }
-
-    .ls-link-arrow { color: var(--muted); font-size: 0.8rem; }
-    .ls-link:hover .ls-link-arrow { color: var(--accent); }
-
-    /* ── Now reading / playing / watching strip ── */
-    .currently-strip {
-      background: var(--surface2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    a.currently-strip {
-      text-decoration: none;
-      color: inherit;
-      transition: border-color 0.2s;
-    }
-
-    a.currently-strip:hover { border-color: var(--accent); }
-
-    .currently-dot {
-      width: 8px; height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      animation: pulse 2s infinite;
-      flex-shrink: 0;
-    }
-
-    .currently-label {
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-    }
-
-    .currently-val {
-      font-size: 0.82rem;
-      color: var(--text);
-      font-weight: 500;
-    }
-
-    /* ── Privacy resource full-width ── */
-    .privacy-card {
-      grid-column: 1 / -1;
-    }
-
-    .privacy-inner {
-      display: flex;
-      gap: 1.5rem;
-      align-items: flex-start;
-      flex-wrap: wrap;
-    }
-
-    .privacy-text { flex: 1; min-width: 200px; }
-
-    .privacy-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--accent-glow);
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      padding: 0.25rem 0.65rem;
-      border-radius: 20px;
-      margin-bottom: 0.6rem;
-    }
-
-    /* ── Reddit section ── */
-    .reddit-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    /* ── Interests detail section ── */
-    .interests-section {
-      margin-top: 2.5rem;
-    }
-
-    .interests-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .interest-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-      transition: all 0.25s;
-    }
-
-    .interest-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow);
-    }
-
-    .interest-card-icon { font-size: 1.6rem; line-height: 1; }
-
-    .interest-card-title {
-      font-weight: 600;
-      font-size: 0.9rem;
-      color: var(--text);
-    }
-
-    .interest-card-desc {
-      font-size: 0.78rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* ── Colors per section ── */
-    .icon-books    { background: rgba(234,179,8,0.12); }
-    .icon-games    { background: rgba(99,102,241,0.12); }
-    .icon-movies   { background: rgba(239,68,68,0.12); }
-    .icon-privacy  { background: rgba(16,185,129,0.12); }
-    .icon-reddit   { background: rgba(255,69,0,0.12); }
-
-    .personal-feature {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      margin-bottom: 2.5rem;
-      color: var(--text);
-    }
-    .personal-feature canvas { display: block; width: 100%; min-width: 0; background: var(--bg); }
-    .personal-feature .feature-copy { padding: 1.5rem 2rem; }
-    .personal-feature h2 { color: var(--text); font-size: 1.5rem; margin-bottom: 0.5rem; }
-    .personal-feature .feature-link { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
-    @media (max-width: 800px) {
-      .personal-feature { grid-template-columns: minmax(0, 1fr); }
-      .personal-feature .feature-copy { padding: 1.25rem; }
-    }
-  </style>
   <link rel="stylesheet" href="css/studio.css">
-  <meta property="og:image" content="https://pranaymokida.xyz/assets/room.png">
+  <link rel="icon" href="assets/mark.svg">
 </head>
 <body>
-
-<!-- ========== NAV ========== -->
-<nav>
+<nav role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
     <a class="nav-logo" href="index.html#home" aria-label="Pranay Mokida home"><img src="assets/mark.svg" width="34" height="34" alt="">PM</a>
     <ul class="nav-links" id="nav-links" role="list">
       <li><a href="index.html#now">Now</a></li>
       <li><a href="index.html#projects">Projects</a></li>
-      <li><a href="index.html#experience">Experience</a></li>
-      <li><a href="blog.html">Blog</a></li>
-      <li><a href="links.html" class="active">My room</a></li>
-      <li><a href="index.html#contact" class="contact-link">Contact →</a></li>
+      <li><a href="index.html#experience">Work</a></li>
+      <li><a href="blog.html">Writing</a></li>
+      <li><a class="active" href="links.html">Interests</a></li>
+      <li><a href="recon.html">Recon</a></li>
+      <li><a href="index.html#contact" class="contact-link">Contact</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">⬤ Dark</button>
-      <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">⬤ Dark</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </nav>
 
-<!-- ========== HERO ========== -->
-<div class="container room">
-  <h1>My room</h1>
-  <p>Pick a star to explore the things I spend time on.</p>
-    <div class="sky" aria-label="Explore my interests">
-      <img src="assets/room.png" alt="A desk, books and film posters overlooking Hyderabad at night">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <polyline points="13,32 36,15 60,25 85,18 77,57 60,74 36,57 15,75 49,41 36,15 36,57 13,32 15,75 36,57 49,41 60,25 77,57 49,41 60,74"/>
-      </svg>
-      <div class="stars">
-        <a href="#reading" style="left:13%;top:32%"><span>Books</span></a>
-        <a href="#mind" style="left:36%;top:15%"><span>Mind</span></a>
-        <a href="#walking" style="left:60%;top:25%"><span>Walking</span></a>
-        <a href="#films" style="left:85%;top:18%"><span>Films</span></a>
-        <a href="blog.html" style="left:77%;top:57%"><span>Writing</span></a>
-        <a href="#privacy" style="left:60%;top:74%"><span>Privacy</span></a>
-        <a href="#gaming" style="left:36%;top:57%"><span>Games</span></a>
-        <a href="#biology" style="left:15%;top:75%"><span>Biology</span></a>
-        <a href="index.html#projects" style="left:49%;top:41%"><span>Code</span></a>
-      </div>
-    </div>
-</div>
-<div class="links-body">
-  <div class="container">
 
-    <a id="behind-my-eyes" class="link-section personal-feature" href="behind-my-eyes/" target="_blank" rel="noopener">
-      <canvas id="eye-preview" width="1200" height="600" aria-hidden="true"></canvas>
-      <div class="feature-copy">
-        <p class="section-label">Featured · Interactive art</p>
-        <h2>Perception Lab</h2>
-        <p class="ls-desc">What does it feel like to focus on one thing when everything else wants your attention? I built 30 interactive studies of perception. Move, hold or drag to shape the light and sound.</p>
-        <span class="feature-link">Explore Perception Lab ↗</span>
-      </div>
-    </a>
-
-    <div class="links-columns">
-
-      <!-- ── Books ── -->
-      <div class="link-section reveal" id="reading">
-        <div class="ls-header">
-          <div class="ls-icon icon-books">📚</div>
-          <div class="ls-title-wrap">
-            <span class="ls-title">Reading Log</span>
-            <span class="ls-subtitle">tracked on Goodreads</span>
-          </div>
-        </div>
-        <div class="ls-body"><div class="posters"><a href="https://www.goodreads.com/user/show/169962990-pranay-mokida" class="print mind"><small>Goodreads</small><b>Mind</b></a><a href="#biology" class="print biology"><small>Interests</small><b>Biology</b></a></div>
-          <p class="ls-desc">
-            I read across a wide range — consciousness, neuroscience, human biology, tech, fiction. If it makes me think differently about how reality works, I'm in. Books I return to often tend to be about the mind and what it means to be human.
-          </p>
-          <a href="https://www.goodreads.com/user/show/169962990-pranay-mokida" target="_blank" rel="noopener" class="ls-link">
-            <span>📖 goodreads.com/pranay-mokida</span>
-            <span class="ls-link-arrow">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- ── Gaming ── -->
-      <div class="link-section reveal" id="gaming">
-        <div class="ls-header">
-          <div class="ls-icon icon-games">🎮</div>
-          <div class="ls-title-wrap">
-            <span class="ls-title">Gaming Log</span>
-            <span class="ls-subtitle">tracked on Exophase &amp; Steam</span>
-          </div>
-        </div>
-        <div class="ls-body">
-          <p class="shelf-title">Game posters · Steam</p>
-          <div class="posters">
-            <a href="https://store.steampowered.com/app/233610/Distance/" class="print steam"><small>Racing</small><b>Distance</b></a>
-            <a href="https://store.steampowered.com/app/620/Portal_2/" class="print exophase"><small>Puzzle</small><b>Portal 2</b></a>
-          </div>
-          <a href="https://steamcommunity.com/id/Pranayesse/" target="_blank" rel="noopener" class="currently-strip">
-            <div class="currently-dot"></div>
-            <div>
-              <div class="currently-label">Currently Playing</div>
-              <div class="currently-val">See live activity →</div>
-            </div>
-          </a>
-          <p class="ls-desc">
-            Gaming is how I decompress. I keep a full log of everything I've played — completions, achievements, time spent. It's the obsessive tracker in me. Also doubles as a great argument for why gaming is time well spent.
-          </p>
-          <div style="display:flex;flex-direction:column;gap:0.5rem;">
-            <a href="https://www.exophase.com/user/pranaymokida/" target="_blank" rel="noopener" class="ls-link">
-              <span>🕹 exophase.com/pranaymokida</span>
-              <span class="ls-link-arrow">↗</span>
-            </a>
-            <a href="https://steamcommunity.com/id/Pranayesse/" target="_blank" rel="noopener" class="ls-link">
-              <span>🎮 steamcommunity.com/id/Pranayesse</span>
-              <span class="ls-link-arrow">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Movies ── -->
-      <div class="link-section reveal" id="films">
-        <div class="ls-header">
-          <div class="ls-icon icon-movies">🎬</div>
-          <div class="ls-title-wrap">
-            <span class="ls-title">Movie Log</span>
-            <span class="ls-subtitle">tracked on iCheckMovies</span>
-          </div>
-        </div>
-        <div class="ls-body"><p class="shelf-title">Science fiction · IMDb</p><div class="posters"><a href="https://www.imdb.com/title/tt0816692/" class="print interstellar"><small>2014</small><b>Interstellar</b></a><a href="https://www.imdb.com/title/tt2543164/" class="print arrival"><small>2016</small><b>Arrival</b></a><a href="https://www.imdb.com/title/tt1375666/" class="print inception"><small>2010</small><b>Inception</b></a></div>
-          <p class="ls-desc">
-            I've been logging films I watch for a while now. iCheckMovies lets me track against lists — top films of all time, by genre, director, era. It scratches the completionist itch while actually making me watch good cinema.
-          </p>
-          <a href="https://www.icheckmovies.com/profiles/pranay+mokida/" target="_blank" rel="noopener" class="ls-link">
-            <span>🎞 icheckmovies.com/pranay-mokida</span>
-            <span class="ls-link-arrow">↗</span>
-          </a>
-        </div>
-      </div>
-
-      <!-- ── Reddit ── -->
-      <div class="link-section reveal" id="communities">
-        <div class="ls-header">
-          <div class="ls-icon icon-reddit">👾</div>
-          <div class="ls-title-wrap">
-            <span class="ls-title">Reddit Rabbit Holes</span>
-            <span class="ls-subtitle">communities I inhabit</span>
-          </div>
-        </div>
-        <div class="ls-body">
-          <p class="ls-desc">
-            Reddit is my primary source of new ideas, niche knowledge, and endless distraction. My feed is a mix of security research, consciousness science, philosophy, fitness, and whatever the algorithm thinks I need to see at 2am.
-          </p>
-          <div style="display:flex;flex-direction:column;gap:0.5rem;">
-            <a href="https://www.reddit.com/r/netsec/" target="_blank" rel="noopener" class="ls-link">
-              <span>r/netsec – network security</span>
-              <span class="ls-link-arrow">↗</span>
-            </a>
-            <a href="https://www.reddit.com/r/consciousness/" target="_blank" rel="noopener" class="ls-link">
-              <span>r/consciousness</span>
-              <span class="ls-link-arrow">↗</span>
-            </a>
-            <a href="https://www.reddit.com/r/HumanBiology/" target="_blank" rel="noopener" class="ls-link">
-              <span>r/HumanBiology</span>
-              <span class="ls-link-arrow">↗</span>
-            </a>
-            <a href="https://www.reddit.com/r/cybersecurity/" target="_blank" rel="noopener" class="ls-link">
-              <span>r/cybersecurity</span>
-              <span class="ls-link-arrow">↗</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ── Privacy Tools (full width) ── -->
-      <div class="link-section privacy-card reveal">
-        <div class="ls-header">
-          <div class="ls-icon icon-privacy">🔒</div>
-          <div class="ls-title-wrap">
-            <span class="ls-title">Recommended Privacy Resource</span>
-            <span class="ls-subtitle">for anyone who cares about their digital footprint</span>
-          </div>
-        </div>
-        <div class="ls-body">
-          <div class="privacy-inner">
-            <div class="privacy-text">
-              <div class="privacy-badge">⬤ STAFF PICK</div>
-              <p class="ls-desc" style="margin-bottom:0.75rem;">
-                Working in cybersecurity means you quickly realise how much data you're bleeding without knowing it. <strong>privacytools.io</strong> is the best starting point I've found — practical, no-nonsense tools and guides for locking down your digital life. VPNs, password managers, encrypted email, browser configs. I send this to everyone who asks me how to stay safe online.
-              </p>
-              <p class="ls-desc" style="margin-bottom:1.1rem;">
-                Start with the email and browser recommendations if you're new to privacy. If you're already using a password manager and 2FA everywhere, dig into the DNS and OS hardening sections.
-              </p>
-              <a href="https://www.privacytools.io/" target="_blank" rel="noopener" class="ls-link" style="max-width:340px;">
-                <span>🔐 privacytools.io</span>
-                <span class="ls-link-arrow">↗</span>
-              </a>
-            </div>
-            <div style="flex-shrink:0;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:1.25rem;min-width:200px;max-width:240px;font-family:var(--mono);font-size:0.75rem;color:var(--muted);line-height:2;">
-              <div style="color:var(--accent);margin-bottom:0.5rem;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;">Quick wins</div>
-              <div>✓ Password manager</div>
-              <div>✓ Encrypted email</div>
-              <div>✓ 2FA everywhere</div>
-              <div>✓ DNS over HTTPS</div>
-              <div>✓ Firefox + uBlock</div>
-              <div>✓ Signal for messages</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ── Interests in depth ── -->
-    <div class="interests-section">
-      <p class="section-label reveal">What Makes Me Tick</p>
-      <h2 class="section-title reveal">Off-Duty Interests</h2>
-      <div class="interests-grid">
-
-        <div id="mind" class="interest-card reveal">
-          <div class="interest-card-icon">🧠</div>
-          <div class="interest-card-title">Consciousness & The Mind</div>
-          <div class="interest-card-desc">Fascinated by how subjective experience emerges from physical matter. Reading everything from Dennett to Chalmers, neuroscience to philosophy of mind.</div>
-        </div>
-
-        <div id="biology" class="interest-card reveal">
-          <div class="interest-card-icon">🫀</div>
-          <div class="interest-card-title">Human Body & Biology</div>
-          <div class="interest-card-desc">The body is the most sophisticated system I know — and I'm in security. How organs work, how the brain adapts, what makes us tick physically.</div>
-        </div>
-
-        <div class="interest-card reveal">
-          <div class="interest-card-icon">📖</div>
-          <div class="interest-card-title">Reading</div>
-          <div class="interest-card-desc">Books across non-fiction, science, psychology and the occasional good novel. Goodreads shelf is the source of truth.</div>
-        </div>
-
-        <div id="walking" class="interest-card reveal">
-          <div class="interest-card-icon">🚶</div>
-          <div class="interest-card-title">Walking</div>
-          <div class="interest-card-desc">Daily walks are non-negotiable. Best way I've found to think through problems, clear the mind, and not go insane staring at SIEM dashboards all day.</div>
-        </div>
-
-        <div class="interest-card reveal">
-          <div class="interest-card-icon">🎮</div>
-          <div class="interest-card-title">Gaming</div>
-          <div class="interest-card-desc">Decompress mode. I play across genres and keep meticulous logs because apparently I can't enjoy anything without tracking it.</div>
-        </div>
-
-        <div id="privacy" class="interest-card reveal">
-          <div class="interest-card-icon">🔒</div>
-          <div class="interest-card-title">Digital Privacy</div>
-          <div class="interest-card-desc">Not just a job interest — a personal value. I use what I recommend. Encrypted comms, minimal data footprint, self-hosted where practical.</div>
-        </div>
-
-      </div>
-    </div>
-
+<main class="container notebook">
+  <a href="index.html">← Pranay Mokida</a>
+  <h1>Outside work</h1>
+  <div class="notes">
+    <details id="learning" open><summary>Electronics &amp; AI</summary><p>I want to learn electronics by building things. I’m especially interested in what happens when I connect hardware to AI.</p></details>
+    <details id="mind"><summary>Consciousness</summary><p>How does activity in the brain become a subjective experience? It’s a question I keep coming back to.</p><a href="behind-my-eyes/">Explore Perception Lab →</a></details>
+    <details id="reading"><summary>Books</summary><p>I read across genres, but I keep reaching for nonfiction, especially science.</p><p hidden>Currently reading · <b data-current="book"></b></p></details>
+    <details><summary>Games</summary><p hidden>Playing now · <b data-current="steam"></b></p><a href="https://steamcommunity.com/id/Pranayesse/">Steam →</a>　<a href="https://www.exophase.com/user/pranaymokida/">Exophase →</a></details>
+    <details><summary>Walking</summary><p>I like to walk when I need space to think.</p><p hidden><b data-current="walk"></b></p></details>
+    <details hidden><summary>Films</summary><p hidden>Watching now · <b data-current="movie"></b></p></details>
   </div>
-</div>
-
-<!-- ========== FOOTER ========== -->
+</main>
 <footer>
   <div class="container footer-inner">
     <div class="footer-copy">
-      © 2026 Pranay Mokida · <span class="mono" style="color:var(--accent);">human.exe</span>
+      © 2026 Pranay Mokida · <span class="mono" style="color:var(--accent);">pranaymokida.xyz</span>
     </div>
-    <nav class="footer-links">
-      <a href="index.html">Portfolio</a>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html#home">Home</a>
       <a href="https://perceptionlab.pranaymokida.xyz/">Perception Lab</a>
-      <a href="blog.html">Blog</a>
-      <a href="index.html#contact" class="contact-link">Contact →</a>
+      <a href="blog.html">Writing</a>
+      <a href="links.html">Interests</a>
+      <a href="privacy.txt">Privacy</a>
+      <a href=".well-known/security.txt">security.txt</a>
     </nav>
   </div>
 </footer>
 
-<div class="achievement-toast" id="achievement-toast">
-  <div class="achievement-icon">🏆</div>
-  <div class="achievement-text">
-    <div class="achievement-label">Achievement Unlocked</div>
-    <div class="achievement-name"></div>
-  </div>
-</div>
-
 <script src="js/main.js"></script>
-<script src="js/eye-preview.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>
