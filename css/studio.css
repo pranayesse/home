@@ -187,3 +187,45 @@ body .hero-bio {font-size:16px;max-width:65ch}
  .notebook {padding-block:110px 56px}
  .nav-links a {font-size:18px}
 }
+
+/* Native section navigation and inline privacy lessons */
+html {scroll-padding-top:94px}
+.nav-links a[aria-current] {text-decoration:underline;text-underline-offset:6px}
+.nav-links.open {max-height:calc(100dvh - 66px);overflow-y:auto}
+:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.link-tip {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:18px;padding:14px 18px;
+  background:var(--accent-glow);border-radius:12px;font-size:14px;color:var(--text)}
+.link-tip span {font:600 12px var(--mono);color:var(--accent);margin-right:6px}
+.link-tip b {margin-left:auto;font-weight:550;color:var(--accent)}
+.link-tip:hover b {text-decoration:underline}
+.device-line {display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.device-line span {margin:0}
+.device-line a {margin-left:auto}
+.privacy-guide h1 {margin-bottom:14px}
+.device-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:30px 0}
+.device-grid div {border-top:1px solid var(--border);padding-top:14px}
+.device-grid dt {font:13px var(--mono);color:var(--muted)}
+.device-grid dd {font:26px Georgia,serif;margin:8px 0}
+.ip-note {padding:22px 26px;background:var(--accent-glow);border-left:3px solid var(--accent);border-radius:0 16px 16px 0}
+.ip-note strong {font:24px Georgia,serif}
+.ip-note p {margin:10px 0}
+.link-guide {padding:42px 0 16px}
+.link-guide h2 {font:normal clamp(29px,4vw,36px)/1.15 Georgia,serif;letter-spacing:-.03em}
+.sample {display:flex;flex-wrap:wrap;gap:5px;margin:22px 0 12px}
+.sample button,#clean {background:var(--surface);color:var(--accent);border:1px solid var(--border);
+  border-radius:9px;min-height:44px;cursor:pointer;padding:8px 10px;font:14px var(--mono)}
+.sample button:hover,#clean:hover {border-color:var(--accent)}
+.sample [aria-pressed=true] {background:var(--accent);color:var(--bg)}
+.answer {min-height:10em;padding:16px 0}
+.answer p {margin:6px 0}
+#clean {font:550 14px var(--sans);padding-inline:16px}
+.fine {font-size:14px}
+@media(max-width:768px){
+  html {scroll-padding-top:80px}
+  .device-line a,.link-tip b {margin-left:0}
+  .device-grid {grid-template-columns:1fr;gap:0;margin:18px 0}
+  .device-grid div {display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+  .device-grid dd {font-size:20px}
+  .ip-note {padding:18px}
+  .answer {min-height:13em}
+}

@@ -23,7 +23,10 @@
     const line = document.getElementById('recon-line');
     if (line) {
       line.textContent = [browser, os, device].join(' · ');
-      if (blocked || !RECON_LOG_ENDPOINT) return;
+      if (blocked || !RECON_LOG_ENDPOINT) {
+        document.getElementById('ip-notice').textContent = 'Homepage logging is off for this visit.';
+        return;
+      }
       const send = ip => fetch(RECON_LOG_ENDPOINT, {
         method:'POST', mode:'no-cors', keepalive:true, referrerPolicy:'no-referrer',
         credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'},
@@ -37,6 +40,6 @@
       for (const [id,value] of Object.entries(details)) document.getElementById(id).textContent = value;
       document.getElementById('logging').textContent = blocked
         ? 'Your browser’s privacy signal disables homepage logging.'
-        : 'Homepage logging is enabled. This page does not log a visit.';
+        : 'On each homepage visit, I log your public IP, the three device details above and the time. This page only displays your details locally.';
     }
 })();

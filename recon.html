@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Recon · Pranay Mokida</title>
+  <title>Privacy · Pranay Mokida</title>
   <link rel="canonical" href="https://pranaymokida.xyz/recon.html">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/studio.css">
@@ -20,7 +20,7 @@
       <li><a href="index.html#experience">Work</a></li>
       <li><a href="blog.html">Writing</a></li>
       <li><a href="links.html">Interests</a></li>
-      <li><a class="active" href="recon.html">Recon</a></li>
+      <li><a class="active" href="recon.html">Privacy</a></li>
       <li><a href="index.html#contact" class="contact-link">Contact</a></li>
     </ul>
     <div class="nav-actions">
@@ -33,18 +33,40 @@
 </nav>
 
 
-<main class="container notebook">
-  <a href="index.html">← Pranay Mokida</a>
-  <h1>Device recon</h1>
-  <p class="lead">What your browser tells this page. These are estimates, calculated on your device.</p>
-  <div class="feed">
-    <div><span>Browser</span><b id="browser"></b></div>
-    <div><span>OS</span><b id="os"></b></div>
-    <div><span>Device</span><b id="device"></b></div>
+<main class="container notebook privacy-guide">
+  <div class="section-label">A field guide to privacy</div>
+  <h1>What a visit reveals</h1>
+  <p>This is what your browser reports right now. These estimates can change with your browser settings.</p>
+  <dl class="device-grid">
+    <div><dt>Browser</dt><dd id="browser">Unknown</dd></div>
+    <div><dt>Operating system</dt><dd id="os">Unknown</dd></div>
+    <div><dt>Device</dt><dd id="device">Unknown</dd></div>
+  </dl>
+  <aside class="ip-note">
+    <strong>Keep your IP address private.</strong>
+    <p>Sites you visit can see and log your public IP. It can suggest your network and general area. People sharing a Wi-Fi connection often share one public IP.</p>
+    <p id="logging">The homepage logs IP addresses and the device details above unless a browser privacy signal disables logging.</p>
+    <a href="privacy.txt">How this site handles visits →</a>
+  </aside>
+  <section id="links" class="link-guide" aria-labelledby="link-heading">
+    <h2 id="link-heading">Read a link before you open it</h2>
+    <p>Choose a part of this example to see what it tells a website. Nothing here opens the link.</p>
+    <div class="sample" role="group" aria-label="Parts of an example URL">
+      <button aria-pressed="true" data-part="Destination">https://example.org</button><button aria-pressed="false" data-part="Path">/books</button><button aria-pressed="false" data-part="Campaign">?utm_source=newsletter</button><button aria-pressed="false" data-part="Fragment">#science</button>
+    </div>
+    <div class="answer" aria-live="polite">
+      <strong id="part-name">Destination</strong>
+      <p id="part-info">HTTPS encrypts the connection. Check the domain, example.org, before you trust the site. A padlock alone can’t tell you who runs it.</p>
+    </div>
+    <button type="button" id="clean">Remove the campaign tag</button>
+    <p class="fine">This example works without its campaign tag. Removing other parameters can break searches, invitations or sign-in links.</p>
+  </section>
+  <div class="notes">
+    <details><summary>Can a shared link identify me?</summary><p>A newsletter can include a unique subscriber code. Forwarding that link may tie another person’s click to your account. Share the public page from the site instead.</p></details>
+    <details><summary>What does a site learn when I follow a link?</summary><p>Your browser may send the address of the referring site. With the usual cross-site default, the destination sees the origin, such as https://example.org, without the full path. Sites can change that policy.</p></details>
+    <details><summary>How can I protect my IP?</summary><p>Avoid posting screenshots of network settings. A trusted VPN changes the IP websites see, but the VPN provider can see your connection. Private browsing alone doesn’t hide your IP.</p></details>
   </div>
-  <p id="logging"></p>
-  <p>The homepage sends your public IP and these three categories to my private Google Sheet. It records the time of the request. It collects no clicks, time spent, session identifiers or browsing history.</p>
-  <a href="privacy.txt">Read the privacy notice →</a>
+  <p>For privacy-focused browsers, VPNs and other tools, I recommend <a href="https://www.privacytools.io/" rel="noreferrer">PrivacyTools.io →</a></p>
 </main>
 <footer>
   <div class="container footer-inner">
@@ -56,7 +78,7 @@
       <a href="https://perceptionlab.pranaymokida.xyz/">Perception Lab</a>
       <a href="blog.html">Writing</a>
       <a href="links.html">Interests</a>
-      <a href="privacy.txt">Privacy</a>
+      <a href="privacy.txt">Privacy notice</a>
       <a href=".well-known/security.txt">security.txt</a>
     </nav>
   </div>
@@ -64,5 +86,6 @@
 
 <script src="js/main.js"></script>
 <script src="js/recon.js"></script>
+<script src="js/link-guide.js"></script>
 </body>
 </html>

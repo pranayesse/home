@@ -39,28 +39,49 @@ window.addEventListener('DOMContentLoaded', () => {
     ham.addEventListener('click', () => {
       ham.setAttribute('aria-expanded', navLinks.classList.toggle('open'));
     });
-    navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => { navLinks.classList.remove('open'); ham.setAttribute('aria-expanded', 'false'); });
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      ham.setAttribute('aria-expanded', 'false');
+    }
+    navLinks.addEventListener('click', closeMenu);
+    document.addEventListener('click', e => {
+      if (!ham.contains(e.target) && !navLinks.contains(e.target)) closeMenu();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        closeMenu();
+        ham.focus();
+      }
     });
   }
 
-  /* ---------- Active Nav on Scroll ---------- */
-  const sections = document.querySelectorAll('section[id]');
-  const navAs = document.querySelectorAll('.nav-links a');
-
-  function updateActiveNav() {
-    let cur = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) cur = s.id;
+  // Native anchors handle navigation. At the bottom several destinations
+  // can share one scroll position, so prefer the selected visible section.
+  const anchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if (!anchors.length) return;
+  const targets = anchors.map(link => document.getElementById(link.hash.slice(1)));
+  const header = document.querySelector('nav');
+  function updateNav() {
+    const top = header.getBoundingClientRect().bottom;
+    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    let selected = -1;
+    targets.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= top + 36) selected = i;
     });
-    navAs.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    if (atEnd) {
+      const clicked = anchors.findIndex((link, i) =>
+        link.hash === location.hash && targets[i].getBoundingClientRect().top >= top - 2);
+      selected = clicked < 0 ? anchors.length - 1 : clicked;
+    }
+    anchors.forEach((link, i) => {
+      link.classList.toggle('active', i === selected);
+      if (i === selected) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
     });
   }
-
-  if (sections.length) {
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
+  for (const event of ['scroll','resize','hashchange','pageshow']) {
+    window.addEventListener(event, updateNav, {passive:true});
   }
-
+  new ResizeObserver(updateNav).observe(document.body);
+  updateNav();
 });
