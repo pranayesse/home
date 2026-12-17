@@ -43,7 +43,7 @@ jobs:
         env:
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
           TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
-          TRAKT_USER: ${{ vars.TRAKT_USER }}
+          TRAKT_USER: ${{ vars.TRAKT_USER || secrets.TRAKT_USER }}
           WALK_GOAL_URL: ${{ secrets.WALK_GOAL_URL }}
           WALK_GOAL_TOKEN: ${{ secrets.WALK_GOAL_TOKEN }}
         run: node scripts/current.mjs

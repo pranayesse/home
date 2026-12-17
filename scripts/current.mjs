@@ -6,10 +6,14 @@ const day = d => new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).form
 const title = s => typeof s === 'string' && s.trim() ? s.trim().slice(0,160) : null;
 
 export async function snapshot(env, request = fetch, now = new Date()) {
+  // Never log response bodies, titles, usernames, URLs or credentials.
+  function report(service, state) {
+    if (env.GITHUB_ACTIONS === 'true') console.log('::notice::Feed ' + service + ' ' + state);
+  }
   const data = {checked:now.toISOString()};
   async function read(url, options = {}) {
     const res = await request(url, {...options, redirect:'error', signal:AbortSignal.timeout(12000)});
-    if (!res.ok) throw Error('Unavailable');
+    if (!res.ok) throw Object.assign(Error('Unavailable'), {status:res.status});
     return res;
   }
   const sources = {
@@ -25,19 +29,25 @@ export async function snapshot(env, request = fetch, now = new Date()) {
       return title(name?.replaceAll('&amp;', '&'));
     },
     book: async () => {
-      if (!env.HARDCOVER_TOKEN) return;
+      if (!env.HARDCOVER_TOKEN) return report('Hardcover','missing token');
       const res = await read('https://api.hardcover.app/v1/graphql', {
         method:'POST',
         headers:{'Content-Type':'application/json',authorization:'Bearer '+env.HARDCOVER_TOKEN.replace(/^Bearer\s+/i,'')},
         body:JSON.stringify({query:'{ me { user_books(where: {status_id: {_eq: 2}, privacy_setting_id: {_eq: 1}}, order_by: {updated_at: desc}, limit: 1) { book { title } } } }'})
       });
-      return title((await res.json()).data?.me?.[0]?.user_books?.[0]?.book?.title);
+      const result = await res.json();
+      const books = result.data?.me?.[0]?.user_books;
+      if (result.errors?.length || !Array.isArray(books)) return report('Hardcover','query rejected');
+      report('Hardcover','connected');
+      return title(books[0]?.book?.title);
     },
     movie: async () => {
-      if (!env.TRAKT_CLIENT_ID || !env.TRAKT_USER) return;
+      if (!env.TRAKT_CLIENT_ID) return report('Trakt','missing client ID');
+      if (!env.TRAKT_USER) return report('Trakt','missing username');
       const res = await read('https://api.trakt.tv/users/'+encodeURIComponent(env.TRAKT_USER)+'/watching', {
         headers:{'trakt-api-version':'2','trakt-api-key':env.TRAKT_CLIENT_ID,'Content-Type':'application/json'}
       });
+      report('Trakt','connected');
       if (res.status !== 204) return title((await res.json()).movie?.title);
     },
     walk: async () => {
@@ -53,7 +63,9 @@ export async function snapshot(env, request = fetch, now = new Date()) {
     try {
       const value = await get();
       if (value != null) data[key] = value;
-    } catch {
+    } catch (error) {
+      const service = {book:'Hardcover',movie:'Trakt'}[key];
+      if (service) report(service, Number.isInteger(error.status) ? 'HTTP ' + error.status : 'unavailable');
       console.warn(key + ' unavailable. Omitting from this snapshot.');
     }
   }));
