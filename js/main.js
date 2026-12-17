@@ -10,13 +10,16 @@ function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
   localStorage.setItem(themeKey, theme);
   const btn = document.getElementById('theme-toggle');
-  if (btn) btn.textContent = theme === 'dark' ? '☀ Light' : '⬤ Dark';
+  if (btn) {
+    btn.textContent = theme === 'dark' ? '☼' : '☾';
+    btn.title = theme === 'dark' ? 'Use light theme' : 'Use dark theme';
+    btn.setAttribute('aria-label', btn.title);
+  }
 }
 
 function initTheme() {
   const saved = localStorage.getItem(themeKey);
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+  applyTheme(saved || 'dark');
 }
 
 window.addEventListener('DOMContentLoaded', () => {
@@ -35,10 +38,10 @@ window.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.getElementById('nav-links');
   if (ham && navLinks) {
     ham.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
+      ham.setAttribute('aria-expanded', navLinks.classList.toggle('open'));
     });
     navLinks.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => navLinks.classList.remove('open'));
+      a.addEventListener('click', () => { navLinks.classList.remove('open'); ham.setAttribute('aria-expanded', 'false'); });
     });
   }
 
@@ -56,70 +59,9 @@ window.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  window.addEventListener('scroll', updateActiveNav, { passive: true });
-  updateActiveNav();
-
-  /* ---------- Matrix Rain Canvas ---------- */
-  const canvas = document.getElementById('matrix-canvas');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    const chars = '01アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
-    let cols, drops;
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      cols = Math.floor(canvas.width / 18);
-      drops = Array(cols).fill(1);
-    }
-
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas, { passive: true });
-
-    function drawMatrix() {
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      ctx.fillStyle = isDark ? 'rgba(3,7,18,0.05)' : 'rgba(248,250,252,0.05)';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = isDark ? '#10b981' : '#059669';
-      ctx.font = '14px JetBrains Mono, monospace';
-
-      drops.forEach((y, i) => {
-        const char = chars[Math.floor(Math.random() * chars.length)];
-        ctx.fillText(char, i * 18, y * 18);
-        if (y * 18 > canvas.height && Math.random() > 0.975) drops[i] = 0;
-        drops[i]++;
-      });
-    }
-
-    setInterval(drawMatrix, 60);
-  }
-
-  /* ---------- Typewriter ---------- */
-  const el = document.getElementById('typewriter');
-  if (el) {
-    const texts = [
-      'Threat Hunter',
-      'Detection Engineer · KQL',
-      'Incident Investigator',
-      'MITRE ATT&CK Mapper',
-      'Security Automation · Python',
-      'Cloud & Identity Security',
-    ];
-    let ti = 0, ci = 0, deleting = false;
-
-    function type() {
-      const cur = texts[ti];
-      if (!deleting) {
-        el.textContent = cur.slice(0, ++ci);
-        if (ci === cur.length) { deleting = true; setTimeout(type, 1800); return; }
-      } else {
-        el.textContent = cur.slice(0, --ci);
-        if (ci === 0) { deleting = false; ti = (ti + 1) % texts.length; }
-      }
-      setTimeout(type, deleting ? 60 : 110);
-    }
-
-    type();
+  if (sections.length) {
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
   }
 
   /* ---------- Scroll Reveal ---------- */
@@ -134,52 +76,8 @@ window.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.12 });
   reveals.forEach(r => revealObs.observe(r));
 
-  /* ---------- Skill Bars ---------- */
-  const skillBars = document.querySelectorAll('.skill-bar-fill');
-  let scanned = false;
-
-  function runScan() {
-    skillBars.forEach(bar => {
-      bar.style.width = bar.dataset.pct + '%';
-    });
-    scanned = true;
-    const btn = document.getElementById('scan-btn');
-    if (btn) { btn.textContent = '✓ SCAN COMPLETE'; btn.classList.remove('scanning'); }
-  }
-
-  const skillsSection = document.getElementById('skills');
-  if (skillsSection) {
-    const skillObs = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting && !scanned) {
-        setTimeout(runScan, 400);
-        skillObs.disconnect();
-      }
-    }, { threshold: 0.3 });
-    skillObs.observe(skillsSection);
-  }
-
-  const scanBtn = document.getElementById('scan-btn');
-  if (scanBtn) {
-    scanBtn.addEventListener('click', () => {
-      if (scanned) {
-        skillBars.forEach(bar => { bar.style.transition = 'none'; bar.style.width = '0'; });
-        scanned = false;
-        scanBtn.textContent = '⟳ RE-SCAN';
-        setTimeout(() => {
-          skillBars.forEach(bar => { bar.style.transition = ''; });
-          runScan();
-        }, 100);
-      } else {
-        scanBtn.classList.add('scanning');
-        scanBtn.textContent = '⬤ SCANNING...';
-        setTimeout(runScan, 600);
-      }
-    });
-  }
-
   /* ---------- Achievements ---------- */
   const achievements = [
-    { id: 'skills', icon: '🛡', name: 'Security Skills Unlocked' },
     { id: 'experience', icon: '⚔', name: 'Mission Log Accessed' },
     { id: 'contact', icon: '📡', name: 'Comms Channel Open' },
   ];
@@ -214,120 +112,6 @@ window.addEventListener('DOMContentLoaded', () => {
     toast.querySelector('.achievement-name').textContent = name;
     toast.classList.add('show');
     setTimeout(() => toast.classList.remove('show'), 3000);
-  }
-
-  /* ---------- Terminal Easter Egg ---------- */
-  const fab = document.getElementById('terminal-fab');
-  const termWin = document.getElementById('terminal-window');
-  const termOutput = document.getElementById('term-output');
-  const termInput = document.getElementById('term-input');
-
-  const WELCOME = [
-    { cls: 'term-line-accent', text: '╔══════════════════════════════════════╗' },
-    { cls: 'term-line-accent', text: '║  PM-TERMINAL v1.0  ·  SECURE SHELL  ║' },
-    { cls: 'term-line-accent', text: '╚══════════════════════════════════════╝' },
-    { cls: 'term-line-muted', text: 'Type "help" for available commands.' },
-    { cls: '', text: '' },
-  ];
-
-  const COMMANDS = {
-    help: () => [
-      { cls: 'term-line-cyan', text: 'Available commands:' },
-      { cls: '', text: '  whoami        – about me' },
-      { cls: '', text: '  ls skills     – list technical skills' },
-      { cls: '', text: '  ls experience – work history' },
-      { cls: '', text: '  cat contact   – contact info' },
-      { cls: '', text: '  nmap          – run a scan ;)' },
-      { cls: '', text: '  blog          – open blog' },
-      { cls: '', text: '  clear         – clear terminal' },
-    ],
-    whoami: () => [
-      { cls: 'term-line-accent', text: '> Pranay Mokida' },
-      { cls: '', text: '  Role       : Risk Tech & Controls Analyst @ JP Morgan Chase' },
-      { cls: '', text: '  Exp        : 4+ years in cybersecurity' },
-      { cls: '', text: '  Location   : Hyderabad, India' },
-      { cls: '', text: '  Focus      : Threat hunting, incident response, GRC' },
-    ],
-    'ls skills': () => [
-      { cls: 'term-line-cyan', text: 'drwxr-xr-x  skills/' },
-      { cls: '', text: '  ├── CrowdStrike Falcon  ├── Splunk' },
-      { cls: '', text: '  ├── Microsoft Sentinel  ├── CyberArk PAM' },
-      { cls: '', text: '  ├── SailPoint IIQ       ├── Python / Bash / SQL' },
-      { cls: '', text: '  ├── ISO 27001/27002     ├── CIRT Operations' },
-      { cls: '', text: '  └── Azure AD / Intune   └── Web App Pentesting' },
-    ],
-    'ls experience': () => [
-      { cls: 'term-line-cyan', text: '-rw-r--r--  experience.log' },
-      { cls: 'term-line-accent', text: '  2025–NOW  JP Morgan Chase  · Risk Tech & Controls Analyst' },
-      { cls: '', text: '  2023–2024  Providence India · Security Analyst' },
-      { cls: '', text: '  2022       Syfe            · Security Engineer (Intern)' },
-      { cls: '', text: '  2021–2022  Tsaaro          · IT Administrator (Intern)' },
-    ],
-    'cat contact': () => [
-      { cls: 'term-line-cyan', text: 'contact.txt' },
-      { cls: 'term-line-accent', text: '  Email   : pranay.mokida@protonmail.com' },
-      { cls: '', text: '  Location : Hyderabad, India' },
-    ],
-    nmap: () => [
-      { cls: 'term-line-muted', text: 'Starting nmap scan on target: pranaymokida...' },
-      { cls: 'term-line-accent', text: 'PORT     STATE  SERVICE' },
-      { cls: '', text: '443/tcp  open   https (portfolio)' },
-      { cls: '', text: '22/tcp   open   ssh (secured)' },
-      { cls: 'term-line-muted', text: '1 host up. All ports filtered. Try the contact form :)' },
-    ],
-    blog: () => {
-      window.open('blog.html', '_blank');
-      return [{ cls: 'term-line-accent', text: 'Opening blog...' }];
-    },
-    clear: () => { clearTerm(); return []; },
-  };
-
-  function clearTerm() {
-    if (!termOutput) return;
-    termOutput.innerHTML = '';
-    printLines(WELCOME);
-  }
-
-  function printLines(lines) {
-    if (!termOutput) return;
-    lines.forEach(({ cls, text }) => {
-      const div = document.createElement('div');
-      div.className = cls || '';
-      div.textContent = text;
-      termOutput.appendChild(div);
-    });
-    termOutput.scrollTop = termOutput.scrollHeight;
-  }
-
-  function printPrompt(cmd) {
-    const div = document.createElement('div');
-    div.className = 'term-line-accent';
-    div.textContent = '$ ' + cmd;
-    termOutput.appendChild(div);
-  }
-
-  if (fab && termWin) {
-    clearTerm();
-
-    fab.addEventListener('click', () => {
-      termWin.classList.toggle('open');
-      if (termWin.classList.contains('open')) termInput.focus();
-    });
-
-    termInput.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter') return;
-      const cmd = termInput.value.trim().toLowerCase();
-      termInput.value = '';
-      if (!cmd) return;
-      printPrompt(cmd);
-      const handler = COMMANDS[cmd];
-      if (handler) {
-        const out = handler();
-        if (out.length) printLines(out);
-      } else {
-        printLines([{ cls: 'term-line-err', text: `Command not found: ${cmd}. Type "help".` }]);
-      }
-    });
   }
 
   /* ---------- Contact Form ---------- */
@@ -373,22 +157,6 @@ window.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.5 });
   counters.forEach(c => counterObs.observe(c));
 
-  /* ---------- Blog page filter ---------- */
-  const filters = document.querySelectorAll('.filter-btn');
-  const blogCards = document.querySelectorAll('.blog-card-wrap');
-  if (filters.length && blogCards.length) {
-    filters.forEach(btn => {
-      btn.addEventListener('click', () => {
-        filters.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const cat = btn.dataset.cat;
-        blogCards.forEach(card => {
-          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
-        });
-      });
-    });
-  }
-
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Scroll Progress Bar ---------- */
@@ -416,65 +184,6 @@ window.addEventListener('DOMContentLoaded', () => {
       spot.classList.add('on');
     }, { passive: true });
     document.documentElement.addEventListener('pointerleave', () => spot.classList.remove('on'));
-  }
-
-  /* ---------- Section Title Decode Effect ---------- */
-  if (!reducedMotion) {
-    const DECODE_CHARS = '!<>-_\\/[]{}=+*^?#$%&@01';
-
-    function collectTextNodes(node, out) {
-      node.childNodes.forEach(child => {
-        if (child.nodeType === Node.TEXT_NODE) {
-          if (child.textContent.trim()) out.push(child);
-        } else {
-          collectTextNodes(child, out);
-        }
-      });
-    }
-
-    function decodeTitle(el) {
-      if (el.dataset.decoding) return;
-      el.dataset.decoding = '1';
-      const nodes = [];
-      collectTextNodes(el, nodes);
-      const originals = nodes.map(n => n.textContent);
-      const duration = 650;
-      const start = performance.now();
-
-      function frame(now) {
-        const p = Math.min((now - start) / duration, 1);
-        nodes.forEach((node, idx) => {
-          const text = originals[idx];
-          const revealed = Math.floor(p * text.length);
-          let out = text.slice(0, revealed);
-          for (let i = revealed; i < text.length; i++) {
-            out += text[i] === ' ' ? ' ' : DECODE_CHARS[Math.floor(Math.random() * DECODE_CHARS.length)];
-          }
-          node.textContent = out;
-        });
-        if (p < 1) {
-          requestAnimationFrame(frame);
-        } else {
-          nodes.forEach((node, idx) => { node.textContent = originals[idx]; });
-          delete el.dataset.decoding;
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-
-    const titles = document.querySelectorAll('.section-title');
-    const titleObs = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          decodeTitle(e.target);
-          titleObs.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.6 });
-    titles.forEach(t => {
-      titleObs.observe(t);
-      t.addEventListener('mouseenter', () => decodeTitle(t));
-    });
   }
 
   /* ---------- Cached JSON fetch (sessionStorage, 1h TTL) ---------- */
@@ -649,7 +358,7 @@ window.addEventListener('DOMContentLoaded', () => {
           ? 'possible_automation' : 'unclassified'
       });
 
-      const sections = ['about', 'experience', 'skills', 'certifications', 'projects', 'contact']
+      const sections = ['now', 'activity', 'experience', 'projects', 'contact']
         .map(id => document.getElementById(id)).filter(Boolean);
       const seen = new Set();
       let totals = {};
@@ -784,3 +493,24 @@ window.addEventListener('DOMContentLoaded', () => {
       .catch(() => { clearTimeout(timer); renderRecon(null); logRecon(null); });
   }
 });
+
+// The room and the journal share the visitor's chosen color palette.
+const themeButton = document.getElementById('theme-toggle');
+if (themeButton) {
+  const palettes = ['Nebula', 'Solar', 'Aurora'];
+  const switcher = document.createElement('button');
+  switcher.className = 'palette';
+  switcher.type = 'button';
+  themeButton.before(switcher);
+  function setPalette(name) {
+    root.dataset.palette = name;
+    switcher.title = 'Change palette (' + name + ')';
+    switcher.setAttribute('aria-label', switcher.title);
+  }
+  setPalette(localStorage.getItem('pm-palette') || palettes[0]);
+  switcher.onclick = () => {
+    const next = palettes[(palettes.indexOf(root.dataset.palette) + 1) % palettes.length];
+    setPalette(next);
+    localStorage.setItem('pm-palette', next);
+  };
+}

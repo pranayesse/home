@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Personal Links · Pranay Mokida</title>
+  <title>My Room · Pranay Mokida</title>
   <meta name="description" content="Pranay Mokida's personal corner — books, games, films, privacy tools, and things that make up who I am beyond the SOC.">
   <meta name="author" content="Pranay Mokida">
   <link rel="canonical" href="https://pranaymokida.xyz/links.html">
-  <meta property="og:title" content="Personal Links · Pranay Mokida">
-  <meta property="og:description" content="Books I've read, games I've played, films I've logged, and the tools I trust. The human behind the terminal.">
+  <meta property="og:title" content="My Room · Pranay Mokida">
+  <meta property="og:description" content="Books I've read, games I've played, films I've logged, and the tools I trust.">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>">
+  <link rel="icon" href="assets/mark.svg">
   <style>
     /* ── Page-specific styles ── */
     .links-hero {
@@ -335,24 +335,25 @@
       .personal-feature .feature-copy { padding: 1.25rem; }
     }
   </style>
+  <link rel="stylesheet" href="css/studio.css">
+  <meta property="og:image" content="https://pranaymokida.xyz/assets/room.png">
 </head>
 <body>
 
 <!-- ========== NAV ========== -->
 <nav>
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>&gt;</span> PM_</a>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="index.html#home">Home</a></li>
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#skills">Skills</a></li>
+    <a class="nav-logo" href="index.html#home" aria-label="Pranay Mokida home"><img src="assets/mark.svg" width="34" height="34" alt="">PM</a>
+    <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="index.html#now">Now</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
       <li><a href="index.html#experience">Experience</a></li>
       <li><a href="blog.html">Blog</a></li>
-      <li><a href="links.html" class="active">Personal</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="links.html" class="active">My room</a></li>
+      <li><a href="index.html#contact" class="contact-link">Contact →</a></li>
     </ul>
     <div class="nav-actions">
-      <button class="theme-toggle" id="theme-toggle">⬤ Dark</button>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">⬤ Dark</button>
       <button class="hamburger" id="hamburger" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -361,38 +362,27 @@
 </nav>
 
 <!-- ========== HERO ========== -->
-<div class="links-hero">
-  <div class="container">
-    <div class="links-hero-inner">
-      <div class="avatar-wrap reveal">
-        <img
-          src="illustration.png"
-          alt="Pranay Mokida"
-          class="avatar-img"
-        >
-        <span class="avatar-status">🟢</span>
-      </div>
-      <div class="reveal">
-        <p class="hero-handle mono">@pranaymokida</p>
-        <h1 class="hero-name">Beyond the Firewall</h1>
-        <p class="hero-bio">
-          Security analyst by day, curious human always. I read a lot — books on consciousness, the human body, and whatever rabbit hole Reddit pulls me into. I walk to think, game to decompress, and log almost everything I consume.
-        </p>
-        <div class="interests-row">
-          <span class="interest-chip">📚 Avid Reader</span>
-          <span class="interest-chip">🎮 Gamer</span>
-          <span class="interest-chip">🎬 Film Tracker</span>
-          <span class="interest-chip">🧠 Consciousness Nerd</span>
-          <span class="interest-chip">🚶 Walker</span>
-          <span class="interest-chip">🔒 Privacy Advocate</span>
-          <span class="interest-chip">👾 Reddit</span>
-        </div>
+<div class="container room">
+  <h1>My room</h1>
+  <p>Pick a star to explore the things I spend time on.</p>
+    <div class="sky" aria-label="Explore my interests">
+      <img src="assets/room.png" alt="A desk, books and film posters overlooking Hyderabad at night">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <polyline points="13,32 36,15 60,25 85,18 77,57 60,74 36,57 15,75 49,41 36,15 36,57 13,32 15,75 36,57 49,41 60,25 77,57 49,41 60,74"/>
+      </svg>
+      <div class="stars">
+        <a href="#reading" style="left:13%;top:32%"><span>Books</span></a>
+        <a href="#mind" style="left:36%;top:15%"><span>Mind</span></a>
+        <a href="#walking" style="left:60%;top:25%"><span>Walking</span></a>
+        <a href="#films" style="left:85%;top:18%"><span>Films</span></a>
+        <a href="blog.html" style="left:77%;top:57%"><span>Writing</span></a>
+        <a href="#privacy" style="left:60%;top:74%"><span>Privacy</span></a>
+        <a href="#gaming" style="left:36%;top:57%"><span>Games</span></a>
+        <a href="#biology" style="left:15%;top:75%"><span>Biology</span></a>
+        <a href="index.html#projects" style="left:49%;top:41%"><span>Code</span></a>
       </div>
     </div>
-  </div>
 </div>
-
-<!-- ========== MAIN CONTENT ========== -->
 <div class="links-body">
   <div class="container">
 
@@ -409,7 +399,7 @@
     <div class="links-columns">
 
       <!-- ── Books ── -->
-      <div class="link-section reveal">
+      <div class="link-section reveal" id="reading">
         <div class="ls-header">
           <div class="ls-icon icon-books">📚</div>
           <div class="ls-title-wrap">
@@ -417,14 +407,7 @@
             <span class="ls-subtitle">tracked on Goodreads</span>
           </div>
         </div>
-        <div class="ls-body">
-          <div class="currently-strip">
-            <div class="currently-dot"></div>
-            <div>
-              <div class="currently-label">Currently Reading</div>
-              <div class="currently-val">Check my shelf for latest →</div>
-            </div>
-          </div>
+        <div class="ls-body"><div class="posters"><a href="https://www.goodreads.com/user/show/169962990-pranay-mokida" class="print mind"><small>Goodreads</small><b>Mind</b></a><a href="#biology" class="print biology"><small>Interests</small><b>Biology</b></a></div>
           <p class="ls-desc">
             I read across a wide range — consciousness, neuroscience, human biology, tech, fiction. If it makes me think differently about how reality works, I'm in. Books I return to often tend to be about the mind and what it means to be human.
           </p>
@@ -436,7 +419,7 @@
       </div>
 
       <!-- ── Gaming ── -->
-      <div class="link-section reveal">
+      <div class="link-section reveal" id="gaming">
         <div class="ls-header">
           <div class="ls-icon icon-games">🎮</div>
           <div class="ls-title-wrap">
@@ -445,6 +428,11 @@
           </div>
         </div>
         <div class="ls-body">
+          <p class="shelf-title">Game posters · Steam</p>
+          <div class="posters">
+            <a href="https://store.steampowered.com/app/233610/Distance/" class="print steam"><small>Racing</small><b>Distance</b></a>
+            <a href="https://store.steampowered.com/app/620/Portal_2/" class="print exophase"><small>Puzzle</small><b>Portal 2</b></a>
+          </div>
           <a href="https://steamcommunity.com/id/Pranayesse/" target="_blank" rel="noopener" class="currently-strip">
             <div class="currently-dot"></div>
             <div>
@@ -469,7 +457,7 @@
       </div>
 
       <!-- ── Movies ── -->
-      <div class="link-section reveal">
+      <div class="link-section reveal" id="films">
         <div class="ls-header">
           <div class="ls-icon icon-movies">🎬</div>
           <div class="ls-title-wrap">
@@ -477,14 +465,7 @@
             <span class="ls-subtitle">tracked on iCheckMovies</span>
           </div>
         </div>
-        <div class="ls-body">
-          <div class="currently-strip">
-            <div class="currently-dot"></div>
-            <div>
-              <div class="currently-label">Recently Watched</div>
-              <div class="currently-val">See full watchlist →</div>
-            </div>
-          </div>
+        <div class="ls-body"><p class="shelf-title">Science fiction · IMDb</p><div class="posters"><a href="https://www.imdb.com/title/tt0816692/" class="print interstellar"><small>2014</small><b>Interstellar</b></a><a href="https://www.imdb.com/title/tt2543164/" class="print arrival"><small>2016</small><b>Arrival</b></a><a href="https://www.imdb.com/title/tt1375666/" class="print inception"><small>2010</small><b>Inception</b></a></div>
           <p class="ls-desc">
             I've been logging films I watch for a while now. iCheckMovies lets me track against lists — top films of all time, by genre, director, era. It scratches the completionist itch while actually making me watch good cinema.
           </p>
@@ -496,7 +477,7 @@
       </div>
 
       <!-- ── Reddit ── -->
-      <div class="link-section reveal">
+      <div class="link-section reveal" id="communities">
         <div class="ls-header">
           <div class="ls-icon icon-reddit">👾</div>
           <div class="ls-title-wrap">
@@ -574,13 +555,13 @@
       <h2 class="section-title reveal">Off-Duty Interests</h2>
       <div class="interests-grid">
 
-        <div class="interest-card reveal">
+        <div id="mind" class="interest-card reveal">
           <div class="interest-card-icon">🧠</div>
           <div class="interest-card-title">Consciousness & The Mind</div>
           <div class="interest-card-desc">Fascinated by how subjective experience emerges from physical matter. Reading everything from Dennett to Chalmers, neuroscience to philosophy of mind.</div>
         </div>
 
-        <div class="interest-card reveal">
+        <div id="biology" class="interest-card reveal">
           <div class="interest-card-icon">🫀</div>
           <div class="interest-card-title">Human Body & Biology</div>
           <div class="interest-card-desc">The body is the most sophisticated system I know — and I'm in security. How organs work, how the brain adapts, what makes us tick physically.</div>
@@ -592,7 +573,7 @@
           <div class="interest-card-desc">Books across non-fiction, science, psychology and the occasional good novel. Goodreads shelf is the source of truth.</div>
         </div>
 
-        <div class="interest-card reveal">
+        <div id="walking" class="interest-card reveal">
           <div class="interest-card-icon">🚶</div>
           <div class="interest-card-title">Walking</div>
           <div class="interest-card-desc">Daily walks are non-negotiable. Best way I've found to think through problems, clear the mind, and not go insane staring at SIEM dashboards all day.</div>
@@ -604,7 +585,7 @@
           <div class="interest-card-desc">Decompress mode. I play across genres and keep meticulous logs because apparently I can't enjoy anything without tracking it.</div>
         </div>
 
-        <div class="interest-card reveal">
+        <div id="privacy" class="interest-card reveal">
           <div class="interest-card-icon">🔒</div>
           <div class="interest-card-title">Digital Privacy</div>
           <div class="interest-card-desc">Not just a job interest — a personal value. I use what I recommend. Encrypted comms, minimal data footprint, self-hosted where practical.</div>
@@ -624,27 +605,13 @@
     </div>
     <nav class="footer-links">
       <a href="index.html">Portfolio</a>
+      <a href="https://perceptionlab.pranaymokida.xyz/">Perception Lab</a>
       <a href="blog.html">Blog</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="index.html#contact" class="contact-link">Contact →</a>
     </nav>
   </div>
 </footer>
 
-<!-- Terminal -->
-<button class="terminal-fab" id="terminal-fab" title="Open terminal">⌨</button>
-<div class="terminal-window" id="terminal-window">
-  <div class="term-bar">
-    <div class="term-dot term-dot-r"></div>
-    <div class="term-dot term-dot-y"></div>
-    <div class="term-dot term-dot-g"></div>
-    <span class="term-title">pranay@pm-terminal ~ bash</span>
-  </div>
-  <div class="terminal-output" id="term-output"></div>
-  <div class="terminal-input-wrap">
-    <span class="term-prompt">pranay@pm ~ $</span>
-    <input type="text" class="terminal-input" id="term-input" placeholder="type a command..." autocomplete="off" spellcheck="false">
-  </div>
-</div>
 <div class="achievement-toast" id="achievement-toast">
   <div class="achievement-icon">🏆</div>
   <div class="achievement-text">

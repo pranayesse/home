@@ -6,7 +6,7 @@ tracking cookies.
 
 Visitor recon logging
 ---------------------
-The site's hero "recon" widget reads your approximate location (via the
+The site's footer "recon" widget reads your approximate location (via the
 third-party service ipapi.co) and your device details to display a line back to
 you. When central logging is enabled, the following technical details are
 recorded to a private Google Sheet owned by the site author:

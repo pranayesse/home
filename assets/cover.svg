@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320">
+<defs>
+<pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path stroke="#e7dbc4" d="M0 0V4"/></pattern>
+<pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1.5" fill="#151628"/></pattern>
+</defs>
+<path fill="#d8d4f2" d="M0 0H720V320H0z"/>
+<path fill="url(#dots)" d="M0 0H720V320H0z"/>
+<circle cx="360" cy="160" r="211" fill="#4b47a9"/>
+<circle cx="360" cy="160" r="195" fill="url(#lines)"/>
+<path fill="#111026" d="M30 160Q360-136 690 160Q360 456 30 160"/>
+<path fill="#eee4cf" d="M56 160Q360-95 664 160Q360 415 56 160"/>
+<circle cx="360" cy="160" r="126" fill="#ed5d32"/>
+<circle cx="360" cy="160" r="108" fill="none" stroke="#15152b" stroke-width="34" stroke-dasharray="1 3"/>
+<circle cx="360" cy="160" r="82" fill="#141529"/>
+<path fill="#fff3d8" d="M348 163a26 26 0 1 1 24 0l12 46h-48z"/>
+<path fill="none" stroke="#15152b" stroke-width="4" d="M102 87 80 55M184 45 174 19M617 87 639 55M536 45 546 19M102 234 80 265M184 275 174 301M617 234 639 265M536 275 546 301"/>
+</svg>

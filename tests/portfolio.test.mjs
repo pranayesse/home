@@ -13,7 +13,7 @@ function visit(preferences = {}) {
   const document = {
     referrer: 'https://www.linkedin.com/in/example?secret',
     hidden: false,
-    getElementById: id => id === 'skills' && {
+    getElementById: id => id === 'activity' && {
       id, getBoundingClientRect: () => ({ top: 0, bottom: 400, height: 400 })
     },
     addEventListener(type, fn) { (listeners[type] ??= []).push(fn); }
@@ -59,9 +59,9 @@ test('exclude idle and hidden time and flush each count once', () => {
   assert.equal(rows.length, 4);
   const { ts, ...first } = rows[2];
   assert.deepEqual(first, { event: 'portfolio_engagement', active_ms: 32000,
-    view_skills: 1, click_github: 1, click_resume: 1 });
+    view_activity: 1, click_github: 1, click_resume: 1 });
   assert.equal(rows[3].active_ms, 1000);
-  assert.equal(rows[3].view_skills, undefined);
+  assert.equal(rows[3].view_activity, undefined);
 });
 
 test('privacy signals suppress all Sheet writes', () => {

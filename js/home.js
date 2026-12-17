@@ -426,12 +426,4 @@
     });
   }
 
-  /* ---------- ` opens the terminal ---------- */
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== '`' || e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
-    var fab = $('terminal-fab');
-    if (fab) { e.preventDefault(); fab.click(); }
-  });
 })();

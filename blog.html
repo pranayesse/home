@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -35,21 +35,21 @@
   </script>
 
   <link rel="stylesheet" href="css/style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡</text></svg>">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="css/studio.css">
 </head>
-<body>
+<body class="paper">
 
 <nav role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a href="index.html" class="nav-logo"><span>&gt;</span> PM_</a>
+    <a class="nav-logo" href="index.html#home" aria-label="Pranay Mokida home"><img src="assets/mark.svg" width="34" height="34" alt="">PM</a>
     <ul class="nav-links" id="nav-links" role="list">
-      <li><a href="index.html#home">Home</a></li>
-      <li><a href="index.html#about">About</a></li>
-      <li><a href="index.html#domains">Domains</a></li>
+      <li><a href="index.html#now">Now</a></li>
       <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
       <li><a href="blog.html" class="active">Blog</a></li>
-      <li><a href="links.html">Personal</a></li>
-      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="links.html">My room</a></li>
+      <li><a href="index.html#contact" class="contact-link">Contact →</a></li>
     </ul>
     <div class="nav-actions">
       <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">⬤ Dark</button>
@@ -63,9 +63,9 @@
 <!-- Blog Hero -->
 <div class="blog-page-hero">
   <div class="container">
-    <p class="section-label">Security Log</p>
-    <h1 class="section-title">From the Analyst's Desk</h1>
-    <p class="section-subtitle">Tool teardowns, quick TILs, and CTF walkthroughs — written to be useful, not to impress.</p>
+    <p class="section-label">Independent writing by Pranay Mokida</p>
+    <h1 class="section-title">The Security Log</h1>
+    <p class="section-subtitle">What I’ve learned from investigating alerts, testing tools and solving security challenges.</p>
     <div id="blog-active-filter-label" class="blog-active-filter" style="display:none;"></div>
   </div>
 </div>
@@ -75,23 +75,28 @@
   <div class="container">
 
     <!-- Domain filters -->
+    <div id="edition"></div>
     <div class="blog-filter-section">
+      <div class="search-line">
+        <input type="search" id="post-search" aria-label="Search posts" placeholder="Search titles, topics and tags">
+        <span id="result-count" role="status"></span>
+      </div>
       <div class="blog-filters" id="domain-filters" aria-label="Filter by domain">
         <span class="filter-label">Domain</span>
         <button class="filter-btn active" data-domain="all">All</button>
-        <button class="filter-btn filter-btn--defense" data-domain="defense">🛡 Defense</button>
-        <button class="filter-btn filter-btn--offense" data-domain="offense">⚔️ Offense</button>
-        <button class="filter-btn filter-btn--gov" data-domain="governance">📋 Governance</button>
+        <button class="filter-btn filter-btn--defense" data-domain="defense">Defense</button>
+        <button class="filter-btn filter-btn--offense" data-domain="offense">Offense</button>
+        <button class="filter-btn filter-btn--gov" data-domain="governance">Governance</button>
         <button class="filter-btn" data-domain="automation">Automation</button>
       </div>
       <!-- Type filters -->
       <div class="blog-filters blog-filters--type" id="type-filters" aria-label="Filter by content type">
         <span class="filter-label">Type</span>
         <button class="filter-btn active" data-type="all">All Types</button>
-        <button class="filter-btn" data-type="til">💡 TIL</button>
-        <button class="filter-btn" data-type="teardown">🔧 Teardown</button>
-        <button class="filter-btn" data-type="writeup">🚩 CTF Write-up</button>
-        <button class="filter-btn" data-type="research">📖 Research</button>
+        <button class="filter-btn" data-type="til">TIL</button>
+        <button class="filter-btn" data-type="teardown">Teardown</button>
+        <button class="filter-btn" data-type="writeup">CTF Write-up</button>
+        <button class="filter-btn" data-type="research">Research</button>
       </div>
     </div>
 
@@ -107,27 +112,11 @@
     <div class="footer-copy">© 2026 Pranay Mokida · <span class="mono" style="color:var(--accent);">pranaymokida.xyz</span></div>
     <nav class="footer-links" aria-label="Footer navigation">
       <a href="index.html">Home</a>
-      <a href="index.html#domains">Domains</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#contact" class="contact-link">Contact →</a>
     </nav>
   </div>
 </footer>
-
-<button class="terminal-fab" id="terminal-fab" aria-label="Open terminal" title="Open terminal">⌨</button>
-
-<div class="terminal-window" id="terminal-window" role="dialog" aria-label="Interactive terminal">
-  <div class="term-bar">
-    <div class="term-dot term-dot-r"></div>
-    <div class="term-dot term-dot-y"></div>
-    <div class="term-dot term-dot-g"></div>
-    <span class="term-title">pranay@pm-terminal ~ bash</span>
-  </div>
-  <div class="terminal-output" id="term-output"></div>
-  <div class="terminal-input-wrap">
-    <span class="term-prompt">pranay@pm ~ $</span>
-    <input type="text" class="terminal-input" id="term-input" placeholder="type a command..." autocomplete="off" spellcheck="false">
-  </div>
-</div>
 
 <div class="achievement-toast" id="achievement-toast" role="status" aria-live="polite">
   <div class="achievement-icon">🏆</div>
@@ -164,11 +153,24 @@
   };
 
   var TYPE_LABELS = {
-    'til': '💡 TIL', 'teardown': '🔧 Teardown',
-    'writeup': '🚩 CTF Write-up', 'research': '📖 Research'
+    'til': 'TIL', 'teardown': 'Teardown',
+    'writeup': 'CTF Write-up', 'research': 'Research'
   };
 
   var grid   = document.getElementById('blog-grid');
+  const edition = document.getElementById('edition');
+  BLOG_POSTS.slice(0,3).forEach((post, i) => {
+    const story = document.createElement('a');
+    story.href = 'posts/' + post.slug + '.html';
+    const type = document.createElement('small');
+    type.textContent = (i ? 'Feature' : 'Cover story') + ' / ' + post.readTime;
+    const title = document.createElement('h2');
+    title.textContent = post.title;
+    const intro = document.createElement('p');
+    intro.textContent = post.excerpt;
+    story.append(type, title, intro);
+    edition.append(story);
+  });
   var label  = document.getElementById('blog-active-filter-label');
   if (!grid || typeof BLOG_POSTS === 'undefined') return;
 
@@ -207,6 +209,8 @@
     }).join('');
   }
 
+  const search = document.getElementById('post-search');
+  search.addEventListener('input', applyFilters);
   function applyFilters() {
     var filtered = BLOG_POSTS;
     if (specificSlug) {
@@ -217,6 +221,17 @@
     if (activeType !== 'all') {
       filtered = filtered.filter(function(p){ return p.type === activeType; });
     }
+    const query = search.value.trim().toLowerCase();
+    if (query) {
+      filtered = filtered.filter(p =>
+        [p.title, p.excerpt, p.domain, DOMAIN_LABELS[p.domain], ...(p.tags || [])]
+          .join(' ').toLowerCase().includes(query));
+    }
+    document.querySelectorAll('.filter-btn').forEach(button =>
+      button.setAttribute('aria-pressed', button.classList.contains('active')));
+    document.getElementById('result-count').textContent =
+      filtered.length + (filtered.length === 1 ? ' post' : ' posts');
+    edition.hidden = !!query || !!specificSlug || activeDomain !== 'all' || activeType !== 'all';
     render(filtered);
 
     // Update label banner
