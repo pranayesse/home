@@ -10,19 +10,74 @@
   let lastAttempt = 0;
   let busy = false;
 
+  const commits = document.getElementById('commits');
+  const sun = document.querySelector('.place .sun');
+  function ago(ms) {
+    const minutes = Math.floor(ms/minute);
+    if (minutes < 1) return 'just now';
+    const [n,unit] = minutes < 60 ? [minutes,'minute'] :
+      minutes < 1440 ? [Math.floor(minutes/60),'hour'] : [Math.floor(minutes/1440),'day'];
+    return n + ' ' + unit + (n === 1 ? '' : 's') + ' ago';
+  }
+
+  function renderCommits(now) {
+    if (!commits) return;
+    const rows = (current.commits || []).slice(0,3);
+    const list = commits.querySelector('ol');
+    commits.hidden = !rows.length;
+    const signature = JSON.stringify(rows);
+    if (list.dataset.signature !== signature) {
+      list.replaceChildren();
+      list.dataset.signature = signature;
+      for (const {repo,sha,subject,at} of rows) {
+        const li = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = 'https://github.com/pranayesse/' + encodeURIComponent(repo) + '/commit/' + encodeURIComponent(sha);
+        const meta = document.createElement('small');
+        const date = document.createElement('time');
+        date.dateTime = at;
+        date.title = new Date(at).toLocaleString();
+        meta.append(repo + ' · ',date);
+        link.append(meta,subject);
+        li.append(link);
+        list.append(li);
+      }
+    }
+    for (const date of list.querySelectorAll('time')) date.textContent = ago(now-Date.parse(date.dateTime));
+  }
+
+  function gaming(now,recent,age) {
+    const {steam,steamOnline,lastGame,onlineAt} = current;
+    if (steam) return recent ? 'Playing now · ' + steam : 'Seen playing ' + steam + ' · ' + ago(age);
+    const parts = [];
+    if (steamOnline && recent) parts.push('Online');
+    if (lastGame) parts.push('Last played · ' + lastGame.name + ' · ' +
+      (lastGame.at ? ago(now-Date.parse(lastGame.at)) : lastGame.played));
+    if (onlineAt) parts.push('Last online ' + ago(now-Date.parse(onlineAt)));
+    return parts.join(' · ');
+  }
+
   function render() {
     const now = Date.now();
     const checked = Date.parse(current.checked);
     const age = now - checked;
     const recent = age >= -minute && age < 30*minute;
     if (clock) clock.textContent = time.format(now);
-    if (fresh) fresh.textContent = recent ? 'Checked ' + time.format(checked) + ' IST' : 'Check for updates';
+    if (sun) {
+      const hour = Number(time.format(now).slice(0,2));
+      sun.classList.toggle('night',hour < 6 || hour >= 18);
+    }
+    if (fresh) fresh.textContent = Number.isFinite(age) ? 'Checked ' + ago(age) : 'Check for updates';
+    renderCommits(now);
     for (const label of document.querySelectorAll('[data-current]')) {
       const key = label.dataset.current;
       let value = current[key];
       if (key === 'github') {
         value = Number.isSafeInteger(value) && age < 24*60*minute ?
           value.toLocaleString('en-IN') + ' contributions in the last year' : null;
+      } else if (key === 'steam') {
+        value = gaming(now,recent,age);
+        label.classList.toggle('playing',Boolean(recent && current.steam));
       } else if (!recent) value = null;
       else if (key === 'walk') {
         value = typeof value === 'boolean' && day.format(now) === day.format(checked)

@@ -41,6 +41,8 @@ jobs:
       - name: Refresh public snapshot
         if: github.ref == 'refs/heads/main'
         env:
+          GITHUB_TOKEN: ${{ github.token }}
+          STEAM_WEB_API_KEY: ${{ secrets.STEAM_WEB_API_KEY }}
           HARDCOVER_TOKEN: ${{ secrets.HARDCOVER_TOKEN }}
           TRAKT_CLIENT_ID: ${{ secrets.TRAKT_CLIENT_ID }}
           TRAKT_USER: ${{ vars.TRAKT_USER || secrets.TRAKT_USER }}

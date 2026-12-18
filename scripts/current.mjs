@@ -1,4 +1,5 @@
 // Credentials and complete provider responses never enter the Pages artifact.
+import {recentCommits, steamActivity} from './activity.mjs';
 import {writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
@@ -12,7 +13,7 @@ export async function snapshot(env, request = fetch, now = new Date()) {
   }
   const data = {checked:now.toISOString()};
   async function read(url, options = {}) {
-    const res = await request(url, {...options, redirect:'error', signal:AbortSignal.timeout(12000)});
+    const res = await request(url, {redirect:'error', ...options, signal:AbortSignal.timeout(12000)});
     if (!res.ok) throw Object.assign(Error('Unavailable'), {status:res.status});
     return res;
   }
@@ -22,12 +23,8 @@ export async function snapshot(env, request = fetch, now = new Date()) {
       const hit = html.match(/([\d,]+)\s+contributions?\s+in the last year/i);
       return hit ? Number(hit[1].replaceAll(',','')) : null;
     },
-    steam: async () => {
-      const xml = await (await read('https://steamcommunity.com/id/Pranayesse/?xml=1')).text();
-      if (!/<onlineState>\s*(?:<!\[CDATA\[)?in-game\b/i.test(xml)) return;
-      const name = xml.match(/<gameName>(?:<!\[CDATA\[)?([^<]+?)(?:\]\]>)?<\/gameName>/i)?.[1];
-      return title(name?.replaceAll('&amp;', '&'));
-    },
+    commits: () => recentCommits(read,env.GITHUB_TOKEN),
+    steam: () => steamActivity(read,now,env.STEAM_WEB_API_KEY),
     book: async () => {
       if (!env.HARDCOVER_TOKEN) return report('Hardcover','missing token');
       const res = await read('https://api.hardcover.app/v1/graphql', {
@@ -62,9 +59,16 @@ export async function snapshot(env, request = fetch, now = new Date()) {
   await Promise.all(Object.entries(sources).map(async ([key, get]) => {
     try {
       const value = await get();
-      if (value != null) data[key] = value;
+      if (key === 'steam') {
+        Object.assign(data,value);
+        report('Steam', value.steam ? 'playing' : value.lastGame?.at ? 'last played time' :
+          value.lastGame ? 'last played date' : Object.keys(value).length ? 'presence only' : 'no public activity');
+      } else if (value != null) {
+        data[key] = value;
+        if (key === 'commits') report('GitHub', value.length + ' public commits');
+      }
     } catch (error) {
-      const service = {book:'Hardcover',movie:'Trakt'}[key];
+      const service = {book:'Hardcover',movie:'Trakt',steam:'Steam',commits:'GitHub'}[key];
       if (service) report(service, Number.isInteger(error.status) ? 'HTTP ' + error.status : 'unavailable');
       console.warn(key + ' unavailable. Omitting from this snapshot.');
     }
