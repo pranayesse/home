@@ -1,5 +1,5 @@
 // Credentials and complete provider responses never enter the Pages artifact.
-import {recentCommits, steamActivity} from './activity.mjs';
+import {recentCommits, steamActivity, exophaseStats} from './activity.mjs';
 import {writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 
@@ -24,6 +24,7 @@ export async function snapshot(env, request = fetch, now = new Date()) {
       return hit ? Number(hit[1].replaceAll(',','')) : null;
     },
     commits: () => recentCommits(read,env.GITHUB_TOKEN),
+    exophase: async () => exophaseStats(await (await read('https://www.exophase.com/user/pranaymokida/')).text()),
     steam: () => steamActivity(read,now,env.STEAM_WEB_API_KEY),
     book: async () => {
       if (!env.HARDCOVER_TOKEN) return report('Hardcover','missing token');

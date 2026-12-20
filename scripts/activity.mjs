@@ -71,24 +71,59 @@ export async function steamActivity(read, now, key) {
     xml = await (await read(base+'?xml=1',{redirect:'follow'})).text();
   } catch { /* The public HTML profile may still be available. */ }
   const result = steamProfile(xml,now);
-  if (result.steam || tag(xml,'privacyState') === 'private') return result;
+  if (tag(xml,'privacyState') === 'private') return result;
   const id = tag(xml,'steamID64');
-  if (key && /^\d{17}$/.test(id)) {
+  if (!result.steam && key && /^\d{17}$/.test(id)) {
     try {
       const url = new URL('https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/');
       url.search = new URLSearchParams({key,steamid:id,include_appinfo:'1',include_played_free_games:'1'});
       const library = (await (await read(url.href)).json()).response?.games || [];
       const game = library.filter(g => g.name && g.rtime_last_played > 0 && g.rtime_last_played <= now/1000)
         .sort((a,b)=>b.rtime_last_played-a.rtime_last_played)[0];
-      if (game) return {...result,lastGame:{name:clean(game.name),at:new Date(game.rtime_last_played*1000).toISOString()}};
+      if (game) result.lastGame = {name:clean(game.name),at:new Date(game.rtime_last_played*1000).toISOString()};
     } catch { /* Fall back to the public profile, without a key. */ }
   }
   try {
     const html = await (await read(base+'?l=english',{redirect:'follow'})).text();
     const playing = clean(html.match(/class="profile_in_game_name"[^>]*>([\s\S]*?)<\/div>/)?.[1]);
-    if (playing) return {steam:playing,steamOnline:true};
+    const games = recentGames(html);
+    if (games.length) result.games = games;
+    if (playing || result.steam) return {...(games.length ? {games} : {}),steam:playing || result.steam,steamOnline:true};
     const game = recentGame(html);
-    if (game) result.lastGame = game;
+    if (game && !result.lastGame) result.lastGame = game;
   } catch { /* Preserve any valid online status. */ }
   return result;
+}
+
+// Read only the first (combined) statistics block, never per-platform rows.
+export function exophaseStats(html) {
+  const block = html.split('class="column-rank"')[0].split('class="col col-last column-units"')[1];
+  if (!block) return;
+  const stats = {};
+  for (const [key,label] of Object.entries({
+    games:'Games Owned', hours:'Cumulative Gameplay Hours',
+    earned:'Total Trophies and Achievements Earned', completed:'Completed Games'
+  })) {
+    const value = block.split('data-tippy-content="'+label+'"')[1]?.match(/^[^>]*>\s*<i[^>]*><\/i>([\d,]+)/);
+    if (!value) return;
+    stats[key] = Number(value[1].replaceAll(',',''));
+  }
+  return stats;
+}
+
+export function recentGames(html) {
+  return html.split(/class="recent_game"/).slice(1,4).flatMap(card => {
+    const name = clean(card.match(/class="game_name"[^>]*>([\s\S]*?)<\/div>/)?.[1]);
+    const app = card.match(/steamcommunity\.com\/app\/(\d+)"/)?.[1];
+    if (!name || !app) return [];
+    const game = {name,app};
+    const hours = card.match(/([\d,.]+) hrs? on record/i);
+    if (hours) game.hours = hours[1];
+    const progress = card.match(/(\d+)\s*\/\s*(\d+) Achievements/i);
+    if (progress && +progress[2] && +progress[1] <= +progress[2]) {
+      game.earned = +progress[1];
+      game.total = +progress[2];
+    }
+    return [game];
+  });
 }

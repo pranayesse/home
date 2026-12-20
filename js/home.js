@@ -57,6 +57,46 @@
     return parts.join(' · ');
   }
 
+  function renderGames() {
+    const panel = document.querySelector('[data-games]');
+    if (!panel || panel.dataset.snapshot === current.checked) return;
+    panel.dataset.snapshot = current.checked;
+    panel.replaceChildren();
+    function add(parent,tag,text) {
+      const node = document.createElement(tag);
+      if (text != null) node.textContent = text;
+      parent.append(node);
+      return node;
+    }
+    const stats = current.exophase;
+    if (stats) {
+      add(panel,'h3','Exophase · All platforms');
+      const list = add(panel,'dl');
+      for (const [key,label] of Object.entries({games:'Games',hours:'Hours',earned:'Trophies & achievements',completed:'Completed games'})) {
+        const cell = add(list,'div');
+        add(cell,'dt',label);
+        add(cell,'dd',stats[key].toLocaleString('en-IN'));
+      }
+    }
+    if (current.games?.length) {
+      add(panel,'h3','Steam · Recently played');
+      for (const game of current.games) {
+        const row = add(panel,'article');
+        add(row,'a',game.name).href = 'https://steamcommunity.com/app/'+game.app;
+        const info = [];
+        if (game.hours) info.push(game.hours+' hrs on record');
+        if (game.total) info.push(game.earned+' / '+game.total+' achievements');
+        if (info.length) add(row,'small',info.join(' · '));
+        if (game.total) {
+          const bar = add(row,'progress');
+          bar.max = game.total;
+          bar.value = game.earned;
+          bar.setAttribute('aria-label',game.name+' achievements');
+        }
+      }
+    }
+  }
+
   function render() {
     const now = Date.now();
     const checked = Date.parse(current.checked);
@@ -69,6 +109,7 @@
     }
     if (fresh) fresh.textContent = Number.isFinite(age) ? 'Checked ' + ago(age) : 'Check for updates';
     renderCommits(now);
+    renderGames();
     for (const label of document.querySelectorAll('[data-current]')) {
       const key = label.dataset.current;
       let value = current[key];

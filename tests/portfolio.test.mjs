@@ -62,7 +62,7 @@ test('old goals, previous games, idle players and unavailable services are omitt
 test('no configured accounts means only public sources queried',async()=>{
   const calls=[];
   await snapshot({},async url=>{calls.push(new URL(url).hostname);return new Response('');});
-  assert.deepEqual(calls,['github.com','api.github.com','steamcommunity.com','steamcommunity.com']);
+  assert.deepEqual(calls,['github.com','api.github.com','www.exophase.com','steamcommunity.com','steamcommunity.com']);
 });
 
 import {recentCommits,steamActivity} from '../scripts/activity.mjs';
@@ -90,4 +90,18 @@ test('Steam uses last online separately from last played and omits the library',
     '<div class="recent_game"><div class="game_name"><a>A &amp; B</a></div>last played on 12 Dec<br></div>'),date);
   assert.deepEqual(profile,{lastGame:{name:'A & B',played:'12 Dec'}});
   assert.deepEqual(await steamActivity(async()=>new Response('<privacyState>private</privacyState><onlineState>online</onlineState>'),date),{});
+});
+
+import {recentGames,exophaseStats} from '../scripts/activity.mjs';
+test('public Steam cards preserve zero achievements and limit the snapshot',()=>{
+  const card = '<div class="recent_game"><div class="game_name"><a href="https://steamcommunity.com/app/123">A &amp; B</a></div>1.2 hrs on record 0 / 12 Achievements</div>';
+  assert.deepEqual(recentGames(card.repeat(4)),Array(3).fill({name:'A & B',app:'123',hours:'1.2',earned:0,total:12}));
+  assert.deepEqual(recentGames('private'),[]);
+});
+test('Exophase requires a complete combined block',()=>{
+  const block = 'class="col col-last column-units">' +
+    ['Games Owned','Cumulative Gameplay Hours','Total Trophies and Achievements Earned','Completed Games']
+      .map((label,i)=>'<span data-tippy-content="'+label+'"><i></i>'+['12','1,200','60','0'][i]+'</span>').join('');
+  assert.deepEqual(exophaseStats(block),{games:12,hours:1200,earned:60,completed:0});
+  assert.equal(exophaseStats(block.replace('Games Owned','Unknown')),undefined);
 });
