@@ -10,7 +10,6 @@
   let lastAttempt = 0;
   let busy = false;
 
-  const commits = document.getElementById('commits');
   const sun = document.querySelector('.place .sun');
   function ago(ms) {
     const minutes = Math.floor(ms/minute);
@@ -82,7 +81,6 @@
       sun.classList.toggle('night',hour < 6 || hour >= 18);
     }
     if (fresh) fresh.textContent = Number.isFinite(age) ? 'Checked ' + ago(age) : 'Check for updates';
-    renderCommits(now);
     renderGames();
     for (const label of document.querySelectorAll('[data-current]')) {
       const key = label.dataset.current;
