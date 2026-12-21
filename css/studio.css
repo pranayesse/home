@@ -231,21 +231,12 @@ html {scroll-padding-top:94px}
 }
 
 .sun.night {background:transparent;box-shadow:inset -4px -2px #72689c}
-.playing::before,#commits li::before {content:'';display:inline-block;border-radius:50%;width:8px;height:8px;background:var(--accent)}
+.playing::before {content:'';display:inline-block;border-radius:50%;width:8px;height:8px;background:var(--accent)}
 .playing::before {margin-right:9px;background:#308353}
 @media (prefers-reduced-motion:no-preference) {
  .playing::before {animation:presence 2.5s ease-out infinite}
  @keyframes presence {from {box-shadow:0 0 0 0 #30835355} to {box-shadow:0 0 0 7px transparent}}
 }
-#commits {padding:24px 6px 12px;border-bottom:1px solid var(--border)}
-#commits h3 {font:normal 22px Georgia,serif;letter-spacing:-.025em}
-#commits ol {list-style:none;margin:12px 0 0;padding:0}
-#commits li {position:relative;padding-left:22px}
-#commits li:not(:last-child)::after {content:'';position:absolute;left:3px;top:25px;height:calc(100% - 8px);border-left:1px solid var(--border)}
-#commits li::before {position:absolute;left:0;top:17px}
-#commits a {display:block;padding:12px 0;color:var(--text);overflow-wrap:anywhere;font-size:16px;line-height:1.45}
-#commits small {display:block;color:var(--muted);font:12px/1.5 var(--mono);margin-bottom:3px}
-#commits a:hover,#commits a:focus-visible {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 
 #gaming summary {cursor:pointer;list-style:none}
 #gaming summary::-webkit-details-marker {display:none}

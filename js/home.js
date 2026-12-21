@@ -20,32 +20,6 @@
     return n + ' ' + unit + (n === 1 ? '' : 's') + ' ago';
   }
 
-  function renderCommits(now) {
-    if (!commits) return;
-    const rows = (current.commits || []).slice(0,3);
-    const list = commits.querySelector('ol');
-    commits.hidden = !rows.length;
-    const signature = JSON.stringify(rows);
-    if (list.dataset.signature !== signature) {
-      list.replaceChildren();
-      list.dataset.signature = signature;
-      for (const {repo,sha,subject,at} of rows) {
-        const li = document.createElement('li');
-        const link = document.createElement('a');
-        link.href = 'https://github.com/pranayesse/' + encodeURIComponent(repo) + '/commit/' + encodeURIComponent(sha);
-        const meta = document.createElement('small');
-        const date = document.createElement('time');
-        date.dateTime = at;
-        date.title = new Date(at).toLocaleString();
-        meta.append(repo + ' · ',date);
-        link.append(meta,subject);
-        li.append(link);
-        list.append(li);
-      }
-    }
-    for (const date of list.querySelectorAll('time')) date.textContent = ago(now-Date.parse(date.dateTime));
-  }
-
   function gaming(now,recent,age) {
     const {steam,steamOnline,lastGame,onlineAt} = current;
     if (steam) return recent ? 'Playing now · ' + steam : 'Seen playing ' + steam + ' · ' + ago(age);

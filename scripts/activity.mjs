@@ -1,31 +1,3 @@
-// Select three commits across public, non-fork repositories. Do not export
-// contributor email, message bodies, API URLs or other response metadata.
-export async function recentCommits(read, token) {
-  const headers = {Accept:'application/vnd.github+json'};
-  if (token) headers.Authorization = 'Bearer ' + token;
-  const get = async path => (await read('https://api.github.com/' + path, {headers})).json();
-  const repos = await get('users/pranayesse/repos?type=owner&sort=pushed&per_page=100');
-  const seen = new Map();
-  let requests = 0;
-  for (const repo of repos) {
-    if (repo.private !== false || repo.fork || repo.owner?.login !== 'pranayesse' ||
-        !/^[\w.-]+$/.test(repo.name)) continue;
-    const third = [...seen.values()].sort(newest)[2];
-    if (third && Date.parse(repo.pushed_at) < Date.parse(third.at)) break;
-    if (++requests > 8) break;
-    const rows = await get('repos/pranayesse/' + repo.name + '/commits?per_page=3');
-    for (const {sha,commit} of rows) {
-      const at = commit?.committer?.date;
-      const subject = commit?.message?.split(/\r?\n/)[0]?.trim().slice(0,150);
-      if (!subject || !Number.isFinite(Date.parse(at)) || !/^[a-f0-9]{40}$/.test(sha)) continue;
-      if (!seen.has(sha)) seen.set(sha, {repo:repo.name,sha,subject,at});
-    }
-  }
-  const commits = [...seen.values()].sort(newest).slice(0,3);
-  return commits.length ? commits : null;
-}
-function newest(a,b) { return Date.parse(b.at) - Date.parse(a.at); }
-
 function clean(value) {
   return value?.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'")
     .replace(/&quot;/g,'"').replace(/\s+/g,' ').trim().slice(0,160);

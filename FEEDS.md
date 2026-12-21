@@ -8,7 +8,7 @@ Only the latest snapshot is served. GitHub can retain deployment artifacts and c
 
 ## Sources
 
-- GitHub shows the public contribution total and three latest commits across the default branches of up to eight recently pushed public, non-fork repositories owned by pranayesse. Commits may include collaborators. Only repository, subject, SHA and committer date are included. The workflow uses its built-in read token.
+- GitHub shows the public contribution total for the last year.
 - Steam uses the public Pranayesse profile for current game, presence and last played date when available. Last online is separate from last played. For hour-level game times, add the optional [Steam Web API key](https://steamcommunity.com/dev/apikey) as the Actions secret `STEAM_WEB_API_KEY`. Only the most recently played title and timestamp come from the library API. Up to three public recent games include app IDs, hours and achievement counts from the profile.
 - Exophase supplies combined public games, hours, trophies and achievements, and completed game totals for pranaymokida. If a provider is unavailable its section is omitted.
 - Export your library from [Goodreads](https://www.goodreads.com/review/import). In [Hardcover](https://hardcover.app/), open settings, choose the Goodreads importer, and upload the CSV privately. Review shelf visibility and currently reading titles before connecting. Save a [Hardcover API token](https://hardcover.app/account/api) as the Actions secret `HARDCOVER_TOKEN`. The query requests one public, currently reading title. Verify the result after the first run.

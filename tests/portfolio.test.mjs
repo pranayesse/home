@@ -39,7 +39,6 @@ const env = {WALK_GOAL_URL:'https://example.org/walk',WALK_GOAL_TOKEN:'private',
 test('publishes only current titles, rolling total and boolean, with Hyderabad date',async()=>{
   const results = await snapshot(env, async url=>{
     switch(new URL(url).hostname){
-      case 'api.github.com':return Response.json([]);
       case 'github.com':return new Response('1,250\n contributions in the last year');
       case 'steamcommunity.com':return new Response('<onlineState>in-game</onlineState><gameName><![CDATA[Now]]></gameName>');
       case 'api.trakt.tv':return Response.json({movie:{title:'Current movie'},history:['secret']});
@@ -62,23 +61,10 @@ test('old goals, previous games, idle players and unavailable services are omitt
 test('no configured accounts means only public sources queried',async()=>{
   const calls=[];
   await snapshot({},async url=>{calls.push(new URL(url).hostname);return new Response('');});
-  assert.deepEqual(calls,['github.com','api.github.com','www.exophase.com','steamcommunity.com','steamcommunity.com']);
+  assert.deepEqual(calls,['github.com','www.exophase.com','steamcommunity.com','steamcommunity.com']);
 });
 
-import {recentCommits,steamActivity} from '../scripts/activity.mjs';
-
-test('only three public commit subjects and link fields are exported in date order',async()=>{
-  const repo = {owner:{login:'pranayesse'},private:false,pushed_at:date.toISOString()};
-  const row = n => ({sha:String(n).repeat(40),commit:{message:'Title '+n+'\nsecret',committer:{date:'2026-11-0'+n+'T01:00:00Z',email:'secret'}}});
-  const commits = await recentCommits(async url=>{
-    if(url.includes('/users/')) return Response.json([{...repo,name:'private',private:true},{...repo,name:'fork',fork:true},{...repo,name:'one'},{...repo,name:'two'}]);
-    if(url.includes('/one/')) return Response.json([row(3),row(2),row(1)]);
-    assert.match(url,/\/two\//);
-    return Response.json([row(4),row(3)]);
-  });
-  assert.deepEqual(commits.map(c=>c.subject),['Title 4','Title 3','Title 2']);
-  assert.doesNotMatch(JSON.stringify(commits),/secret/);
-});
+import {steamActivity} from '../scripts/activity.mjs';
 
 test('Steam uses last online separately from last played and omits the library',async()=>{
   const xml = '<steamID64>12345678901234567</steamID64><onlineState>offline</onlineState><stateMessage>Last Online 2 hrs, 10 mins ago</stateMessage>';
