@@ -284,6 +284,20 @@ body.home .nav-links { gap: 1.35rem; }
 .h-card-body { display: flex; flex-direction: column; gap: 0.45rem; padding: 1rem 1.15rem 1.1rem; flex: 1; }
 .h-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 #eye-preview { background: var(--bg); }
+.h-card--showcase { gap: 0; }
+.h-card-project { display: flex; flex: 1; flex-direction: column; color: inherit; }
+.h-card-project:hover { color: inherit; }
+.h-card-project:focus-visible { outline-offset: -3px; }
+.h-card-press {
+  margin: 0;
+  padding: 0.7rem 1.15rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+.h-card-press a { text-decoration: underline; text-underline-offset: 0.2em; }
 
 /* ---------- Live grid: GitHub left, THM + writing, gaming below ---------- */
 .h-activity {
