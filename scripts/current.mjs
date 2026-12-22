@@ -91,6 +91,53 @@ export function earlierGames(current, previous) {
   return archive;
 }
 
+
+export async function publicBooks(token, request = fetch) {
+  const books = new Map();
+  const query = `query PublicShelf($offset: Int!) {
+    me {
+      user_books(where: {privacy_setting_id: {_eq: 1}, status_id: {_in: [1, 2, 3, 4, 5]}},
+                 order_by: [{updated_at: desc}, {id: desc}], limit: 50, offset: $offset) {
+        privacy_setting_id status_id rating
+        user_book_reads(order_by: {id: desc}, limit: 1) {
+          progress_pages progress edition { pages }
+        }
+        book {
+          slug title description pages release_year image { url }
+          contributions(limit: 5) { author { name } }
+        }
+      }
+    }
+  }`;
+  for (let offset = 0; ; offset += 50) {
+    const response = await request('https://api.hardcover.app/v1/graphql', {
+      method:'POST', redirect:'error', signal:AbortSignal.timeout(15000),
+      headers:{'Content-Type':'application/json',authorization:'Bearer '+token.replace(/^Bearer\s+/i,'')},
+      body:JSON.stringify({query,variables:{offset}})
+    });
+    if (!response.ok) throw Error('Hardcover unavailable');
+    const result = await response.json();
+    const page = result.data?.me?.[0]?.user_books;
+    if (result.errors?.length || !Array.isArray(page)) throw Error('Shelf unavailable');
+    for (const row of page) {
+      const book = row.book;
+      if (row.privacy_setting_id !== 1 || !book?.title || !book.slug || books.has(book.slug)) continue;
+      const read = row.user_book_reads?.[0];
+      const pages = read?.edition?.pages || book.pages;
+      const cover = book.image?.url;
+      books.set(book.slug, {
+        slug:book.slug, title:book.title, year:book.release_year,
+        authors:[...new Set(book.contributions?.map(c=>c.author?.name).filter(Boolean))],
+        cover:/^https:\/\/[\w.-]+\.hardcover\.app\//i.test(cover) ? cover : undefined,
+        status:row.status_id, rating:row.rating, pages,
+        page:read?.progress_pages, progress:read?.progress,
+        summary:book.description?.replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,1200)
+      });
+    }
+    if (page.length < 50) return [...books.values()];
+  }
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const data = await snapshot(process.env);
   if (data.games?.length) {
@@ -104,4 +151,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     }
   }
   await writeFile('current.json', JSON.stringify(data));
+  if (process.env.HARDCOVER_TOKEN) {
+    try {
+      const books = await publicBooks(process.env.HARDCOVER_TOKEN);
+      await writeFile('books.json', JSON.stringify({checked:data.checked, books}));
+    } catch {
+      console.warn('Public Hardcover shelf unavailable.');
+    }
+  }
 }
