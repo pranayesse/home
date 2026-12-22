@@ -36,6 +36,28 @@ export function recentGame(html) {
   if (name && played && /^[a-z0-9, .-]{3,28}$/i.test(played)) return {name,played};
 }
 
+async function storeDetails(read, app) {
+  try {
+    const url = new URL('https://store.steampowered.com/api/appdetails');
+    url.search = new URLSearchParams({appids:app,l:'english',cc:'us'});
+    const entry = (await (await read(url.href)).json())[app];
+    if (!entry?.success || !entry.data) return {};
+    const data = entry.data;
+    const image = typeof data.header_image === 'string' &&
+      /^https:\/\/(?:[\w-]+\.)*(?:steamstatic\.com|steamusercontent\.com)\//i.test(data.header_image)
+      ? data.header_image : undefined;
+    return {
+      image,
+      description:clean(data.short_description),
+      genres:data.genres?.slice(0,3).map(genre=>clean(genre.description)).filter(Boolean),
+      developer:clean(data.developers?.[0]),
+      release:clean(data.release_date?.date)
+    };
+  } catch {
+    return {};
+  }
+}
+
 export async function steamActivity(read, now, key) {
   const base = 'https://steamcommunity.com/id/Pranayesse/';
   let xml = '';
@@ -45,11 +67,20 @@ export async function steamActivity(read, now, key) {
   const result = steamProfile(xml,now);
   if (tag(xml,'privacyState') === 'private') return result;
   const id = tag(xml,'steamID64');
-  if (!result.steam && key && /^\d{17}$/.test(id)) {
+  if (key && /^\d{17}$/.test(id)) {
     try {
       const url = new URL('https://api.steampowered.com/IPlayerService/GetOwnedGames/v1/');
       url.search = new URLSearchParams({key,steamid:id,include_appinfo:'1',include_played_free_games:'1'});
       const library = (await (await read(url.href)).json()).response?.games || [];
+      const played = library.filter(game=>game.name && game.playtime_forever > 0);
+      if (played.length) {
+        result.library = {
+          played:played.length,
+          hours:Math.round(played.reduce((sum,game)=>sum+game.playtime_forever,0)/60),
+          top:played.sort((a,b)=>b.playtime_forever-a.playtime_forever).slice(0,8)
+            .map(game=>({name:clean(game.name),app:String(game.appid),hours:Math.round(game.playtime_forever/6)/10}))
+        };
+      }
       const game = library.filter(g => g.name && g.rtime_last_played > 0 && g.rtime_last_played <= now/1000)
         .sort((a,b)=>b.rtime_last_played-a.rtime_last_played)[0];
       if (game) result.lastGame = {name:clean(game.name),at:new Date(game.rtime_last_played*1000).toISOString()};
@@ -59,8 +90,10 @@ export async function steamActivity(read, now, key) {
     const html = await (await read(base+'?l=english',{redirect:'follow'})).text();
     const playing = clean(html.match(/class="profile_in_game_name"[^>]*>([\s\S]*?)<\/div>/)?.[1]);
     const games = recentGames(html);
-    if (games.length) result.games = games;
-    if (playing || result.steam) return {...(games.length ? {games} : {}),steam:playing || result.steam,steamOnline:true};
+    if (games.length) {
+      result.games = await Promise.all(games.map(async game=>({...game,...await storeDetails(read,game.app)})));
+    }
+    if (playing || result.steam) return {...result,steam:playing || result.steam,steamOnline:true};
     const game = recentGame(html);
     if (game && !result.lastGame) result.lastGame = game;
   } catch { /* Preserve any valid online status. */ }
