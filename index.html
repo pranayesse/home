@@ -15,13 +15,13 @@
   <meta property="og:url" content="https://pranaymokida.xyz/">
   <meta property="og:title" content="Pranay Mokida · Interactive Art &amp; Technology">
   <meta property="og:description" content="Pranay Mokida’s portfolio includes Perception Lab, an interactive mental health artwork, alongside technology projects and cybersecurity writing.">
-  <meta property="og:image" content="https://pranaymokida.xyz/assets/mixtape.png?v=clock2">
+  <meta property="og:image" content="https://pranaymokida.xyz/assets/mixtape.png?v=badge1">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pranay Mokida · Interactive Art &amp; Technology">
   <meta name="twitter:description" content="Pranay Mokida’s portfolio includes Perception Lab, an interactive mental health artwork, alongside technology projects and cybersecurity writing.">
-  <meta name="twitter:image" content="https://pranaymokida.xyz/assets/mixtape.png?v=clock2">
+  <meta name="twitter:image" content="https://pranaymokida.xyz/assets/mixtape.png?v=badge1">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="css/home.css?v=showcase">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="css/studio.css">
-  <link rel="stylesheet" href="css/mixtape.css?v=clock2">
+  <link rel="stylesheet" href="css/mixtape.css?v=badge1">
 </head>
 <body class="home">
 
@@ -72,16 +72,48 @@
       <h1>Pranay Mokida</h1>
       <a class="mail" href="mailto:pranay.mokida@protonmail.com">Email me →</a>
     </div>
-    <div class="timepiece" hidden>
-      <div class="dial" aria-hidden="true"><span>00</span><i></i><span>00</span></div>
-      <time class="clock-reading"></time>
-      <div class="switchboard">
-        <span>Desk clock</span>
-        <div role="group" aria-label="Time zone">
-          <button type="button" aria-pressed="true" title="India Standard Time">IST</button>
-          <button type="button" aria-pressed="false" title="Coordinated Universal Time">UTC</button>
-        </div>
+    <div class="pass" hidden>
+      <div class="swing">
+        <span class="strap" aria-hidden="true"></span>
+        <button type="button" class="badge" aria-label="Scan demo badge for Pranay Mokida. Drag to swing." aria-describedby="pass-info">
+          <span class="badge-turn">
+            <span class="badge-side face">
+              <span class="band"><img src="assets/mark.svg" alt=""> CYBER SECURITY <b>05</b></span>
+              <span class="identity">
+                <svg role="img" aria-label="Pixel avatar" viewBox="0 0 24 28" shape-rendering="crispEdges">
+                  <path fill="#b9d1c5" d="M0 0h24v28H0z"/>
+                  <path fill="#233831" d="M0 28v-4h2v-2h4v-1h12v1h4v2h2v4"/>
+                  <path fill="#eee8d0" d="M7 21h10l-4 7h-2z"/>
+                  <path fill="#995638" d="M9 17h6v6H9z"/>
+                  <path fill="#cc8352" d="M5 6h14v6h2v4h-3v2h-2v2H8v-2H6v-2H3v-4h2z"/>
+                  <path fill="#e7a768" d="M7 7h10v5H7zM7 15h3v1H7z"/>
+                  <path fill="#262723" d="M4 12V6h1V4h2V3h3V2h7v2h2v2h1v6h-2V9h-2V7h-3v1H9v1H6v3zM5 15h2v2h3v-1h4v1h3v-2h2v3h-2v2h-2v1H9v-1H7v-2H5z"/>
+                  <path fill="#273130" d="M4 11h16v1h-1v3h-6v-3h-2v3H5v-3H4z"/>
+                  <path fill="#a9dad5" d="M6 12h4v2H6zm8 0h4v2h-4z"/>
+                  <path fill="#1f302f" d="M8 12h1v2H8zm7 0h1v2h-1z"/>
+                  <path fill="#d56638" d="M11 23h2v5h-2z"/>
+                </svg>
+                <span class="bio"><strong>PRANAY MOKIDA</strong><span>ID &nbsp; PM-0042</span><span>ACCESS &nbsp; LEVEL 05</span><span class="active">● ACTIVE</span></span>
+              </span>
+              <span class="bars"></span><span class="foil">PM</span>
+              <span class="ink">VERIFY THE SOURCE</span>
+            </span>
+            <span class="badge-side reverse" inert>
+              <span class="magnetic"></span>
+              <span class="protocol">SECURITY NOTICE &nbsp; / &nbsp; 0042</span>
+              <span class="notice" id="badge-notice">A familiar sender name can be forged. Check the full address before opening an attachment.</span>
+              <span class="serial">PM–0042 &nbsp; • &nbsp; DEMO PASS</span>
+              <span class="ink">CHECK THE DOMAIN</span>
+            </span>
+          </span>
+          <span class="scanline"></span>
+        </button>
       </div>
+      <div class="pass-controls">
+        <button type="button" class="flip-pass" aria-pressed="false">↻ Flip</button>
+        <button type="button" class="uv" aria-pressed="false">UV light</button>
+      </div>
+      <span id="pass-info" role="status">Drag to swing · Tap to scan</span>
     </div>
   </div>
 </section>
@@ -222,6 +254,6 @@
 <script src="js/recon.js"></script>
 <script src="js/home.js"></script>
 <script src="js/eye-preview.js"></script>
-<script src="js/mixtape.js?v=clock2"></script>
+<script src="js/mixtape.js?v=badge1"></script>
 </body>
 </html>

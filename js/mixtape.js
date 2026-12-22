@@ -45,41 +45,100 @@
     settle(false);
   }
 
-  const clock = one('.timepiece');
-  const zones = [...clock.querySelectorAll('button')];
-  const digits = clock.querySelectorAll('.dial span');
-  const formats = ['Asia/Kolkata', 'UTC'].map(timeZone =>
-    new Intl.DateTimeFormat('en-GB', {timeZone, hour:'2-digit', minute:'2-digit'}));
-  let zone = 0, timer;
-  function showTime() {
-    clearTimeout(timer);
-    const now = new Date();
-    const value = formats[zone].format(now);
-    const reading = clock.querySelector('time');
-    reading.dateTime = now.toISOString();
-    reading.textContent = value + ' ' + zones[zone].textContent;
-    value.split(':').forEach((n,i) => {
-      const digit = digits[i];
-      if (digit.textContent === n) return;
-      digit.textContent = n;
-      if (!clock.hidden && !reduce.matches) {
-        digit.animate([{transform:'rotateX(-80deg)',opacity:.4},{transform:'rotateX(0)',opacity:1}],
-          {duration:310,easing:'ease-out'});
-      }
-    });
-    timer = setTimeout(showTime, 60000 - Date.now() % 60000);
+  const pass = one('.pass'), badge = one('.badge'), swing = one('.swing');
+  const flip = one('.flip-pass'), uv = one('.uv'), info = one('#pass-info');
+  const clamp = (n,limit) => Math.max(-limit,Math.min(n,limit));
+  let angle = 4, speed = 0, frame, drag, moved = false, scanTimer;
+  function paint() {
+    swing.style.transform = 'rotate(' + angle + 'deg)';
   }
-  zones.forEach((button,i) => button.onclick = () => {
-    zone = i;
-    zones.forEach((item,j) => item.setAttribute('aria-pressed', String(j === zone)));
-    showTime();
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) clearTimeout(timer);
-    else showTime();
-  });
-  showTime();
-  clock.hidden = false;
+  function release() {
+    cancelAnimationFrame(frame);
+    if (reduce.matches) { angle = 4; paint(); return; }
+    let last = performance.now();
+    function step(now) {
+      const dt = Math.min(.032,Math.max(0,(now-last)/1000));
+      last = now;
+      speed -= (74 * (angle-4) + 5.6 * speed) * dt;
+      angle += speed * dt;
+      if (Math.abs(angle-4) + Math.abs(speed) < .08) {
+        angle = 4;
+        speed = 0;
+      } else frame = requestAnimationFrame(step);
+      paint();
+    }
+    frame = requestAnimationFrame(step);
+  }
+  badge.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    cancelAnimationFrame(frame);
+    moved = false;
+    speed = 0;
+    drag = {id:e.pointerId, x:e.clientX, start:angle, t:e.timeStamp,
+      radius:Math.max(90,e.clientY-swing.getBoundingClientRect().top)};
+    badge.setPointerCapture(e.pointerId);
+  };
+  badge.onpointermove = e => {
+    if (!e.isPrimary) return;
+    if (drag) {
+      const dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) < 6) return;
+      moved = true;
+      const next = clamp(drag.start - Math.atan2(dx,drag.radius)*180/Math.PI,innerWidth < 500 ? 14 : 33);
+      speed = clamp((next-angle)*1000/Math.max(12,e.timeStamp-drag.t),120);
+      angle = next;
+      drag.t = e.timeStamp;
+      paint();
+      return;
+    }
+    const rect = badge.getBoundingClientRect();
+    const x = (e.clientX-rect.left)/rect.width, y = (e.clientY-rect.top)/rect.height;
+    pass.style.setProperty('--beam', x*100+'% '+y*100+'%');
+    if (reduce.matches) return;
+    pass.style.setProperty('--shine', x*100+'%');
+    pass.style.setProperty('--hue', (x+y)*180+'deg');
+    if (!e.buttons) pass.style.setProperty('--lean', (x-.5)*9+'deg');
+  };
+  badge.onpointerleave = () => pass.style.setProperty('--lean','0deg');
+  badge.onpointerup = badge.onpointercancel = badge.onlostpointercapture = e => {
+    if (drag?.id !== e.pointerId) return;
+    if (e.timeStamp-drag.t > 75) speed = 0;
+    drag = null;
+    release();
+  };
+  function resetPass() {
+    clearTimeout(scanTimer);
+    pass.classList.remove('scanning','granted');
+    info.textContent = pass.classList.contains('lit') ?
+      (pass.classList.contains('flipped') ? 'Check the domain' : 'Verify the source') :
+      'Drag to swing · Tap to scan';
+  }
+  badge.onclick = e => {
+    if (moved && e.detail) { moved = false; return; }
+    if (pass.classList.contains('scanning')) return;
+    resetPass();
+    pass.classList.add('scanning');
+    info.textContent = 'Scanning demo pass…';
+    scanTimer = setTimeout(() => {
+      pass.classList.remove('scanning');
+      pass.classList.add('granted');
+      info.textContent = '✓ ACCESS GRANTED';
+      scanTimer = setTimeout(resetPass,2200);
+    },reduce.matches ? 50 : 750);
+  };
+  flip.onclick = () => {
+    const back = pass.classList.toggle('flipped');
+    flip.setAttribute('aria-pressed',String(back));
+    one('.badge-side.face').inert = back;
+    one('.badge-side.reverse').inert = !back;
+    badge.setAttribute("aria-describedby", back ? "badge-notice pass-info" : "pass-info");
+    resetPass();
+  };
+  uv.onclick = () => {
+    uv.setAttribute('aria-pressed',String(pass.classList.toggle('lit')));
+    resetPass();
+  };
+  pass.hidden = false;
 
   const notes = [
     ['Perception Lab','Try a different perspective','Choose a study, then move the intensity slider. Watch how the same scene changes as you adjust it. Try combining two perspectives with Mix +.'],
