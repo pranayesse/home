@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://pranaymokida.xyz/gaming.html">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/studio.css">
-  <link rel="stylesheet" href="css/gaming.css">
+  <link rel="stylesheet" href="css/gaming.css?v=storefront">
   <link rel="icon" href="assets/mark.svg">
 </head>
 <body class="article">
@@ -37,13 +37,17 @@
   </div>
 </nav>
 <main>
-  <header class="post-hero">
+  <header class="post-hero game-header">
     <div class="container">
-      <p class="section-label">Outside work</p>
-      <h1 class="section-title">Gaming</h1>
-      <p class="section-subtitle"><b data-current="steam" data-default="Recent games and achievements">Recent games and achievements</b></p>
-      <a class="btn btn-outline" href="https://steamcommunity.com/id/Pranayesse/">Steam ↗</a>
-      <a class="btn btn-outline" href="https://www.exophase.com/user/pranaymokida/">Exophase ↗</a>
+      <div>
+        <h1 class="section-title">Gaming</h1>
+        <p class="section-subtitle"><b data-current="steam" data-default="Recent games and achievements">Recent games and achievements</b></p>
+      </div>
+      <div class="game-profiles" aria-label="Gaming profiles and updates">
+        <a class="btn btn-outline" href="https://steamcommunity.com/id/Pranayesse/">Steam ↗</a>
+        <a class="btn btn-outline" href="https://www.exophase.com/user/pranaymokida/">Exophase ↗</a>
+        <button class="btn btn-outline" id="refresh" type="button" title="Check for updates"><span id="fresh">Check for updates</span></button>
+      </div>
     </div>
   </header>
   <section class="game-page" aria-label="Games and playtime">
@@ -53,6 +57,6 @@
   </section>
 </main>
 <script src="js/main.js"></script>
-<script src="js/home.js?v=gaming-shelf"></script>
+<script src="js/home.js?v=gaming-storefront"></script>
 </body>
 </html>
