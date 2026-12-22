@@ -4,9 +4,15 @@
   <!-- Homepage -->
   <url>
     <loc>https://pranaymokida.xyz/</loc>
-    <lastmod>2026-05-24</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <!-- Perception Lab portfolio profile -->
+  <url>
+    <loc>https://pranaymokida.xyz/perception-lab.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
 
   <!-- Perception Lab -->
