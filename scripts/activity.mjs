@@ -1,6 +1,6 @@
-function clean(value) {
+function clean(value, limit = 160) {
   return value?.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'")
-    .replace(/&quot;/g,'"').replace(/\s+/g,' ').trim().slice(0,160);
+    .replace(/&quot;/g,'"').replace(/\s+/g,' ').trim().slice(0,limit);
 }
 function tag(xml, name) {
   const raw = xml.match(new RegExp('<'+name+'>([\\s\\S]*?)</'+name+'>','i'))?.[1];
@@ -48,7 +48,7 @@ async function storeDetails(read, app) {
       ? data.header_image : undefined;
     return {
       image,
-      description:clean(data.short_description),
+      description:clean(data.short_description, 500),
       genres:data.genres?.slice(0,3).map(genre=>clean(genre.description)).filter(Boolean),
       developer:clean(data.developers?.[0]),
       release:clean(data.release_date?.date)
