@@ -45,18 +45,41 @@
     settle(false);
   }
 
-  const tape = one('.tape'), rotor = one('.rotor'), link = one('.transport a');
-  const side = rotor.firstElementChild.cloneNode(true);
-  side.classList.add('reverse');
-  side.querySelector('b').textContent = 'B';
-  side.querySelector('.track i').textContent = 'Writing';
-  rotor.append(side);
-  tape.hidden = one('.transport span').hidden = false;
-  bindFlip(tape, rotor, back => {
-    tape.setAttribute('aria-label', back ? 'Flip cassette to side A, Projects' : 'Flip cassette to side B, Writing');
-    link.href = back ? document.querySelector('.nav-links a[href*="blog.html"]').href : '#projects';
-    link.textContent = back ? '▶ Writing' : '▶ Projects';
+  const clock = one('.timepiece');
+  const zones = [...clock.querySelectorAll('button')];
+  const digits = clock.querySelectorAll('.dial span');
+  const formats = ['Asia/Kolkata', 'UTC'].map(timeZone =>
+    new Intl.DateTimeFormat('en-GB', {timeZone, hour:'2-digit', minute:'2-digit'}));
+  let zone = 0, timer;
+  function showTime() {
+    clearTimeout(timer);
+    const now = new Date();
+    const value = formats[zone].format(now);
+    const reading = clock.querySelector('time');
+    reading.dateTime = now.toISOString();
+    reading.textContent = value + ' ' + zones[zone].textContent;
+    value.split(':').forEach((n,i) => {
+      const digit = digits[i];
+      if (digit.textContent === n) return;
+      digit.textContent = n;
+      if (!clock.hidden && !reduce.matches) {
+        digit.animate([{transform:'rotateX(-80deg)',opacity:.4},{transform:'rotateX(0)',opacity:1}],
+          {duration:310,easing:'ease-out'});
+      }
+    });
+    timer = setTimeout(showTime, 60000 - Date.now() % 60000);
+  }
+  zones.forEach((button,i) => button.onclick = () => {
+    zone = i;
+    zones.forEach((item,j) => item.setAttribute('aria-pressed', String(j === zone)));
+    showTime();
   });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(timer);
+    else showTime();
+  });
+  showTime();
+  clock.hidden = false;
 
   const notes = [
     ['Perception Lab','Try a different perspective','Choose a study, then move the intensity slider. Watch how the same scene changes as you adjust it. Try combining two perspectives with Mix +.'],
@@ -83,6 +106,7 @@
       front.inert = back;
       reverse.inert = !back;
       button.textContent = back ? '↶ Back to project' : '↻ Flip for notes';
+      button.title = 'Drag sideways or click to flip';
       button.setAttribute('aria-label', name + ' · ' + button.textContent.slice(2));
     });
   });

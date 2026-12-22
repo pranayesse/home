@@ -15,13 +15,13 @@
   <meta property="og:url" content="https://pranaymokida.xyz/">
   <meta property="og:title" content="Pranay Mokida · Interactive Art &amp; Technology">
   <meta property="og:description" content="Pranay Mokida’s portfolio includes Perception Lab, an interactive mental health artwork, alongside technology projects and cybersecurity writing.">
-  <meta property="og:image" content="https://pranaymokida.xyz/assets/mixtape.png">
+  <meta property="og:image" content="https://pranaymokida.xyz/assets/mixtape.png?v=clock2">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pranay Mokida · Interactive Art &amp; Technology">
   <meta name="twitter:description" content="Pranay Mokida’s portfolio includes Perception Lab, an interactive mental health artwork, alongside technology projects and cybersecurity writing.">
-  <meta name="twitter:image" content="https://pranaymokida.xyz/assets/mixtape.png">
+  <meta name="twitter:image" content="https://pranaymokida.xyz/assets/mixtape.png?v=clock2">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -38,7 +38,7 @@
   <link rel="stylesheet" href="css/home.css?v=showcase">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="css/studio.css">
-  <link rel="stylesheet" href="css/mixtape.css">
+  <link rel="stylesheet" href="css/mixtape.css?v=clock2">
 </head>
 <body class="home">
 
@@ -68,24 +68,20 @@
 <section id="home">
   <div class="container intro">
     <div>
-      <div class="place"><span class="sun"></span> <time id="clock"></time> IST</div>
+      <div class="discipline">Interactive art &amp; technology</div>
       <h1>Pranay Mokida</h1>
       <a class="mail" href="mailto:pranay.mokida@protonmail.com">Email me →</a>
     </div>
-    <div class="deck">
-      <button class="tape" type="button" aria-label="Flip cassette to side B, Writing" hidden>
-        <span class="rotor" aria-hidden="true">
-          <span class="shell">
-            <span class="label">
-              <span class="track"><b>A</b><i>Selected projects</i><small>PM<br>60</small></span>
-              <span class="window"><i></i><em></em><i></i></span>
-              <span class="spec">NORMAL POSITION &nbsp; • &nbsp; TYPE I</span>
-            </span>
-            <span class="base"><i></i></span>
-          </span>
-        </span>
-      </button>
-      <div class="transport"><span hidden>↔ Drag or tap to flip</span><a href="#projects">▶ Projects</a></div>
+    <div class="timepiece" hidden>
+      <div class="dial" aria-hidden="true"><span>00</span><i></i><span>00</span></div>
+      <time class="clock-reading"></time>
+      <div class="switchboard">
+        <span>Desk clock</span>
+        <div role="group" aria-label="Time zone">
+          <button type="button" aria-pressed="true" title="India Standard Time">IST</button>
+          <button type="button" aria-pressed="false" title="Coordinated Universal Time">UTC</button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -103,7 +99,9 @@
     <div hidden><span>Walking</span><b data-current="walk"></b></div>
     <a href="https://github.com/pranayesse"><span>GitHub</span><b data-current="github" data-default="View profile">View profile</b></a>
   </div>
-  <a class="link-tip" href="recon.html#links"><span>Privacy tip</span> What does <code>?utm_source</code> reveal when you share a link? <b>Try the example →</b></a>
+  <details class="tip"><summary><span>Privacy tip</span> What does <code>?utm_source</code> reveal when you share a link?</summary>
+    <p>It can tell the receiving site where a click came from, such as a newsletter. <a class="link-tip" href="recon.html#links">Try the example →</a></p>
+  </details>
 </section>
 <section id="projects" aria-labelledby="projects-heading" class="h-section">
   <div class="container">
@@ -224,6 +222,6 @@
 <script src="js/recon.js"></script>
 <script src="js/home.js"></script>
 <script src="js/eye-preview.js"></script>
-<script src="js/mixtape.js"></script>
+<script src="js/mixtape.js?v=clock2"></script>
 </body>
 </html>
