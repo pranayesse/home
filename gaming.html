@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://pranaymokida.xyz/gaming.html">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/studio.css">
-  <link rel="stylesheet" href="css/gaming.css?v=storefront">
+  <link rel="stylesheet" href="css/gaming.css?v=exhibition">
   <link rel="icon" href="assets/mark.svg">
 </head>
 <body class="article">
@@ -36,27 +36,27 @@
     </div>
   </div>
 </nav>
-<main>
-  <header class="post-hero game-header">
-    <div class="container">
-      <div>
-        <h1 class="section-title">Gaming</h1>
-        <p class="section-subtitle"><b data-current="steam" data-default="Recent games and achievements">Recent games and achievements</b></p>
-      </div>
-      <div class="game-profiles" aria-label="Gaming profiles and updates">
-        <a class="btn btn-outline" href="https://steamcommunity.com/id/Pranayesse/">Steam ↗</a>
-        <a class="btn btn-outline" href="https://www.exophase.com/user/pranaymokida/">Exophase ↗</a>
-        <button class="btn btn-outline" id="refresh" type="button" title="Check for updates"><span id="fresh">Check for updates</span></button>
-      </div>
+<main class="gaming-exhibition">
+  <header class="game-masthead game-frame">
+    <h1>Gaming</h1>
+    <div class="game-masthead-footer">
+      <p><b data-current="steam" data-default="Recent games and achievements">Recent games and achievements</b></p>
+      <button class="game-refresh" id="refresh" type="button" title="Check for updates"><span id="fresh">Check for updates</span></button>
     </div>
   </header>
-  <section class="game-page" aria-label="Games and playtime">
+  <section class="game-page game-frame" aria-label="Games and playtime">
     <div class="gaming"><div data-games data-game-shelf></div></div>
-    <noscript><p>See the Steam and Exophase profiles above for recent activity.</p></noscript>
-    <p class="game-back"><a href="links.html">← Outside work</a></p>
+    <noscript><p>See my Steam profile for recent games and achievements.</p></noscript>
+    <footer class="game-footer">
+      <a href="links.html">← Outside work</a>
+      <div class="game-profiles">
+        <a href="https://steamcommunity.com/id/Pranayesse/">Steam ↗</a>
+        <a href="https://www.exophase.com/user/pranaymokida/">Exophase ↗</a>
+      </div>
+    </footer>
   </section>
 </main>
 <script src="js/main.js"></script>
-<script src="js/home.js?v=gaming-storefront"></script>
+<script src="js/home.js?v=gaming-exhibition"></script>
 </body>
 </html>
