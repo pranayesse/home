@@ -64,43 +64,43 @@
         const card = add(shelf,'article');
         let row = card;
         let title = card;
+        let caption = card;
         if (rich) {
           card.className = index === 0 ? 'game-card game-feature' : 'game-card';
-          const image = add(card,'img');
+          const frame = add(card,'figure');
+          frame.className = 'game-art';
+          const image = add(frame,'img');
           image.className = 'game-cover';
           image.alt = '';
           image.width = 460;
           image.height = 215;
           image.loading = index === 0 ? 'eager' : 'lazy';
           image.referrerPolicy = 'no-referrer';
-          image.addEventListener('error',()=>image.remove(),{once:true});
+          image.addEventListener('error',()=>frame.remove(),{once:true});
           image.src = game.image || 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+game.app+'/header.jpg';
-          row = add(card,'div');
-          row.className = 'game-card-body';
-          if (index === 0) add(row,'span','Latest played').className = 'game-feature-label';
-          title = add(row,'h3');
+          const body = add(card,'div');
+          body.className = 'game-card-body';
+          caption = add(body,'div');
+          title = add(caption,'h3');
+          row = add(body,'div');
         }
         add(title,'a',game.name).href = (rich ? 'https://store.steampowered.com/app/' : 'https://steamcommunity.com/app/')+game.app;
         if (rich) {
           const details = [game.genres?.join(', '),game.developer,game.release].filter(Boolean);
-          if (details.length) add(row,'small',details.join(' · '));
+          if (details.length) add(caption,'small',details.join(' · ')).className = 'game-card-meta';
           if (game.description) add(row,'p',game.description);
         }
         const info = [];
         if (game.hours) info.push(game.hours+' hrs on record');
         if (game.total) info.push(game.earned+' / '+game.total+' achievements');
-        if (info.length) add(row,'small',info.join(' · ')).classList.toggle('game-card-playtime',rich);
+        const activity = rich && info.length ? add(row,'div') : row;
+        if (activity !== row) activity.className = 'game-card-data';
+        if (info.length) add(activity,'small',info.join(' · '));
         if (game.total) {
-          const bar = add(row,'progress');
+          const bar = add(activity,'progress');
           bar.max = game.total;
           bar.value = game.earned;
           bar.setAttribute('aria-label',game.name+' achievements');
-        }
-        if (rich && index === 0) {
-          const store = add(row,'a','View on Steam ↗');
-          store.className = 'game-store-link';
-          store.href = 'https://store.steampowered.com/app/'+game.app;
-          store.setAttribute('aria-label','View '+game.name+' on Steam');
         }
       }
     }
