@@ -1,5 +1,5 @@
 .game-page {
-  max-width: 1050px;
+  max-width: 1160px;
   margin-inline: auto;
   padding: 0 1.25rem 4rem;
 }
@@ -11,9 +11,10 @@
 }
 .game-shelf {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
 }
+.game-shelf > :nth-child(2):last-child { grid-column: 1 / -1; }
 .gaming .game-card {
   display: flex;
   flex-direction: column;
@@ -24,6 +25,34 @@
   border: 1px solid var(--border);
   border-radius: 14px;
 }
+.gaming .game-feature {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: center;
+  background: var(--surface);
+}
+.game-feature .game-cover { align-self: center; }
+.game-feature .game-card-body { padding: clamp(1.2rem, 3vw, 2.4rem); }
+.gaming .game-feature h3 { font-size: clamp(1.45rem, 3vw, 2.35rem); line-height: 1.13; }
+.gaming .game-card h3 a { color: var(--text); }
+.gaming .game-card h3 a:hover { color: var(--accent); }
+.game-feature-label {
+  font-family: var(--mono);
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.game-store-link {
+  align-self: flex-start;
+  padding: 0.45rem 0.8rem;
+  margin-top: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.game-store-link:hover { border-color: var(--accent); }
 .game-cover {
   display: block;
   width: 100%;
@@ -46,3 +75,17 @@
 .game-library li { margin-bottom: 0.75rem; padding-left: 0.25rem; }
 .game-library meter { display: block; width: 100%; height: 0.65rem; }
 .game-back { margin-top: 2rem; }
+.game-header .container {
+  max-width: 1160px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.game-header .section-subtitle { margin-bottom: 0; }
+.game-profiles { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+@media (max-width: 740px) {
+  .game-shelf, .gaming .game-feature { grid-template-columns: 1fr; }
+}
+
