@@ -15,13 +15,13 @@
   <meta property="og:url" content="https://pranaymokida.xyz/">
   <meta property="og:title" content="Pranay Mokida · Interactive Art &amp; Technology">
   <meta property="og:description" content="Pranay Mokida’s portfolio includes Perception Lab, an interactive mental health artwork, alongside technology projects and cybersecurity writing.">
-  <meta property="og:image" content="https://pranaymokida.xyz/assets/hyderabad.png">
+  <meta property="og:image" content="https://pranaymokida.xyz/assets/mixtape.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Pranay Mokida · Interactive Art &amp; Technology">
   <meta name="twitter:description" content="Pranay Mokida’s portfolio includes Perception Lab, an interactive mental health artwork, alongside technology projects and cybersecurity writing.">
-  <meta name="twitter:image" content="https://pranaymokida.xyz/assets/hyderabad.png">
+  <meta name="twitter:image" content="https://pranaymokida.xyz/assets/mixtape.png">
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">
@@ -29,7 +29,6 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Pranay Mokida",
-    "address": { "@type": "PostalAddress", "addressLocality": "Hyderabad", "addressCountry": "IN" },
     "email": "pranay.mokida@protonmail.com",
     "url": "https://pranaymokida.xyz"
   }
@@ -39,6 +38,7 @@
   <link rel="stylesheet" href="css/home.css?v=showcase">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/mixtape.css">
 </head>
 <body class="home">
 
@@ -68,11 +68,25 @@
 <section id="home">
   <div class="container intro">
     <div>
-      <div class="place"><span class="sun"></span> Hyderabad, India · <time id="clock"></time> IST</div>
+      <div class="place"><span class="sun"></span> <time id="clock"></time> IST</div>
       <h1>Pranay Mokida</h1>
       <a class="mail" href="mailto:pranay.mokida@protonmail.com">Email me →</a>
     </div>
-    <img class="city" src="assets/hyderabad.svg" width="520" height="320" alt="Charminar and the Hyderabad skyline at sunset">
+    <div class="deck">
+      <button class="tape" type="button" aria-label="Flip cassette to side B, Writing" hidden>
+        <span class="rotor" aria-hidden="true">
+          <span class="shell">
+            <span class="label">
+              <span class="track"><b>A</b><i>Selected projects</i><small>PM<br>60</small></span>
+              <span class="window"><i></i><em></em><i></i></span>
+              <span class="spec">NORMAL POSITION &nbsp; • &nbsp; TYPE I</span>
+            </span>
+            <span class="base"><i></i></span>
+          </span>
+        </span>
+      </button>
+      <div class="transport"><span hidden>↔ Drag or tap to flip</span><a href="#projects">▶ Projects</a></div>
+    </div>
   </div>
 </section>
 <section id="now" class="container">
@@ -210,5 +224,6 @@
 <script src="js/recon.js"></script>
 <script src="js/home.js"></script>
 <script src="js/eye-preview.js"></script>
+<script src="js/mixtape.js"></script>
 </body>
 </html>
