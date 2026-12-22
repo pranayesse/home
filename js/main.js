@@ -4,7 +4,7 @@
 
 /* ---------- Theme ---------- */
 const root = document.documentElement;
-
+const themeKey = 'portfolio-theme';
 
 function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
@@ -18,8 +18,16 @@ function applyTheme(theme) {
 }
 
 function initTheme() {
-  applyTheme('light');
+  let theme = 'light';
+  try {
+    if (sessionStorage.getItem(themeKey) === 'dark') theme = 'dark';
+  } catch { /* Storage may be disabled. */ }
+  applyTheme(theme);
 }
+
+window.addEventListener('pageshow', event => {
+  if (event.persisted) initTheme();
+});
 
 window.addEventListener('DOMContentLoaded', () => {
   initTheme();
@@ -28,7 +36,9 @@ window.addEventListener('DOMContentLoaded', () => {
   if (toggle) {
     toggle.addEventListener('click', () => {
       const cur = root.getAttribute('data-theme');
-      applyTheme(cur === 'dark' ? 'light' : 'dark');
+      const next = cur === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { sessionStorage.setItem(themeKey, next); } catch { /* Keep this page usable. */ }
     });
   }
 
