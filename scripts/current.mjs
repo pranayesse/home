@@ -74,6 +74,34 @@ export async function snapshot(env, request = fetch, now = new Date()) {
   }));
   return data;
 }
+// The public Steam profile rotates its recent list. Keep older cartridges on
+// the Gaming shelf while the profile is still sharing games.
+export function earlierGames(current, previous) {
+  const seen = new Set(current.map(game => String(game.app)));
+  const archive = [];
+  for (const game of [...(previous.games || []), ...(previous.archive || [])]) {
+    const app = String(game.app);
+    if (seen.has(app) || !/^\d+$/.test(app) || typeof game.name !== 'string') continue;
+    seen.add(app);
+    const {name, hours, earned, total, genres, developer, release, description, image} = game;
+    const entry = {app, name, hours, earned, total, genres, developer, release, description};
+    if (/^https:\/\/[\w.-]+\.(steamstatic|steamusercontent)\.com\//i.test(image)) entry.image = image;
+    archive.push(entry);
+  }
+  return archive;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await writeFile('current.json', JSON.stringify(await snapshot(process.env)));
+  const data = await snapshot(process.env);
+  if (data.games?.length) {
+    try {
+      const response = await fetch('https://pranaymokida.xyz/current.json', {
+        signal:AbortSignal.timeout(8000), redirect:'error', cache:'no-store'
+      });
+      if (response.ok) data.archive = earlierGames(data.games, await response.json());
+    } catch {
+      console.warn('Previous gaming shelf unavailable. Publishing recent games.');
+    }
+  }
+  await writeFile('current.json', JSON.stringify(data));
 }

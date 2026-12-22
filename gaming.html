@@ -12,10 +12,10 @@
   <meta property="og:url" content="https://pranaymokida.xyz/gaming.html">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/studio.css">
-  <link rel="stylesheet" href="css/gaming.css?v=exhibition">
+  <link rel="stylesheet" href="css/gaming.css?v=cartridges">
   <link rel="icon" href="assets/mark.svg">
 </head>
-<body class="article">
+<body class="collection">
 <nav role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
     <a class="nav-logo" href="/#home" aria-label="Pranay Mokida home"><img src="assets/mark.svg" width="34" height="34" alt="">PM</a>
@@ -36,27 +36,71 @@
     </div>
   </div>
 </nav>
-<main class="gaming-exhibition">
-  <header class="game-masthead game-frame">
-    <h1>Gaming</h1>
-    <div class="game-masthead-footer">
-      <p><b data-current="steam" data-default="Recent games and achievements">Recent games and achievements</b></p>
-      <button class="game-refresh" id="refresh" type="button" title="Check for updates"><span id="fresh">Check for updates</span></button>
+<main class="bench">
+  <header class="shelf-head">
+    <div>
+      <h1>Cartridge shelf<span>.</span></h1>
+      <p>Pick up a game, flip it over, or slide it into the console.</p>
     </div>
+    <button type="button" id="refresh" title="Check for updates">Refresh activity</button>
   </header>
-  <section class="game-page game-frame" aria-label="Games and playtime">
-    <div class="gaming"><div data-games data-game-shelf></div></div>
-    <noscript><p>See my Steam profile for recent games and achievements.</p></noscript>
-    <footer class="game-footer">
-      <a href="links.html">← Outside work</a>
-      <div class="game-profiles">
-        <a href="https://steamcommunity.com/id/Pranayesse/">Steam ↗</a>
-        <a href="https://www.exophase.com/user/pranaymokida/">Exophase ↗</a>
-      </div>
-    </footer>
-  </section>
+  <div class="readout">
+    <p id="activity">Checking Steam…</p>
+    <span id="totals"></span>
+  </div>
+  <div id="shelf" role="group" aria-label="Game cartridges"></div>
+  <p id="notice" role="status"></p>
+  <noscript>Enable JavaScript to handle the cartridges, or visit my Steam profile below.</noscript>
+  <p id="stats"></p>
+  <div class="shelf-links">
+    <a href="links.html">← Outside work</a>
+    <a href="https://steamcommunity.com/id/Pranayesse/">Steam ↗</a>
+    <a href="https://www.exophase.com/user/pranaymokida/">Exophase ↗</a>
+  </div>
 </main>
+<template id="cartridge">
+  <span class="cartridge" aria-hidden="true">
+    <span class="face front">
+      <span class="grip"><b>PM</b></span>
+      <span class="label">
+        <span class="cover"><span></span><img alt="" draggable="false" referrerpolicy="no-referrer"></span>
+        <span class="print"><b></b><i></i></span>
+      </span>
+      <span class="arrow"></span>
+    </span>
+    <span class="face back">
+      <span class="grip"><b>PM</b></span>
+      <span class="plate"><strong></strong><span></span><small></small><i></i></span>
+    </span>
+  </span>
+</template>
+<dialog id="viewer" aria-labelledby="game-name">
+  <div class="player">
+    <div class="controls">
+      <button type="button" id="prev" aria-label="Previous game">←</button>
+      <button type="button" id="next" aria-label="Next game">→</button>
+      <button type="button" id="close" aria-label="Close viewer">✕</button>
+    </div>
+    <div class="stage">
+      <button type="button" id="object" aria-label="Flip cartridge" title="Drag sideways to flip or down to insert"></button>
+      <div class="deck">
+        <div class="slot"></div>
+        <div class="display" aria-live="polite"></div>
+        <div class="keys">
+          <button type="button" id="flip">Flip</button>
+          <button type="button" id="load">Insert</button>
+        </div>
+      </div>
+    </div>
+    <div class="info">
+      <h2 id="game-name"></h2>
+      <p id="meta"></p>
+      <p id="description"></p>
+      <a id="store-link" target="_blank" rel="noopener">View on Steam ↗</a>
+    </div>
+  </div>
+</dialog>
 <script src="js/main.js"></script>
-<script src="js/home.js?v=gaming-exhibition"></script>
+<script src="js/gaming.js?v=cartridges"></script>
 </body>
 </html>
