@@ -41,9 +41,14 @@
       parent.append(node);
       return node;
     }
+    const rich = panel.hasAttribute('data-game-shelf');
+    if (rich && !current.games?.length && !current.library && !current.exophase) {
+      add(panel,'p','Activity is currently unavailable. Recent games are listed on the Steam profile.');
+      return;
+    }
     const stats = current.exophase;
     if (stats) {
-      add(panel,'h3','Exophase · All platforms');
+      add(panel,rich ? 'h2' : 'h3','Exophase · All platforms');
       const list = add(panel,'dl');
       for (const [key,label] of Object.entries({games:'Games',hours:'Hours',earned:'Trophies & achievements',completed:'Completed games'})) {
         const cell = add(list,'div');
@@ -52,19 +57,67 @@
       }
     }
     if (current.games?.length) {
-      add(panel,'h3','Steam · Recently played');
+      add(panel,rich ? 'h2' : 'h3','Steam · Recently played');
+      const shelf = rich ? add(panel,'div') : panel;
+      if (rich) shelf.className = 'game-shelf';
       for (const game of current.games) {
-        const row = add(panel,'article');
-        add(row,'a',game.name).href = 'https://steamcommunity.com/app/'+game.app;
+        const card = add(shelf,'article');
+        let row = card;
+        let title = card;
+        if (rich) {
+          card.className = 'game-card';
+          const image = add(card,'img');
+          image.className = 'game-cover';
+          image.alt = '';
+          image.width = 460;
+          image.height = 215;
+          image.loading = 'lazy';
+          image.referrerPolicy = 'no-referrer';
+          image.addEventListener('error',()=>image.remove(),{once:true});
+          image.src = game.image || 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+game.app+'/header.jpg';
+          row = add(card,'div');
+          row.className = 'game-card-body';
+          title = add(row,'h3');
+        }
+        add(title,'a',game.name).href = (rich ? 'https://store.steampowered.com/app/' : 'https://steamcommunity.com/app/')+game.app;
+        if (rich) {
+          const details = [game.genres?.join(', '),game.developer,game.release].filter(Boolean);
+          if (details.length) add(row,'small',details.join(' · '));
+          if (game.description) add(row,'p',game.description);
+        }
         const info = [];
         if (game.hours) info.push(game.hours+' hrs on record');
         if (game.total) info.push(game.earned+' / '+game.total+' achievements');
-        if (info.length) add(row,'small',info.join(' · '));
+        if (info.length) add(row,'small',info.join(' · ')).classList.toggle('game-card-playtime',rich);
         if (game.total) {
           const bar = add(row,'progress');
           bar.max = game.total;
           bar.value = game.earned;
           bar.setAttribute('aria-label',game.name+' achievements');
+        }
+      }
+    }
+    if (rich && current.library) {
+      add(panel,'h2','Steam library');
+      const {played,hours,top} = current.library;
+      const stats = add(panel,'dl');
+      for (const [label,value] of [['Games played',played],['Hours on record',hours]]) {
+        const cell = add(stats,'div');
+        add(cell,'dt',label);
+        add(cell,'dd',value.toLocaleString('en-IN'));
+      }
+      if (top?.length) {
+        add(panel,'h2','Most played');
+        const list = add(panel,'ol');
+        list.className = 'game-library';
+        for (const game of top) {
+          const item = add(list,'li');
+          add(item,'a',game.name).href = 'https://steamcommunity.com/app/'+game.app;
+          add(item,'small',game.hours.toLocaleString('en-IN')+' hrs');
+          const meter = add(item,'meter');
+          meter.max = top[0].hours || 1;
+          meter.value = game.hours;
+          meter.setAttribute('aria-label',game.name+' playtime in hours');
         }
       }
     }
