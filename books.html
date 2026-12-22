@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookshelf · Pranay Mokida</title>
+  <meta name="description" content="Browse Pranay Mokida’s reading shelf, open a book to see its story and follow reading progress from Hardcover.">
+  <link rel="canonical" href="https://pranaymokida.xyz/books.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bookshelf · Pranay Mokida">
+  <meta property="og:description" content="Browse Pranay Mokida’s reading shelf, open a book to see its story and follow reading progress from Hardcover.">
+  <meta property="og:url" content="https://pranaymokida.xyz/books.html">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <link rel="stylesheet" href="css/books.css">
+  <link rel="icon" href="assets/mark.svg">
+</head>
+<body class="library">
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/#home" aria-label="Pranay Mokida home"><img src="assets/mark.svg" width="34" height="34" alt="">PM</a>
+    <ul class="nav-links" id="nav-links" role="list">
+      <li><a href="/#now">Now</a></li>
+      <li><a href="/#projects">Projects</a></li>
+      <li><a href="/#experience">Work</a></li>
+      <li><a href="blog.html">Writing</a></li>
+      <li><a href="links.html">Interests</a></li>
+      <li><a href="recon.html">Privacy</a></li>
+      <li><a href="/#contact" class="contact-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark/light mode">⬤ Dark</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+<main class="room">
+  <header class="reading-head">
+    <div>
+      <h1>Bookshelf<span>.</span></h1>
+      <p>I read across genres, but I keep reaching for nonfiction, especially science.</p>
+    </div>
+    <button id="refresh" type="button" title="Check for reading updates">Refresh shelf</button>
+  </header>
+  <div class="catalog">
+    <div id="filters" role="group" aria-label="Reading status"></div>
+    <input id="search" type="search" aria-label="Find a title or author" placeholder="Find a title or author" hidden>
+  </div>
+  <p id="notice" role="status">Gathering books…</p>
+  <div id="shelves" aria-label="Books" role="group"></div>
+  <noscript>Enable JavaScript to browse this shelf.</noscript>
+  <div class="shelf-foot">
+    <a href="links.html#reading">← Outside work</a>
+    <a href="https://hardcover.app/">Hardcover ↗</a>
+  </div>
+</main>
+<template id="volume">
+  <button class="volume" type="button">
+    <span class="binding" aria-hidden="true">
+      <span class="jacket"><span class="cloth-title"></span></span>
+      <span class="ribbon"></span>
+    </span>
+    <span class="book-caption"></span>
+  </button>
+</template>
+<dialog id="reader" aria-labelledby="book-title">
+  <div class="reader-controls">
+    <button type="button" id="previous" aria-label="Previous book">←</button>
+    <button type="button" id="next" aria-label="Next book">→</button>
+    <button type="button" id="return" aria-label="Return book to shelf">✕</button>
+  </div>
+  <div class="spread">
+    <div class="leaf left">
+      <div id="portrait"></div>
+      <p id="status"></p>
+      <p id="position"></p>
+      <progress id="place" aria-label="Reading progress" max="1" hidden></progress>
+    </div>
+    <div class="leaf right">
+      <div class="paper">
+        <h2 id="book-title"></h2>
+        <p id="byline"></p>
+        <p id="details"></p>
+        <p id="synopsis"></p>
+        <a id="source" target="_blank" rel="noopener">View on Hardcover ↗</a>
+      </div>
+    </div>
+    <div id="lid" aria-hidden="true"></div>
+  </div>
+</dialog>
+<script src="js/main.js"></script>
+<script src="js/books.js"></script>
+</body>
+</html>
