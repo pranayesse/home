@@ -60,23 +60,24 @@
       add(panel,rich ? 'h2' : 'h3','Steam · Recently played');
       const shelf = rich ? add(panel,'div') : panel;
       if (rich) shelf.className = 'game-shelf';
-      for (const game of current.games) {
+      for (const [index,game] of current.games.entries()) {
         const card = add(shelf,'article');
         let row = card;
         let title = card;
         if (rich) {
-          card.className = 'game-card';
+          card.className = index === 0 ? 'game-card game-feature' : 'game-card';
           const image = add(card,'img');
           image.className = 'game-cover';
           image.alt = '';
           image.width = 460;
           image.height = 215;
-          image.loading = 'lazy';
+          image.loading = index === 0 ? 'eager' : 'lazy';
           image.referrerPolicy = 'no-referrer';
           image.addEventListener('error',()=>image.remove(),{once:true});
           image.src = game.image || 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'+game.app+'/header.jpg';
           row = add(card,'div');
           row.className = 'game-card-body';
+          if (index === 0) add(row,'span','Latest played').className = 'game-feature-label';
           title = add(row,'h3');
         }
         add(title,'a',game.name).href = (rich ? 'https://store.steampowered.com/app/' : 'https://steamcommunity.com/app/')+game.app;
@@ -94,6 +95,12 @@
           bar.max = game.total;
           bar.value = game.earned;
           bar.setAttribute('aria-label',game.name+' achievements');
+        }
+        if (rich && index === 0) {
+          const store = add(row,'a','View on Steam ↗');
+          store.className = 'game-store-link';
+          store.href = 'https://store.steampowered.com/app/'+game.app;
+          store.setAttribute('aria-label','View '+game.name+' on Steam');
         }
       }
     }
