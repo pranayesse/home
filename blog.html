@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Security Log · Pranay Mokida</title>
-  <meta name="description" content="Tool teardowns, TIL notes, and CTF write-ups across detection engineering, incident response, IAM/PAM, GRC, malware analysis, and offensive security. Written by a practitioner.">
+  <title>Security Log · Identity Security and Detection | Pranay Mokida</title>
+  <meta name="description" content="Pranay Mokida’s practical guides to CyberArk PAM monitoring, Microsoft Sentinel KQL, Entra ID, incident response and security automation.">
   <meta name="keywords" content="cybersecurity blog, detection engineering, threat hunting, incident response, malware analysis, CrowdStrike, CyberArk, CTF walkthroughs, security TIL, IAM security">
   <meta name="author" content="Pranay Mokida">
   <link rel="canonical" href="https://pranaymokida.xyz/blog.html">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pranaymokida.xyz/blog.html">
-  <meta property="og:title" content="Security Log · Pranay Mokida">
-  <meta property="og:description" content="Tool teardowns, TIL notes, and CTF write-ups across detection engineering, incident response, malware analysis, and offensive security.">
+  <meta property="og:title" content="Security Log · Identity Security and Detection | Pranay Mokida">
+  <meta property="og:description" content="Pranay Mokida’s practical guides to CyberArk PAM monitoring, Microsoft Sentinel KQL, Entra ID, incident response and security automation.">
 
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Security Log · Pranay Mokida">
+  <meta name="twitter:title" content="Security Log · Identity Security and Detection | Pranay Mokida">
   <meta name="twitter:description" content="Cybersecurity writing for practitioners — detection, response, identity, red team, GRC.">
 
   <script type="application/ld+json">
@@ -24,7 +24,7 @@
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": "Security Log",
-    "description": "Tool teardowns, TIL notes, and CTF write-ups by Pranay Mokida.",
+    "description": "Pranay Mokida’s practical guides to CyberArk PAM monitoring, Microsoft Sentinel KQL, Entra ID, incident response and security automation.",
     "url": "https://pranaymokida.xyz/blog.html",
     "author": {
       "@type": "Person",
@@ -154,6 +154,7 @@
 
   var grid   = document.getElementById('blog-grid');
   const edition = document.getElementById('edition');
+  if (!grid || typeof BLOG_POSTS === 'undefined') return;
   BLOG_POSTS.slice(0,3).forEach((post, i) => {
     const story = document.createElement('a');
     story.href = 'posts/' + post.slug + '.html';
@@ -167,7 +168,6 @@
     edition.append(story);
   });
   var label  = document.getElementById('blog-active-filter-label');
-  if (!grid || typeof BLOG_POSTS === 'undefined') return;
 
   /* ── State ───────────────────────────────────────────── */
   var activeDomain  = 'all';   // 'all' | 'defense' | 'offense' | 'governance' | 'automation'

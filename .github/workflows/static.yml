@@ -38,6 +38,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - name: Test and prepare articles
+        run: |
+          npm ci --prefix scripts --ignore-scripts --no-audit --no-fund
+          node --test tests/*.test.mjs
+          node scripts/build.mjs
       - name: Refresh public snapshot
         if: github.ref == 'refs/heads/main'
         env:
@@ -48,7 +53,8 @@ jobs:
           TRAKT_USER: ${{ vars.TRAKT_USER || secrets.TRAKT_USER }}
           WALK_GOAL_URL: ${{ secrets.WALK_GOAL_URL }}
           WALK_GOAL_TOKEN: ${{ secrets.WALK_GOAL_TOKEN }}
-        run: node scripts/current.mjs
+        run: node ../scripts/current.mjs
+        working-directory: public
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
@@ -56,7 +62,7 @@ jobs:
         with:
           name: github-pages-${{ github.run_attempt }}
           include-hidden-files: true
-          path: '.'
+          path: public
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

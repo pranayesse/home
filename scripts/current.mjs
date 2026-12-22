@@ -119,6 +119,7 @@ export async function publicBooks(token, request = fetch) {
     const result = await response.json();
     const page = result.data?.me?.[0]?.user_books;
     if (result.errors?.length || !Array.isArray(page)) throw Error('Shelf unavailable');
+    const priorCount = books.size;
     for (const row of page) {
       const book = row.book;
       if (row.privacy_setting_id !== 1 || !book?.title || !book.slug || books.has(book.slug)) continue;
@@ -135,6 +136,7 @@ export async function publicBooks(token, request = fetch) {
       });
     }
     if (page.length < 50) return [...books.values()];
+    if (books.size === priorCount) throw Error("Hardcover pagination stalled");
   }
 }
 
