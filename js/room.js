@@ -393,7 +393,7 @@ Plus:'M5 12h14M12 5v14',Minus:'M5 12h14',Reset:'M3 10a9 9 0 1 1 2 8M3 4v6h6',
 Drag:'M5 9C-4 17 13 21 21 15l-4-2m4 2-1 4M19 10C20 7 16 5 10 5L6 6m0 0 3-3M6 6l3 2'}
 function icon(n){return '<svg viewBox="0 0 24 24"><path d="'+I[n]+'"/></svg>'}
 function btn(g,n,f,label=n){let b=document.createElement('button');b.innerHTML=icon(n);b.title=label;b.setAttribute('aria-label',label);b.onclick=f;$(g).append(b);return b}
-let initialDark=false;try{initialDark=sessionStorage.getItem('portfolio-theme')==='dark'}catch{}
+let initialDark=true;try{initialDark=sessionStorage.getItem('room-theme')!=='light'}catch{}
 let night=initialDark,open=false,on=true,turned=false,current=0
 const views=[['Room',-.692,.519,6.13,0,1.28,0],['Desk',-1.37,.296,2.38,1.232,1.046,.003,'Tap the tower to change its lighting, or try the screens and lamp.'],['Bed',.55,.555,3.36,-.55,.993,-.926,'Tap the throw to change the bedding palette.'],['Pegboard',-.26,.166,1.88,.986,1.479,-1.526,'Try the Xbox controller or test the HyperX Cloud headphones.']]
 let state=views[0].slice(1,7),goal=[...state],spots=[],tabs=[],dirty=true
@@ -410,7 +410,7 @@ views.forEach(([n],i)=>{let b=btn('nav',n,()=>go(i));b.append(n);tabs.push(b)
 if(i){let t=btn('body','Plus',()=>go(i),n);t.className='spot';spots.push([t,[null,V(1.32,1.5,.1),V(-.796,.792,-.88),V(.93,1.78,-1.54)][i]])}})
 $('#hint').innerHTML=icon('Drag')+'Drag to rotate · Tap objects'
 const day=btn('#light','Day',()=>{night=false;lighting()}),moon=btn('#light','Night',()=>{night=true;lighting()})
-function lighting(){try{sessionStorage.setItem('portfolio-theme',night?'dark':'light')}catch{}document.body.classList.toggle('dark',night);day.classList.toggle('active',!night);moon.classList.toggle('active',night)
+function lighting(){try{sessionStorage.setItem('room-theme',night?'dark':'light')}catch{}document.body.classList.toggle('dark',night);day.classList.toggle('active',!night);moon.classList.toggle('active',night)
 hemi.intensity=night?.68:1.54;hemi.color.set(night?0xf3d3af:0xfffdf6);sun.color.set(night?0xffd2a4:0xfff5e3);sun.intensity=night?.55:2.25;sky.color.set(night?0xebaa63:0xffdbab);sky.intensity=night?1.2:.6;glass.color.set(night?0x3e372d:0xfff2cc);rgb.intensity=(turned?1.55:.16)+(night?.59:0);leds.color.set(turned?0xffa144:0xfff3da);rgb.color.set(turned?0xff812a:0xffe2ab);glow.intensity=lampOn?(night?2:.36):0;dirty=true}
 btn('#full','Fullscreen',()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())
 function zoom(f){if(gear>=0){distance=T.MathUtils.clamp(distance*f,.65,1.8);dirty=true;return}goal[2]=Math.min(7,Math.max(1.15,goal[2]*f))}
