@@ -395,7 +395,7 @@ function icon(n){return '<svg viewBox="0 0 24 24"><path d="'+I[n]+'"/></svg>'}
 function btn(g,n,f,label=n){let b=document.createElement('button');b.innerHTML=icon(n);b.title=label;b.setAttribute('aria-label',label);b.onclick=f;$(g).append(b);return b}
 let initialDark=false;try{initialDark=sessionStorage.getItem('portfolio-theme')==='dark'}catch{}
 let night=initialDark,open=false,on=true,turned=false,current=0
-const views=[['Room',-.692,.519,6.13,0,1.28,0],['Desk',-1.37,.296,2.38,1.232,1.046,.003,'Tap the tower for my build, or try the screens and lamp.'],['Bed',.55,.555,3.36,-.55,.993,-.926,'Tap the throw to change the bedding palette.'],['Pegboard',-.26,.166,1.88,.986,1.479,-1.526,'Try the Xbox controller or test the HyperX Cloud headphones.']]
+const views=[['Room',-.692,.519,6.13,0,1.28,0],['Desk',-1.37,.296,2.38,1.232,1.046,.003,'Tap the tower to change its lighting, or try the screens and lamp.'],['Bed',.55,.555,3.36,-.55,.993,-.926,'Tap the throw to change the bedding palette.'],['Pegboard',-.26,.166,1.88,.986,1.479,-1.526,'Try the Xbox controller or test the HyperX Cloud headphones.']]
 let state=views[0].slice(1,7),goal=[...state],spots=[],tabs=[],dirty=true
 const info=$('#info'),action=$('#action')
 function update(){extras();
@@ -455,14 +455,13 @@ cam.position.set(0,0,5);cam.lookAt(0,0,0)
 cam.left=dx-h*ar/2;cam.right=dx+h*ar/2;cam.top=dy+h/2;cam.bottom=dy-h/2;cam.updateProjectionMatrix()
 stand.rotation.set(pitch,yaw,0,'XYZ');renderer.render(studio,cam)}
 function button(place,name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=fn;$(place).append(b);return b}
-const specs=[['CPU','Ryzen 5 5600'],['GPU','Radeon RX 9060 XT · 16 GB'],['RAM','16 GB DDR4']]
 const selectors=['My PC','Headphones','Controller'].map((n,i)=>button('#options',n,()=>inspect(i)))
 function inspect(i){
 gear=i;document.body.classList.add('gear');panel.hidden=false;panel.scrollTop=0;$('#tip').hidden=true
 yaw=[-.86,2.46,-.18][i];pitch=[.25,.12,.18][i];distance=1
 models.forEach((m,j)=>{m.visible=i===j;selectors[j].classList.toggle('active',i===j)})
-$('#gearBox h2').textContent=['My PC build','HyperX Cloud','Xbox controller'][i]
-$('#details').innerHTML=[ '<dl>'+specs.map(([n,d])=>'<div><dt>'+n+'</dt><dd>'+d+'</dd></div>').join('')+'</dl>', '<p>Check the left and right channels with a short chime.</p>', '<p>Play a four-note synth with the face buttons or your X, A, B and Y keys.</p>'][i]
+$('#gearBox h2').textContent=['PC tower','HyperX Cloud','Xbox controller'][i]
+$('#details').innerHTML=[ '<p style="font:600 13px ui-monospace,monospace;letter-spacing:.08em">DATA REDACTED</p>', '<p>Check the left and right channels with a short chime.</p>', '<p>Play a four-note synth with the face buttons or your X, A, B and Y keys.</p>'][i]
 $('#tools').replaceChildren()
 if(i===0){let toggle=button('#tools','',()=>{turned=!turned;lighting();refresh()})
 let side=button('#tools','',()=>{pane.visible=!pane.visible;dirty=true;refresh()})
@@ -488,12 +487,12 @@ let more=document.createElement('div');more.id='more';info.append(more)
 function paletteNext(){palette=(palette+1)%3;sheet.color.set([0xfffdf6,0xeae6de,0xe9d4b5][palette]);throwMat.color.set([0x9b8369,0x494640,0x765143][palette]);dirty=true}
 function lampToggle(){lampOn=!lampOn;lamp.color.set(lampOn?0xffe6ac:metal);lighting()}
 function extras(){more.replaceChildren()
-if(current===1){button('#more','PC specs',()=>inspect(0));button('#more','Lamp',lampToggle)}
+if(current===1){button('#more','Tower',()=>inspect(0));button('#more','Lamp',lampToggle)}
 if(current===2)button('#more','Change colors',paletteNext)
 if(current===3)button('#more','Headphones',()=>inspect(1))}
 let targets=new Map()
 function bind(g,n,f){targets.set(g,[n,f])}
-bind(pc,'My PC build',()=>inspect(0));bind(pad,'Xbox controller',()=>inspect(2));bind(phones,'HyperX Cloud',()=>inspect(1));bind(quilt,'Change bedding',paletteNext);bind(chair,'Spin chair',()=>spin+=pi*2)
+bind(pc,'PC tower',()=>inspect(0));bind(pad,'Xbox controller',()=>inspect(2));bind(phones,'HyperX Cloud',()=>inspect(1));bind(quilt,'Change bedding',paletteNext);bind(chair,'Spin chair',()=>spin+=pi*2)
 bind(bulb,'Toggle lamp',lampToggle)
 for(let g of curtains)bind(g,'Toggle curtains',()=>open=!open)
 for(let [m] of screens)bind(m,'Toggle screens',()=>{on=!on;screens.forEach(([o,a])=>o.material=on?a:mats[black]);update()})
