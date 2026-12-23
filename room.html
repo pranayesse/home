@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://pranaymokida.xyz/room.html"><meta name="description" content="Explore Pranay Mokida’s room in 3D. Spin the chair, switch the lights and play a tune on the Xbox controller."><link rel="icon" href="assets/mark.svg"><meta property="og:image" content="https://pranaymokida.xyz/assets/room-tour.jpg"><title>My Room • Pranay Mokida</title>
+<style>
+
+*{box-sizing:border-box}body{--ink:#28243c;--glass:#ffffffdb;--accent:#7651e7;--sub:#696580;margin:0;font:600 14px system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 48% 43%,#fffaf6,#eeeafa 69%,#e3dff7);overflow:hidden;user-select:none}
+body.dark{--ink:#fffaff;--glass:#282640e8;--sub:#c0badc;--accent:#966aff;background:radial-gradient(ellipse at center,#48406a,#201d38 70%,#16142a)}
+canvas{display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+header,footer,.row,button,nav,.pill{display:flex;align-items:center}header,footer{position:fixed;left:3%;right:3%;justify-content:space-between;pointer-events:none}header{top:4%;align-items:flex-start}footer{bottom:4%}button,nav,.pill{pointer-events:auto}
+button{border:0;background:none;cursor:pointer;color:inherit;font:inherit;justify-content:center;border-radius:99px;height:42px;min-width:42px;gap:9px;padding:0;transition:.2s}
+button:hover{background:#26745819}button.active{color:white;background:var(--accent);box-shadow:0 3px 9px #30261928}svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round}
+nav,.pill,#info{background:var(--glass);box-shadow:0 6px 26px #32210819,0 1px 4px #3026090c;border-radius:40px;padding:5px;gap:3px;backdrop-filter:blur(14px)}
+nav{position:absolute;left:50%;transform:translateX(-50%);padding:6px}nav button{padding:0 20px;height:46px}
+.row{gap:12px}.hint{color:var(--sub);font-size:13px;gap:8px}
+h1{font-size:clamp(36px,4vw,74px);margin:0;letter-spacing:-.065em;line-height:1.08;font-weight:800}h1 span{color:var(--accent)}.by{font-size:14px;color:var(--sub);margin:9px 3px;letter-spacing:.01em}
+.spot{position:fixed;transform:translate(-50%,-50%);width:34px;min-width:34px;height:34px;background:#fffffffa;color:#126148;box-shadow:0 0 0 6px #ffffff47,0 4px 10px #1c113844}.spot:hover{background:var(--accent);color:white}.spot svg{stroke-width:2.5;width:17px}.spot:hover:after{content:attr(aria-label);position:absolute;bottom:46px;background:var(--ink);color:var(--glass);padding:7px 13px;border-radius:10px;white-space:nowrap;font-size:12px}
+#info{position:fixed;left:3%;bottom:16%;padding:20px 23px;border-radius:22px;width:258px}#info strong{font-size:21px;letter-spacing:-.04em}#info p{color:var(--sub);line-height:1.6;font-size:13px;margin:6px 0 12px}#info button{height:34px;padding:0 14px;font-size:12px}#close{position:absolute;right:6px;top:10px}
+@media(max-width:960px){.hint{font-size:0}nav button{padding:0 13px}}
+@media(max-width:760px){header{top:22px;left:5%;right:5%}footer{bottom:24px;justify-content:center}.hint{position:absolute;bottom:47px;font-size:12px;white-space:nowrap}footer>.pill{display:none}nav{bottom:0}nav button{padding:0 12px;gap:6px;font-size:12px;height:40px}nav svg{width:16px}.by{font-size:12px;margin:5px 2px}button{min-width:34px;height:34px}.row{gap:6px}#info{bottom:96px;left:5%;width:90%;padding:12px 18px}#info p{margin:4px 0 8px}#info strong{font-size:17px}.spot{min-width:26px;width:26px;height:26px}}
+@media(max-width:410px){nav button{padding:0 10px}nav svg{display:none}}
+@media(max-height:550px){.hint,#info p{display:none}#info{bottom:80px;width:190px}#info strong{font-size:16px}nav{bottom:0}}
+</style>
+<header><div><h1>My Room<span>.</span></h1><a class="by" href="index.html#projects">← Pranay Mokida</a></div><div class="row"><div class="pill" id="light"></div><div class="pill" id="full"></div></div></header>
+<footer><div class="row hint" id="hint"></div><nav></nav><div class="pill" id="zoom"></div></footer>
+<section id="info" hidden><strong></strong><p></p><button id="action" class="active"></button><button id="close" aria-label="Back to room">✕</button></section>
+<style>
+#gearBox{position:fixed;left:5%;top:50%;transform:translateY(-50%);width:min(38vw,420px);max-height:87vh;overflow:auto;background:var(--glass);border-radius:25px;box-shadow:0 14px 48px #35196914;padding:24px}
+#gearBox h2{font-size:28px;letter-spacing:-.05em;margin:17px 0 7px}
+#gearBox button,#more button{height:35px;font-size:12px;padding:0 12px;background:#26745819}
+#gearBox button.active,#more button:hover,#gearBox button:hover{background:var(--accent);color:white}
+#gearBox small,#gearBox p{color:var(--sub);line-height:1.6}#gearBox dl{margin:12px 0}#gearBox dl div{display:grid;grid-template-columns:24% auto;border-top:1px solid #9183ba39;padding:8px 0;font-size:13px}
+#gearBox dt{color:var(--sub)}#gearBox dd{margin:0;font-weight:750}
+#gearBox .row,#more{gap:6px;flex-wrap:wrap}
+#more{display:flex;margin-top:7px}#tip{position:fixed;background:var(--ink);color:var(--glass);padding:7px 13px;border-radius:12px;pointer-events:none;font-size:12px}
+.gear footer,.gear #info,.gear .spot,.gear header>div:first-child{display:none!important}
+#gearBack{position:fixed;bottom:6%;left:72%;transform:translateX(-50%);background:var(--glass);padding:0 20px;box-shadow:0 6px 18px #38258114}
+body:not(.gear) #gearBack{display:none}
+@media(max-width:1060px){.hint{font-size:0}nav button{padding:0 12px}}
+@media(max-width:760px){#gearBox{top:auto;transform:none;bottom:2%;width:94%;left:3%;max-height:48dvh;padding:16px}#gearBox h2{font-size:21px;margin:9px 0}#gearBack{left:4%;top:22px;transform:none;font-size:12px}.hint{font-size:11px;bottom:54px}nav button{padding:0 9px}#more{display:inline-flex;margin-left:4px}}
+@media(max-width:510px){nav svg{display:none}nav button{padding:0 8px}}
+@media(max-width:350px){nav button{padding:0 5px;font-size:11px}}
+</style>
+<div id="tip" hidden></div><section id="gearBox" hidden><div class="row" id="options"></div><h2></h2><small>Drag to rotate · Scroll or pinch to zoom</small><div id="details"></div><div class="row" id="tools"></div></section><button id="gearBack">← Back to room</button>
+<style>.gear header{justify-content:flex-end}#gearBox button.active{color:white!important}#gearBox button{transition:background .14s}#gearBox{overscroll-behavior:contain}@media(max-width:760px){#gearBox{height:46dvh}#gearBox button{padding:0 9px}#gearBox dl div{font-size:12px}#gearBox h2{font-size:20px}}@media(max-height:550px){.gear header{display:none}#gearBack{left:auto;right:3%;transform:none;top:12px}#gearBox{width:42vw;height:92dvh;max-height:92dvh;top:4%;left:2%;bottom:auto;transform:none}}</style>
+
+<style>
+body{--ink:#202e29;--glass:#fffef9ef;--accent:#126148;--sub:#61695f;--dots:#deded18c;--base:#faf8f1}
+body.dark{--ink:#f8f5e7;--glass:#172621ed;--sub:#b8c4bd;--accent:#267458;--dots:#31423e99;--base:#101c19}
+body,body.dark{background:radial-gradient(circle,var(--dots) .8px,transparent 1px) center/16px 16px,var(--base)}
+h1{font:normal clamp(39px,5.4vw,88px)/1.08 Georgia,serif;letter-spacing:-.066em}
+h1 span{color:#c85c30}.by{display:inline-block;pointer-events:auto;font:600 13px ui-monospace,monospace;text-decoration:none;color:var(--sub)}
+.by:hover{text-decoration:underline}
+nav,.pill,#info,#gearBox,#gearBack{border:1px solid #737b6e61;border-radius:12px;box-shadow:0 3px 0 #342b171f}
+button:not(.spot){border-radius:8px}nav button,.hint{font:600 13px ui-monospace,monospace}
+#info strong,#gearBox h2{font-family:Georgia,serif;font-weight:normal}
+@media(max-width:530px){nav button,.hint{font-size:11px}.by{font-size:11px}}
+</style><script src="js/three-r160.min.js"></script>
+<script src="js/room.js"></script>
+</body></html>

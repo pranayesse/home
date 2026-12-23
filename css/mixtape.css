@@ -122,3 +122,9 @@
 }
 .granted .badge {border-radius:4cqw;box-shadow:0 0 0 2px #399b69,0 0 20px #35d99355}
 @media(prefers-reduced-motion:reduce){.scanning .scanline {display:none}}
+
+.home .room-tour {grid-column:1/-1;border:1px solid var(--muted);box-shadow:3px 4px var(--border)}
+@media(min-width:761px){
+  .home .room-tour {display:grid;grid-template-columns:1fr 1fr;align-items:center}
+  .home .room-tour .h-card-img {border:0;height:100%;object-fit:contain;background:#faf8f1}
+}
