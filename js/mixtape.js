@@ -45,100 +45,103 @@
     settle(false);
   }
 
-  const pass = one('.pass'), badge = one('.badge'), swing = one('.swing');
-  const flip = one('.flip-pass'), uv = one('.uv'), info = one('#pass-info');
-  const clamp = (n,limit) => Math.max(-limit,Math.min(n,limit));
-  let angle = 4, speed = 0, frame, drag, moved = false, scanTimer;
-  function paint() {
-    swing.style.transform = 'rotate(' + angle + 'deg)';
-  }
-  function release() {
-    cancelAnimationFrame(frame);
-    if (reduce.matches) { angle = 4; paint(); return; }
-    let last = performance.now();
-    function step(now) {
-      const dt = Math.min(.032,Math.max(0,(now-last)/1000));
-      last = now;
-      speed -= (74 * (angle-4) + 5.6 * speed) * dt;
-      angle += speed * dt;
-      if (Math.abs(angle-4) + Math.abs(speed) < .08) {
-        angle = 4;
-        speed = 0;
-      } else frame = requestAnimationFrame(step);
-      paint();
+  // Three small pixel scenes share one screen. Keep the room link usable without JS.
+  const pocket=one('.pocket'), screenLink=one('.display');
+  const screen=screenLink.querySelector('canvas'), ctx=screen.getContext('2d');
+  const previews=[['My Room','room.html'],['Perception Lab','behind-my-eyes/'],['Writing','blog.html']];
+  let selected=0, tick=0, visible=false, timer;
+  function drawScene() {
+    const dark='#11261f', pine='#254639', gold='#f7c26c', light='#fff0c2', rust='#c86539';
+    function rect(x,y,w,h,color) {ctx.fillStyle=color;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+    function disk(x,y,r,color) {
+      for(let i=-r;i<=r;i++){const w=Math.round(Math.sqrt(r*r-i*i));rect(x-w,y+i,w*2+1,1,color)}
     }
-    frame = requestAnimationFrame(step);
-  }
-  badge.onpointerdown = e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    cancelAnimationFrame(frame);
-    moved = false;
-    speed = 0;
-    drag = {id:e.pointerId, x:e.clientX, start:angle, t:e.timeStamp,
-      radius:Math.max(90,e.clientY-swing.getBoundingClientRect().top)};
-    badge.setPointerCapture(e.pointerId);
-  };
-  badge.onpointermove = e => {
-    if (!e.isPrimary) return;
-    if (drag) {
-      const dx = e.clientX - drag.x;
-      if (!moved && Math.abs(dx) < 6) return;
-      moved = true;
-      const next = clamp(drag.start - Math.atan2(dx,drag.radius)*180/Math.PI,innerWidth < 500 ? 14 : 33);
-      speed = clamp((next-angle)*1000/Math.max(12,e.timeStamp-drag.t),120);
-      angle = next;
-      drag.t = e.timeStamp;
-      paint();
-      return;
+    function stars(x,y,w,h) {
+      for(let i=0;i<23;i++){
+        const a=x+i*29%w,b=y+(i*i*17+3)%h;
+        rect(a,b,1,1,light);
+        if((tick+i)%19===0){rect(a-1,b,3,1,light);rect(a,b-1,1,3,light)}
+      }
     }
-    const rect = badge.getBoundingClientRect();
-    const x = (e.clientX-rect.left)/rect.width, y = (e.clientY-rect.top)/rect.height;
-    pass.style.setProperty('--beam', x*100+'% '+y*100+'%');
-    if (reduce.matches) return;
-    pass.style.setProperty('--shine', x*100+'%');
-    pass.style.setProperty('--hue', (x+y)*180+'deg');
-    if (!e.buttons) pass.style.setProperty('--lean', (x-.5)*9+'deg');
-  };
-  badge.onpointerleave = () => pass.style.setProperty('--lean','0deg');
-  badge.onpointerup = badge.onpointercancel = badge.onlostpointercapture = e => {
-    if (drag?.id !== e.pointerId) return;
-    if (e.timeStamp-drag.t > 75) speed = 0;
-    drag = null;
-    release();
-  };
-  function resetPass() {
-    clearTimeout(scanTimer);
-    pass.classList.remove('scanning','granted');
-    info.textContent = pass.classList.contains('lit') ?
-      (pass.classList.contains('flipped') ? 'Check the domain' : 'Verify the source') :
-      'Drag to swing · Tap to scan';
+    rect(0,0,160,88,dark);
+    if(selected===0){
+      // A moonlit window, warm desk lamp, twin screens and a potted plant.
+      for(let i=0;i<8;i++)rect(i*5,0,160-i*10,72,['#273e34','#344938','#41543d','#4b593e','#565e40','#616444','#6a6641','#726b42'][i]);
+      rect(6,3,62,57,dark);rect(9,6,56,51,'#173f39');stars(11,7,52,33);
+      disk(45,19,9,light);disk(49,16,8,'#173f39');
+      for(let i=0;i<14;i++){
+        const h=6+(i*13)%16;
+        rect(9+4*i,57-h,4,h,dark);
+        if(i%3)rect(10+4*i,59-h,1,2,gold);
+      }
+      rect(34,6,2,50,dark);rect(9,31,56,2,dark);rect(4,58,66,3,'#c8995d');
+      for(let i=0;i<6;i++)rect(i*2,0,2,60+(i%2)*3,i%2?'#be8656':'#f0bd7a');
+      rect(83,19,51,3,dark);rect(82,18,53,2,gold);
+      for(let i=0;i<6;i++)rect(87+i*4,5+i%3*2,3,13-i%3*2,[rust,light,pine][i%3]);
+      rect(116,7,13,11,dark);rect(118,9,9,7,light);rect(120,11,5,5,rust);
+      disk(139,51,16,'#916a3c');disk(139,51,12,'#b87c42');disk(139,51,8,gold);
+      rect(0,70,160,18,'#342c20');rect(0,69,160,4,'#cc8852');rect(0,68,160,2,gold);
+      rect(139,51,2,17,dark);rect(134,67,12,2,dark);
+      for(let i=0;i<9;i++)rect(135-(i>>1),41+i,10+2*(i>>1),1,i===8?light:'#ef9448');
+      [43,84].forEach((x,j)=>{
+        rect(x+17,58,4,9,dark);rect(x+10,66,18,2,dark);rect(x,35,39,27,dark);rect(x+2,37,35,22,'#183930');
+        if(!j){
+          for(let i=0;i<6;i++)rect(x+5+i%3*2,40+i*3,7+i*7%17,1,[light,'#86d7a5',gold][i%3]);
+          if(tick%4<2)rect(x+19,55,2,2,light);
+        }else{
+          rect(x+2,37,35,22,'#dc8251');disk(x+21,45,6,light);
+          for(let i=0;i<35;i++){const h=6+Math.round(3*Math.sin(i*.3));rect(x+2+i,59-h,1,h,pine)}
+        }
+      });
+      rect(24,58,11,9,rust);rect(22,56,15,3,gold);
+      for(let i=0;i<5;i++)for(let j=0;j<10;j++)rect(28+(i-2)*j*.52,55-j-(i%2)*4,3,4,j>6?'#93b964':'#385b31');
+      rect(17,73,5,15,dark);rect(141,73,5,15,dark);
+      rect(65,65,31,21,dark);rect(68,62,25,25,dark);rect(68,65,23,4,'#39493a');
+      rect(53,80,54,4,dark);
+    }else if(selected===1){
+      for(let r=80;r>0;r-=4)disk(80,44,r,r%8?pine:dark);
+      for(let x=-53;x<=53;x++){
+        const h=Math.round(26*(1-Math.pow(x/53,2)));
+        rect(80+x,44-h,1,2*h+1,light);
+      }
+      const x=80+Math.round(Math.sin(tick*.24)*15);
+      disk(x,44,20,rust);disk(x,44,16,gold);disk(x,44,12,dark);disk(x-5,38,4,light);
+    }else{
+      stars(1,2,156,82);
+      rect(24,21,112,61,rust);
+      for(let j=0;j<2;j++)for(let i=0;i<50;i++){
+        const x=j?80+i:79-i,y=12+Math.round(Math.pow(i-30,2)/100);
+        rect(x,y,1,55,j?'#e7cd97':light);
+        for(let l=0;l<7;l++)if(i>6&&i<42-l%3*4)rect(x,y+10+l*5,1,1,pine);
+      }
+      rect(77,19,5,56,'#c69252');rect(103,11,7,19,rust);
+      rect(45+tick%6*4,56,2,5,dark);
+    }
   }
-  badge.onclick = e => {
-    if (moved && e.detail) { moved = false; return; }
-    if (pass.classList.contains('scanning')) return;
-    resetPass();
-    pass.classList.add('scanning');
-    info.textContent = 'Scanning demo pass…';
-    scanTimer = setTimeout(() => {
-      pass.classList.remove('scanning');
-      pass.classList.add('granted');
-      info.textContent = '✓ ACCESS GRANTED';
-      scanTimer = setTimeout(resetPass,2200);
-    },reduce.matches ? 50 : 750);
+  function cycle(step){
+    selected=(selected+step+previews.length)%previews.length;
+    const [name,url]=previews[selected];
+    screenLink.href=url;
+    one('.display strong').textContent=name;
+    one('.brand small').textContent=(selected+1)+' / 3';
+    one('.launch').setAttribute('aria-label','Open '+name);
+    drawScene();
+  }
+  pocket.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>cycle(Number(b.dataset.step)));
+  one('.launch').onclick=()=>screenLink.click();
+  pocket.onkeydown=e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();cycle(e.key==='ArrowLeft'?-1:1)}
+    if(e.key.toLowerCase()==='a')screenLink.click();
   };
-  flip.onclick = () => {
-    const back = pass.classList.toggle('flipped');
-    flip.setAttribute('aria-pressed',String(back));
-    one('.badge-side.face').inert = back;
-    one('.badge-side.reverse').inert = !back;
-    badge.setAttribute("aria-describedby", back ? "badge-notice pass-info" : "pass-info");
-    resetPass();
-  };
-  uv.onclick = () => {
-    uv.setAttribute('aria-pressed',String(pass.classList.toggle('lit')));
-    resetPass();
-  };
-  pass.hidden = false;
+  function animate(){
+    clearInterval(timer);
+    if(visible&&!document.hidden&&!reduce.matches)timer=setInterval(()=>{tick++;drawScene()},220);
+  }
+  drawScene();
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;animate()}).observe(pocket);
+  document.addEventListener('visibilitychange',animate);
+  reduce.addEventListener('change',animate);
 
   const notes = [
     ['Perception Lab','Try a different perspective','Choose a study, then move the intensity slider. Watch how the same scene changes as you adjust it. Try combining two perspectives with Mix +.'],
