@@ -1,6 +1,6 @@
 # Threat Hunting with CrowdStrike: Query Patterns That Actually Find Threats
 
-CrowdStrike Falcon's Event Search is one of the most powerful threat hunting tools available in enterprise security — but only if you know the right queries to run. After spending two years hunting threats at Providence India, I've compiled the query patterns that consistently surface real threats versus noise.
+CrowdStrike Falcon's Event Search is one of the most powerful threat hunting tools available in enterprise security — but only if you know the right queries to run. These query patterns can help separate suspicious activity from routine events.
 
 ---
 
