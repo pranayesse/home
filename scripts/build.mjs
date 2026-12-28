@@ -15,7 +15,7 @@ mkdirSync('public', {recursive:true});
 for (const entry of readdirSync('.', {withFileTypes:true})) {
   const asset = ['.well-known','assets','behind-my-eyes','css','js','posts'].includes(entry.name);
   const page = entry.isFile() && (entry.name.endsWith('.html') ||
-    ['.nojekyll','CNAME','blog-data.js','og-image.png','pgp-key.txt','privacy.txt',
+    ['.nojekyll','CNAME','blog-data.js','og-image.png','pgp-key.txt','Pranay-Mokida.vcf','privacy.txt',
      'robots.txt','security.txt','sitemap.xml'].includes(entry.name));
   if (page || asset) {
     cpSync(entry.name, 'public/' + entry.name, {recursive:true});
