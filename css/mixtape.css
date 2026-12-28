@@ -40,7 +40,7 @@
 .history li:nth-child(4) {animation-delay:.15s}
 .history li:nth-child(5) {animation-delay:.2s}
 @keyframes pull {from {opacity:0;transform:translateY(-12px) rotate(-1deg)}}
-.h-contact {position:relative;border:6px solid transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,repeating-linear-gradient(-50deg,var(--rust) 0 12px,var(--paper) 12px 23px,#255a58 23px 35px,var(--paper) 35px 46px) border-box}
+.home .h-contact {position:relative;align-items:center;padding:0;border:0;background:none;gap:clamp(28px,6vw,90px)}
 .h-contact.stamped:after {content:'✓ COPIED';position:absolute;top:-18px;right:7%;transform:rotate(7deg);background:var(--surface);color:var(--accent2);border:4px double;padding:6px 14px;font:bold 18px var(--mono);animation:stamp .28s}
 @keyframes stamp {from {scale:1.6;opacity:0}80% {scale:.9}}
 .h-email,.h-contact-actions,.h-email-addr {min-width:0}
@@ -111,36 +111,26 @@
   .home .room-tour .h-card-img {border:0;height:100%;object-fit:contain;background:#faf8f1}
 }
 
-/* Contact postcard */
-.h-contact {align-items:center}
-.h-contact .h-socials {margin-top:20px}
-.h-contact-actions {border-left:1px dashed var(--muted);padding-left:30px}
-.pm-id {display:flex;align-items:center;gap:16px}
-.pm-id img {padding:5px;border:2px dashed var(--accent);background:#fff5da;transform:rotate(-7deg)}
-.pm-id h3 {font:700 23px/1.25 var(--sans);letter-spacing:-.6px;color:var(--text)}
-.pm-id a {font:14px var(--mono);color:var(--accent)}
-.pm-id a:hover {text-decoration:underline}
-.pm-tools {display:grid;align-items:start;--qr-width:110px}
-.pm-tools details,.home .pm-tools .mail {grid-area:1/1;min-width:0}
-.home .pm-tools .mail {margin:0 calc(var(--qr-width) + 10px) 0 0;z-index:1}
-.pm-tools summary {width:var(--qr-width);margin-left:auto}
-.pm-tools summary,.home .pm-tools .mail {
-  display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
-  padding:0 16px;border-radius:5px;cursor:pointer;font:600 14px var(--mono)
+/* Contact card */
+.h-contact > div {min-width:0}
+.h-contact .h-email {margin:20px 0 16px;padding:0;border:0;background:none;justify-content:flex-start;flex-wrap:wrap}
+.pm-card {width:min(100%,460px);justify-self:end}
+.pm-front,.pm-card .notes-back {margin:0;padding:20px;min-height:285px;border-radius:var(--radius)}
+.pm-front {
+  display:grid;align-content:space-between;justify-items:start;gap:16px;
+  background:radial-gradient(circle,var(--border) .7px,transparent 1px) center/16px 16px,var(--surface);
+  border:1px solid var(--muted);box-shadow:3px 4px var(--border);
 }
-.pm-tools summary {color:var(--text);border:1px solid;box-shadow:0 3px var(--text)}
-.pm-tools summary::-webkit-details-marker {display:none}
-.pm-tools details[open] span:first-child,.pm-tools details:not([open]) span:last-child {display:none}
-.pm-tools summary:hover,.pm-tools details[open] summary {background:var(--surface2)}
-.pm-tools figure {text-align:center;margin:20px 0 0}
-.pm-tools figure img {width:min(100%,244px);height:auto;margin:auto;display:block;border-radius:6px}
-.pm-tip,.pm-tools figcaption {color:var(--muted);font:13px/1.5 var(--sans)}
-.pm-tools figcaption {margin-top:6px}
+.pm-post {display:flex;width:100%;justify-content:space-between;align-items:center;
+  font:600 11px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.pm-post img {padding:6px;background:var(--paper);outline:2px dashed #267458;outline-offset:-3px;transform:rotate(7deg)}
+.pm-front h3 {font:italic clamp(28px,4vw,44px)/1.1 Georgia,serif;letter-spacing:-.035em}
+.pm-front p {font:13px var(--mono);color:var(--muted);margin-top:6px}
+.pm-front .mail {gap:10px;min-height:44px}
+.pm-card .notes-back {place-items:center;gap:10px;text-align:center;font:600 13px/1.4 var(--mono)}
+.pm-card .notes-back img {max-width:100%;height:auto;border-radius:6px}
 @media(max-width:960px){
-  .h-contact-actions {border:0;border-top:1px dashed var(--muted);padding:22px 0 0}
+  .pm-card {justify-self:start}
+  .home .h-contact {gap:26px}
 }
-@media(max-width:480px){
-  .pm-tools summary,.home .pm-tools .mail {padding:0 8px;font-size:12px}
-  .pm-tools {--qr-width:76px}
-  .pm-id h3 {font-size:20px}
-}
+@media(prefers-reduced-motion:reduce){.pm-card .rotor {transition:none}}

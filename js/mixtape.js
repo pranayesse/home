@@ -45,6 +45,17 @@
     settle(false);
   }
 
+  const card = one('.pm-card');
+  if (card) {
+    const toggle = card.querySelector('button');
+    toggle.hidden = false;
+    bindFlip(toggle, card.querySelector('.rotor'), back => {
+      card.querySelector('.pm-front').inert = back;
+      card.querySelector('.reverse').inert = !back;
+      toggle.textContent = back ? '↶ Back to contact' : '↻ Flip for QR code';
+    });
+  }
+
   // Three small pixel scenes share one screen. Keep the room link usable without JS.
   const pocket=one('.pocket'), screenLink=one('.display');
   const screen=screenLink.querySelector('canvas'), ctx=screen.getContext('2d');
